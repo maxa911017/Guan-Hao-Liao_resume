@@ -691,7 +691,9 @@ const TIER_HUE={silver:[210,220,200],gold:[45,40,35],rainbow:[340,45,150,200,280
 /* ---------- 音效（全部即時合成） ---------- */
 let ac=null;
 const audio=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
-function bell(f,t=0,d=1.6,v=.18){if(!ac)return;const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;
+/* 音效開關：false = 全部音效關掉，只留背景音樂 */
+const SFX=false;
+function bell(f,t=0,d=1.6,v=.18,music){if(!ac||(!SFX&&!music))return;const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;
  o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.01;
  g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.0008,s+d);
  o.connect(g);o2.connect(g);g.connect(ac.destination);o.start(s);o2.start(s);o.stop(s+d);o2.stop(s+d)}
@@ -703,9 +705,9 @@ let boxOn=false;
 let bgmOK=false;const bgmEl=()=>document.getElementById('bgm');
 function bgmFade(to,ms=1500){const a=bgmEl();if(!a)return;const from=a.volume,t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(st)};st()}
 let bgmTarget=.7;
-async function musicBox(){if(bgmOK){const a=bgmEl();if(a.paused){a.volume=0;try{await a.play()}catch(e){}}bgmFade(bgmTarget);return}if(boxOn||!ac)return;boxOn=true;while(boxOn){for(const n of MELODY){if(!boxOn)break;if(n!=='.')bell(N[n],0,1.4,.09);await sleep(420)}}}
+async function musicBox(){if(bgmOK){const a=bgmEl();if(a.paused){a.volume=0;try{await a.play()}catch(e){}}bgmFade(bgmTarget);return}if(boxOn||!ac)return;boxOn=true;while(boxOn){for(const n of MELODY){if(!boxOn)break;if(n!=='.')bell(N[n],0,1.4,.09,true);await sleep(420)}}}
 const stopBox=()=>boxOn=false;
-function shutter(){if(!ac)return;const b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.4;s.buffer=b;s.connect(g);g.connect(ac.destination);s.start()}
+function shutter(){if(!ac||!SFX)return;const b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.4;s.buffer=b;s.connect(g);g.connect(ac.destination);s.start()}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- 夜空、星星、煙火 ---------- */
@@ -816,7 +818,7 @@ if(!PHONE){$('#screen').hidden=false;
  $('#sceneBgClr').onclick=()=>{const k=$('#bgScene').value;delete sceneBg[k];try{localStorage.removeItem('o8-sbg-'+k)}catch(e){}if(k===cur)applyBg(k)};
  /* 往下拉的那張牌 */
  let tone=null,lastP=0;
- function toneSet(p){if(!ac)return;try{if(!tone&&p>0){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';g.gain.value=0;o.connect(g);g.connect(ac.destination);o.start();tone={o,g}}
+ function toneSet(p){if(!ac||!SFX)return;try{if(!tone&&p>0){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';g.gain.value=0;o.connect(g);g.connect(ac.destination);o.start();tone={o,g}}
   if(tone){tone.o.frequency.setTargetAtTime(200+p*700,ac.currentTime,.06);tone.g.gain.setTargetAtTime(p*.045,ac.currentTime,.06);if(p<=0){const t=tone;tone=null;setTimeout(()=>{try{t.o.stop()}catch(e){}},400)}}}catch(e){}}
  function setPull(p){p=Math.max(0,Math.min(1,p||0));const c=$('#pullc');c.style.opacity=1;
   c.style.transform=`translateY(${p*20}vh) scale(${1+p*.75}) rotate(${p*5}deg)`;c.style.boxShadow=`0 0 ${20+p*120}px ${p*46}px var(--tc)`;c.style.zIndex=4;
@@ -849,7 +851,7 @@ if(!PHONE){$('#screen').hidden=false;
   $('#qNote').textContent=pct===100?'滿分！你是 Room 826 的永久住客。':pct>=70?'很懂我嘛。錯的那幾題，等一下用一個擁抱補回來。':'答錯的每一題，罰你抱我十秒 ♡';fireworks(pct>=70?8:4);chime()}
  /* 煙火秀 */
  let fwN=0;
- function boom(big){if(!ac)return;const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/d.length*6);const s2=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=big?500:900;g.gain.value=big?.6:.3;s2.buffer=b;s2.connect(f);f.connect(g);g.connect(ac.destination);s2.start()}
+ function boom(big){if(!ac||!SFX)return;const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/d.length*6);const s2=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=big?500:900;g.gain.value=big?.6:.3;s2.buffer=b;s2.connect(f);f.connect(g);g.connect(ac.destination);s2.start()}
  function fwShot(x,big){const X=Math.max(.05,Math.min(.95,x||Math.random()))*W,Y=H*(.12+Math.random()*.35);burst(X,Y,big?220:90);if(big){setTimeout(()=>burst(X-W*.06,Y+H*.05,120),180);setTimeout(()=>burst(X+W*.06,Y+H*.04,120),320)}boom(big);sparkle();
   fwN++;$('#fwCount').textContent=fwN;if(fwN===30){unlockKey=true;$('#fwMsg').textContent='解鎖：滿天煙火 ✦';fireworks(12);musicBox();setTimeout(()=>{if(cur==='fw')overlay('Room 826 永遠營業中','—— 謝謝你，讓我的日子不再千篇一律',{ms:7000})},2500)}}
  /* 天燈：吹氣時先在底部亮起來 */
@@ -864,7 +866,7 @@ if(!PHONE){$('#screen').hidden=false;
  async function ending(k){const my=++endRun;const live=()=>my===endRun;
   $$('#doors .dr').forEach(d=>d.classList.add(d.dataset.k===k?'pick':'out'));[0,.12].forEach(t=>bell(180,t,.5,.18));await sleep(900);{const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}chime();await sleep(2200);if(!live())return;
   go('ending',{silent:true});endRun=my;const L=$('#endLine'),S=$('#endSub'),M=$('#endMedia');L.textContent='';S.textContent='';M.innerHTML='';$('#ckBar').hidden=true;
-  const noise=(sec=.6,v=.35)=>{if(!ac)return;const bf=ac.createBuffer(1,ac.sampleRate*sec,ac.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const src=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;src.buffer=bf;src.connect(g);g.connect(ac.destination);src.start()};
+  const noise=(sec=.6,v=.35)=>{if(!ac||!SFX)return;const bf=ac.createBuffer(1,ac.sampleRate*sec,ac.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const src=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;src.buffer=bf;src.connect(g);g.connect(ac.destination);src.start()};
   const alarm=n=>{for(let i=0;i<n;i++){bell(880,i*.5,.25,.2);bell(660,i*.5+.25,.25,.2)}};
   const blackout=async ms=>{document.body.style.transition='filter .2s';document.body.style.filter='brightness(0)';await sleep(ms);document.body.style.transition='filter 1.2s';document.body.style.filter=''};
   const gl=$('#glitchTxt');
