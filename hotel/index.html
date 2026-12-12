@@ -102,6 +102,50 @@ window.ROOM_ID = "room826";
 
 <style>
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.scene .hint,#lobbyHint,#fwMsg{text-shadow:0 0 12px #050716,0 0 24px #050716,0 2px 4px #000}
+
+/* ===== 深度互動 ===== */
+#lobbyHint.said{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(28px,3.6vw,56px);color:#fff;letter-spacing:.12em;text-shadow:0 0 30px var(--gold),0 0 12px #050716}
+#qOpts div{transition:transform .25s,box-shadow .25s}
+#qOpts div.hov{transform:scale(1.06);box-shadow:0 0 0 3px var(--gold),0 0 50px rgba(226,192,125,.6)}
+#pose{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,3.6vw,58px);color:#fff;margin:2vh 0 0;text-shadow:0 0 26px var(--gold);min-height:1.3em}
+#pose small{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:.45em;letter-spacing:.35em;color:var(--gold)}
+#shots label small{display:block;font-size:12px;opacity:.75;margin-top:4px;font-weight:400}
+#preLan,.lan.big{justify-items:stretch!important;box-sizing:border-box;padding:calc(var(--w)*.2) calc(var(--w)*.12)!important;word-break:break-all}
+#preLan.typing{--w:min(22vw,260px)!important;margin-left:calc(min(22vw,260px)/-2)!important;font-size:clamp(16px,1.8vw,26px)!important;transition:all .4s}
+#preLan.typing::after{content:"";display:inline-block;width:2px;height:1em;background:#5a1d08;margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.dr.touch{transition:transform .2s linear,filter .3s,box-shadow .3s!important;filter:brightness(1.35)!important;box-shadow:0 0 0 4px rgba(255,230,160,.6),0 0 120px rgba(255,220,150,.8)!important}
+#chOpts button{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#chOpts button::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,220,150,.55),rgba(255,143,184,.45));transform-origin:left;transform:scaleX(var(--p,0));z-index:-1}
+#ckCard{margin-top:3vh;width:min(560px,80vw);padding:2.2vh 2.4vw;border:1px solid rgba(226,192,125,.6);border-radius:14px;background:rgba(8,10,28,.9);backdrop-filter:blur(6px);position:relative;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#ckCard small{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;color:var(--gold);font-size:clamp(12px,1.1vw,16px)}
+#sigC{display:block;width:100%;height:clamp(90px,14vh,150px);border-bottom:1px solid rgba(251,244,230,.5)}
+#stamp{position:absolute;right:-2vw;top:-3vh;padding:10px 18px;border:4px solid #ff8fb8;color:#ff8fb8;font-family:"Cormorant Garamond",serif;font-weight:700;letter-spacing:.2em;font-size:clamp(18px,2vw,30px);border-radius:10px;transform:rotate(-12deg) scale(3);opacity:0;pointer-events:none}
+#stamp.on{animation:stampIn .5s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stampIn{to{transform:rotate(-12deg) scale(1);opacity:1}}
+#pSig{width:100%;max-width:380px;height:30vh;border-radius:18px;background:rgba(251,244,230,.08);border:2px dashed rgba(251,244,230,.4);touch-action:none;display:block}
+
+/* ===== 小巧思 ===== */
+.rx{position:fixed;bottom:-10vh;z-index:7;font-size:clamp(40px,5vw,80px);pointer-events:none;animation:rxUp 4.2s cubic-bezier(.3,.6,.4,1) forwards;filter:drop-shadow(0 0 18px rgba(255,220,160,.6))}
+@keyframes rxUp{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1;transform:translate(0,-10vh) scale(1.1)}50%{transform:translate(var(--dx),-50vh) scale(1) rotate(var(--r))}100%{transform:translate(calc(var(--dx)*-.5),-105vh) scale(.9);opacity:0}}
+.rxCombo{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:8;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(40px,6vw,96px);color:#fff;text-shadow:0 0 40px #ff8fb8;pointer-events:none;animation:combo 1.8s ease-out forwards}
+@keyframes combo{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+#react{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(12,10,36,.7);backdrop-filter:blur(8px);border:1px solid rgba(251,244,230,.2);z-index:50}
+#react[hidden]{display:none}
+#phone .pv{padding-bottom:84px}
+#react button{all:unset;font-size:24px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;transition:transform .15s}
+#react button:active{transform:scale(1.35)}
+#heartBig{position:fixed;left:50%;top:50%;z-index:6;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity .8s}
+#heartBig.on{opacity:1}
+#s-door .welcome{transition:opacity .8s}body:has(#heartBig.on) #s-door .welcome,body:has(#heartBig.on) #s-lobby>*{opacity:.08}
+#heartBig b{display:block;font-size:clamp(120px,20vw,300px);line-height:1;color:#ff6f91;text-shadow:0 0 60px #ff6f91,0 0 140px rgba(255,111,145,.6)}
+#heartBig span{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(20px,2.4vw,38px);color:#fff;letter-spacing:.2em}
+#heartBig small{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(16px,1.6vw,26px);color:#ffc0d0;letter-spacing:.3em;margin-top:6px}
+#pHeart{all:unset;display:grid;place-items:center;width:120px;height:120px;margin:14px auto 0;border-radius:50%;font-size:64px;color:#ff6f91;background:radial-gradient(circle,rgba(255,111,145,.25),transparent 70%);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .2s}
+#pHeart.down{transform:scale(1.15)}
+.dayN{color:var(--gold)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;mix-blend-mode:screen}
 .scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s;z-index:2;padding:4vh 4vw}
 .scene.on{opacity:1;visibility:visible}
 .bar{display:flex;align-items:center;gap:14px;width:min(70vw,900px);font-family:"Cormorant Garamond",serif;font-size:clamp(16px,2vw,28px)}
@@ -126,7 +170,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 #aurora i:nth-child(2){right:0;top:0;width:40vw;height:28vw;background:#24366e;animation-duration:32s}
 #aurora i:nth-child(3){left:0;top:10%;width:38vw;height:26vw;background:#3a2a5e;animation-duration:22s}
 @keyframes drift{to{transform:translate(8vw,6vh) scale(1.15)}}
-#castle{position:fixed;left:50%;bottom:-2px;transform:translateX(-50%);width:min(860px,100vw);z-index:1;pointer-events:none;opacity:.9;transition:opacity 1.2s}
+#castle{position:fixed;left:50%;bottom:-2px;transform:translateX(-50%);width:100vw;height:66vh;overflow:visible;z-index:1;pointer-events:none;opacity:.9;transition:opacity 1.2s}
 #castle.dim{opacity:.28}
 #castle g:first-child{fill:#070a1a;stroke:#d9b46a;stroke-width:1.4;stroke-opacity:.75}
 #castle{filter:drop-shadow(0 0 18px rgba(217,180,106,.25))}
@@ -139,30 +183,95 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <div id="bgLayer"></div>
 <div id="aurora"><i></i><i></i><i></i></div>
 <div id="rays"></div>
-<svg id="castle" viewBox="0 0 1100 360" aria-hidden="true" hidden>
+<svg id="castle" viewBox="0 0 1100 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true" hidden>
  <g fill="#140f3a">
-  <path d="M0 360V300h1100v60z"/>
-  <path d="M250 300V200h600v100z"/>
-  <path d="M250 200v-14h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v14z"/>
-  <path d="M470 300V110h160v190z"/><path d="M455 110L550 0l95 110z"/>
-  <path d="M300 300V150h70v150z"/><path d="M290 150l45-80 45 80z"/>
-  <path d="M730 300V150h70v150z"/><path d="M720 150l45-80 45 80z"/>
-  <path d="M400 300V170h45v130z"/><path d="M393 170l29-55 29 55z"/>
-  <path d="M655 300V170h45v130z"/><path d="M648 170l29-55 29 55z"/>
-  <path d="M170 300V230h50v70z"/><path d="M163 230l32-50 32 50z"/>
-  <path d="M880 300V230h50v70z"/><path d="M873 230l32-50 32 50z"/>
-  <path d="M520 300v-60a30 30 0 0 1 60 0v60z" fill="#120f26"/>
+  <path d="M-1600 600V560C-600 556 40 548 120 528C200 512 240 506 300 504L800 504C860 506 920 516 980 530C1060 548 1700 556 2700 560V600z"/>
+  <path d="M150 512V446H950V512z"/>
+  <path d="M150 446V437H164V446H178V437H192V446H206V437H220V446H234V437H248V446H262V437H276V446H290V437H304V446H318V437H332V446H346V437H360V446H374V437H388V446H402V437H416V446H430V437H444V446H458V437H472V446H486V437H500V446H514V437H528V446H542V437H556V446H570V437H584V446H598V437H612V446H626V437H640V446H654V437H668V446H682V437H696V446H710V437H724V446H738V437H752V446H766V437H780V446H794V437H808V446H822V437H836V446H850V437H864V446H878V437H892V446H906V437H920V446H934V437H948V446H950V450H150z"/>
+  <path d="M470 506V300H650V506z"/>
+  <path d="M470 300V292H482V300H494V292H506V300H518V292H530V300H542V292H554V300H566V292H578V300H590V292H602V300H614V292H626V300H638V292H650V300V304H470z"/>
+  <path d="M500 300V210H620V300z"/>
+  <path d="M500 210V203H510V210H520V203H530V210H540V203H550V210H560V203H570V210H580V203H590V210H600V203H610V210H620V214H500z"/>
+  <path d="M533 210V120H587V210z"/>
+  <path d="M527 120Q554.6 74.6 560 12Q565.4 74.6 593 120z"/>
+  <path d="M558.8 12V-4H561.2V12z"/>
+  <path d="M561.2 -4l14 4.5l-14 4.5z"/>
+  <path d="M525 125V120H595V125z"/>
+  <path d="M465 300V262H487V300z"/>
+  <path d="M459 262Q473.8 242.7 476 216Q478.2 242.7 493 262z"/>
+  <path d="M474.8 216V200H477.2V216z"/>
+  <path d="M477.2 200l14 4.5l-14 4.5z"/>
+  <path d="M457 267V262H495V267z"/>
+  <path d="M633 300V262H655V300z"/>
+  <path d="M627 262Q641.8 242.7 644 216Q646.2 242.7 661 262z"/>
+  <path d="M642.8 216V200H645.2V216z"/>
+  <path d="M645.2 200l14 4.5l-14 4.5z"/>
+  <path d="M625 267V262H663V267z"/>
+  <path d="M495 214V176H513V214z"/>
+  <path d="M489 176Q502.2 159.2 504 136Q505.8 159.2 519 176z"/>
+  <path d="M502.8 136V120H505.2V136z"/>
+  <path d="M505.2 120l14 4.5l-14 4.5z"/>
+  <path d="M487 181V176H521V181z"/>
+  <path d="M607 214V176H625V214z"/>
+  <path d="M601 176Q614.2 159.2 616 136Q617.8 159.2 631 176z"/>
+  <path d="M614.8 136V120H617.2V136z"/>
+  <path d="M617.2 120l14 4.5l-14 4.5z"/>
+  <path d="M599 181V176H633V181z"/>
+  <path d="M355 506V232H429V506z"/>
+  <path d="M349 232Q384.6 182.4 392 114Q399.4 182.4 435 232z"/>
+  <path d="M390.8 114V98H393.2V114z"/>
+  <path d="M393.2 98l14 4.5l-14 4.5z"/>
+  <path d="M347 237V232H437V237z"/>
+  <path d="M295 500V330H341V500z"/>
+  <path d="M289 330Q313.4 293.9 318 244Q322.6 293.9 347 330z"/>
+  <path d="M316.8 244V228H319.2V244z"/>
+  <path d="M319.2 228l14 4.5l-14 4.5z"/>
+  <path d="M287 335V330H349V335z"/>
+  <path d="M221 512V206H255V512z"/>
+  <path d="M215 206Q234.6 162.3 238 102Q241.4 162.3 261 206z"/>
+  <path d="M236.8 102V86H239.2V102z"/>
+  <path d="M239.2 86l14 4.5l-14 4.5z"/>
+  <path d="M213 211V206H263V211z"/>
+  <path d="M156 512V388H196V512z"/>
+  <path d="M150 388Q172 362.8 176 328Q180 362.8 202 388z"/>
+  <path d="M174.8 328V312H177.2V328z"/>
+  <path d="M177.2 312l14 4.5l-14 4.5z"/>
+  <path d="M148 393V388H204V393z"/>
+  <path d="M424 460V300H456V460z"/>
+  <path d="M418 300Q436.8 270.6 440 230Q443.2 270.6 462 300z"/>
+  <path d="M438.8 230V214H441.2V230z"/>
+  <path d="M441.2 214l14 4.5l-14 4.5z"/>
+  <path d="M416 305V300H464V305z"/>
+  <path d="M686 506V260H770V506z"/>
+  <path d="M680 260Q719.6 213.8 728 150Q736.4 213.8 776 260z"/>
+  <path d="M726.8 150V134H729.2V150z"/>
+  <path d="M729.2 134l14 4.5l-14 4.5z"/>
+  <path d="M678 265V260H778V265z"/>
+  <path d="M786 500V350H838V500z"/>
+  <path d="M780 350Q806.8 314.7 812 266Q817.2 314.7 844 350z"/>
+  <path d="M810.8 266V250H813.2V266z"/>
+  <path d="M813.2 250l14 4.5l-14 4.5z"/>
+  <path d="M778 355V350H846V355z"/>
+  <path d="M864 512V300H904V512z"/>
+  <path d="M858 300Q880 259.7 884 204Q888 259.7 910 300z"/>
+  <path d="M882.8 204V188H885.2V204z"/>
+  <path d="M885.2 188l14 4.5l-14 4.5z"/>
+  <path d="M856 305V300H912V305z"/>
+  <path d="M922 512V410H958V512z"/>
+  <path d="M916 410Q936.4 387.3 940 356Q943.6 387.3 964 410z"/>
+  <path d="M938.8 356V340H941.2V356z"/>
+  <path d="M941.2 340l14 4.5l-14 4.5z"/>
+  <path d="M914 415V410H966V415z"/>
+  <path d="M660 460V312H692V460z"/>
+  <path d="M654 312Q672.8 284.3 676 246Q679.2 284.3 698 312z"/>
+  <path d="M674.8 246V230H677.2V246z"/>
+  <path d="M677.2 230l14 4.5l-14 4.5z"/>
+  <path d="M652 317V312H700V317z"/>
+  <path d="M534 506V466a26 26 0 0 1 52 0V506z" fill="#120f26"/>
  </g>
- <g>
-  <rect class="w" x="540" y="140" width="20" height="30" rx="10"/><rect class="w" x="525" y="190" width="14" height="22" rx="7"/><rect class="w" x="561" y="190" width="14" height="22" rx="7"/>
-  <rect class="w" x="327" y="180" width="16" height="24" rx="8"/><rect class="w" x="757" y="180" width="16" height="24" rx="8"/>
-  <rect class="w" x="415" y="200" width="14" height="20" rx="7"/><rect class="w" x="670" y="200" width="14" height="20" rx="7"/>
-  <rect class="w" x="188" y="250" width="14" height="20" rx="7"/><rect class="w" x="898" y="250" width="14" height="20" rx="7"/>
-  <rect class="w" x="320" y="240" width="12" height="18" rx="6"/><rect class="w" x="770" y="240" width="12" height="18" rx="6"/>
- </g>
- <circle cx="550" cy="6" r="5" fill="#ffd98a"/>
+ <g><rect class="w" x="554.1" y="150.0" width="11.9" height="19.4" rx="5.9"/><rect class="w" x="383.9" y="280.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="383.9" y="340.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="383.9" y="400.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="312.9" y="370.0" width="10.1" height="16.6" rx="5.1"/><rect class="w" x="312.9" y="420.0" width="10.1" height="16.6" rx="5.1"/><rect class="w" x="234.0" y="250.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="300.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="360.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="420.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="171.6" y="420.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="436.0" y="330.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="718.8" y="300.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="718.8" y="360.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="718.8" y="420.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="806.3" y="390.0" width="11.4" height="18.7" rx="5.7"/><rect class="w" x="806.3" y="440.0" width="11.4" height="18.7" rx="5.7"/><rect class="w" x="879.6" y="340.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="879.6" y="400.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="936.0" y="440.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="672.0" y="342.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="495.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="525.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="585.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="615.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="523.5" y="236.0" width="9.0" height="18.0" rx="4.5"/><rect class="w" x="587.5" y="236.0" width="9.0" height="18.0" rx="4.5"/><rect class="w" x="553.0" y="250.0" width="14.0" height="26.0" rx="7.0"/></g>
 </svg>
-<canvas id="sky"></canvas>
+<canvas id="sky"></canvas><canvas id="fx"></canvas><div id="heartBig"><b>♥</b><span>他的心跳</span><small id="bpm">— BPM</small></div>
 
 <!-- ================= SCREEN ================= -->
 <div id="screen" hidden>
@@ -195,7 +304,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <section class="scene" id="s-door">
   <div class="light"></div>
   <div class="doorway"><div class="leaf l"></div><div class="leaf r"></div><div class="plate serif">826</div></div>
-  <div class="welcome"><p>入住成功・歡迎回家</p><h2 class="serif">Room 826</h2><p>2025.08.26 那天開始的房間</p></div>
+  <div class="welcome"><p>入住成功・歡迎回家</p><h2 class="serif">Room 826</h2><p>2025.08.26 那天開始的房間</p><p>今天，是我們的第 <b class="dayN" id="dayN1">—</b> 天</p></div>
 </section>
 
 <style>
@@ -364,7 +473,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 
 <section class="scene" id="s-booth">
   <canvas id="strip" width="600" height="1800"></canvas>
-  <div class="side"><h3 id="boothT">拍貼機・最終章</h3><p id="boothP">拿起手機，拍下今晚的四格。</p></div>
+  <div class="side"><h3 id="boothT">拍貼機・最終章</h3><p id="boothP">拿起手機，拍下今晚的四格。</p><p id="pose"></p></div>
 </section>
 <div class="flash" id="flash"></div>
 
@@ -434,57 +543,199 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 #beams.on{opacity:1}
 #beams i{position:absolute;bottom:18vh;left:50%;width:6px;height:130vh;margin-left:-3px;transform-origin:50% 100%;background:linear-gradient(to top,var(--sc,#e2c07d),transparent 80%);opacity:calc(.25 + var(--lvl,0)*.6);filter:blur(2px);animation:beam 7s ease-in-out infinite alternate}
 @keyframes beam{from{transform:rotate(var(--a0))}to{transform:rotate(var(--a1))}}
-#showSvg{position:relative;z-index:2;width:min(1100px,96vw);display:block;margin:0 auto;filter:drop-shadow(0 0 calc(10px + var(--lvl,0)*40px) var(--sc,#e2c07d))}
+#showSvg{position:relative;z-index:2;width:100vw;height:86vh;overflow:visible;display:block;margin:0 auto;filter:drop-shadow(0 0 calc(10px + var(--lvl,0)*40px) var(--sc,#e2c07d))}
 #showSvg .wash{transition:fill 1.2s}
 #showSvg .trace{fill:none;stroke:#ffe9b8;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
-#showSvg .sw{fill:#ffe39a;opacity:calc(.35 + var(--lvl,0)*.65)}
-#shSpark{position:absolute;inset:0;z-index:3;pointer-events:none}
+#showSvg .sw{fill:#ffe39a;opacity:calc(.35 + var(--lvl,0)*.65);transition:fill .4s}
+#showSvg .sw.hot{fill:#fff;opacity:1;filter:drop-shadow(0 0 8px #ffe39a)}
+#wand{position:absolute;left:0;top:0;width:26vmin;height:26vmin;margin:-13vmin 0 0 -13vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,236,170,.55) 12%,rgba(255,201,120,.18) 38%,transparent 68%);mix-blend-mode:screen;z-index:5;pointer-events:none;opacity:0;transition:opacity .6s}
+#wand.on{opacity:1}
+#litPct{position:absolute;left:0;right:0;bottom:4vh;text-align:center;font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.4vw,38px);letter-spacing:.4em;color:#fff;opacity:0;transition:opacity .8s;z-index:5;text-shadow:0 0 20px #ffe39a}
+#litPct.on{opacity:1}
 </style>
 <section class="scene" id="s-show">
   <div id="beams"><i style="--a0:-55deg;--a1:-15deg;animation-delay:0s"></i><i style="--a0:-35deg;--a1:10deg;animation-delay:1.2s"></i><i style="--a0:-12deg;--a1:30deg;animation-delay:0.4s"></i><i style="--a0:12deg;--a1:-30deg;animation-delay:2s"></i><i style="--a0:35deg;--a1:-10deg;animation-delay:0.8s"></i><i style="--a0:55deg;--a1:15deg;animation-delay:1.6s"></i></div>
-  <p class="sh-title" id="shT"></p><p class="sh-sub" id="shS"></p>
-  <svg id="showSvg" viewBox="0 0 1100 360" aria-hidden="true">
+  <p class="sh-title" id="shT"></p><p class="sh-sub" id="shS"></p><div id="wand"></div><p id="litPct"></p>
+  <svg id="showSvg" viewBox="0 0 1100 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs><clipPath id="cstlClip">
-  <path d="M0 360V300h1100v60z"/>
-  <path d="M250 300V200h600v100z"/>
-  <path d="M250 200v-14h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v14z"/>
-  <path d="M470 300V110h160v190z"/><path d="M455 110L550 0l95 110z"/>
-  <path d="M300 300V150h70v150z"/><path d="M290 150l45-80 45 80z"/>
-  <path d="M730 300V150h70v150z"/><path d="M720 150l45-80 45 80z"/>
-  <path d="M400 300V170h45v130z"/><path d="M393 170l29-55 29 55z"/>
-  <path d="M655 300V170h45v130z"/><path d="M648 170l29-55 29 55z"/>
-  <path d="M170 300V230h50v70z"/><path d="M163 230l32-50 32 50z"/>
-  <path d="M880 300V230h50v70z"/><path d="M873 230l32-50 32 50z"/>
-  <path d="M520 300v-60a30 30 0 0 1 60 0v60z"/>
- </clipPath></defs>
+  <path d="M-1600 600V560C-600 556 40 548 120 528C200 512 240 506 300 504L800 504C860 506 920 516 980 530C1060 548 1700 556 2700 560V600z"/>
+  <path d="M150 512V446H950V512z"/>
+  <path d="M150 446V437H164V446H178V437H192V446H206V437H220V446H234V437H248V446H262V437H276V446H290V437H304V446H318V437H332V446H346V437H360V446H374V437H388V446H402V437H416V446H430V437H444V446H458V437H472V446H486V437H500V446H514V437H528V446H542V437H556V446H570V437H584V446H598V437H612V446H626V437H640V446H654V437H668V446H682V437H696V446H710V437H724V446H738V437H752V446H766V437H780V446H794V437H808V446H822V437H836V446H850V437H864V446H878V437H892V446H906V437H920V446H934V437H948V446H950V450H150z"/>
+  <path d="M470 506V300H650V506z"/>
+  <path d="M470 300V292H482V300H494V292H506V300H518V292H530V300H542V292H554V300H566V292H578V300H590V292H602V300H614V292H626V300H638V292H650V300V304H470z"/>
+  <path d="M500 300V210H620V300z"/>
+  <path d="M500 210V203H510V210H520V203H530V210H540V203H550V210H560V203H570V210H580V203H590V210H600V203H610V210H620V214H500z"/>
+  <path d="M533 210V120H587V210z"/>
+  <path d="M527 120Q554.6 74.6 560 12Q565.4 74.6 593 120z"/>
+  <path d="M558.8 12V-4H561.2V12z"/>
+  <path d="M561.2 -4l14 4.5l-14 4.5z"/>
+  <path d="M525 125V120H595V125z"/>
+  <path d="M465 300V262H487V300z"/>
+  <path d="M459 262Q473.8 242.7 476 216Q478.2 242.7 493 262z"/>
+  <path d="M474.8 216V200H477.2V216z"/>
+  <path d="M477.2 200l14 4.5l-14 4.5z"/>
+  <path d="M457 267V262H495V267z"/>
+  <path d="M633 300V262H655V300z"/>
+  <path d="M627 262Q641.8 242.7 644 216Q646.2 242.7 661 262z"/>
+  <path d="M642.8 216V200H645.2V216z"/>
+  <path d="M645.2 200l14 4.5l-14 4.5z"/>
+  <path d="M625 267V262H663V267z"/>
+  <path d="M495 214V176H513V214z"/>
+  <path d="M489 176Q502.2 159.2 504 136Q505.8 159.2 519 176z"/>
+  <path d="M502.8 136V120H505.2V136z"/>
+  <path d="M505.2 120l14 4.5l-14 4.5z"/>
+  <path d="M487 181V176H521V181z"/>
+  <path d="M607 214V176H625V214z"/>
+  <path d="M601 176Q614.2 159.2 616 136Q617.8 159.2 631 176z"/>
+  <path d="M614.8 136V120H617.2V136z"/>
+  <path d="M617.2 120l14 4.5l-14 4.5z"/>
+  <path d="M599 181V176H633V181z"/>
+  <path d="M355 506V232H429V506z"/>
+  <path d="M349 232Q384.6 182.4 392 114Q399.4 182.4 435 232z"/>
+  <path d="M390.8 114V98H393.2V114z"/>
+  <path d="M393.2 98l14 4.5l-14 4.5z"/>
+  <path d="M347 237V232H437V237z"/>
+  <path d="M295 500V330H341V500z"/>
+  <path d="M289 330Q313.4 293.9 318 244Q322.6 293.9 347 330z"/>
+  <path d="M316.8 244V228H319.2V244z"/>
+  <path d="M319.2 228l14 4.5l-14 4.5z"/>
+  <path d="M287 335V330H349V335z"/>
+  <path d="M221 512V206H255V512z"/>
+  <path d="M215 206Q234.6 162.3 238 102Q241.4 162.3 261 206z"/>
+  <path d="M236.8 102V86H239.2V102z"/>
+  <path d="M239.2 86l14 4.5l-14 4.5z"/>
+  <path d="M213 211V206H263V211z"/>
+  <path d="M156 512V388H196V512z"/>
+  <path d="M150 388Q172 362.8 176 328Q180 362.8 202 388z"/>
+  <path d="M174.8 328V312H177.2V328z"/>
+  <path d="M177.2 312l14 4.5l-14 4.5z"/>
+  <path d="M148 393V388H204V393z"/>
+  <path d="M424 460V300H456V460z"/>
+  <path d="M418 300Q436.8 270.6 440 230Q443.2 270.6 462 300z"/>
+  <path d="M438.8 230V214H441.2V230z"/>
+  <path d="M441.2 214l14 4.5l-14 4.5z"/>
+  <path d="M416 305V300H464V305z"/>
+  <path d="M686 506V260H770V506z"/>
+  <path d="M680 260Q719.6 213.8 728 150Q736.4 213.8 776 260z"/>
+  <path d="M726.8 150V134H729.2V150z"/>
+  <path d="M729.2 134l14 4.5l-14 4.5z"/>
+  <path d="M678 265V260H778V265z"/>
+  <path d="M786 500V350H838V500z"/>
+  <path d="M780 350Q806.8 314.7 812 266Q817.2 314.7 844 350z"/>
+  <path d="M810.8 266V250H813.2V266z"/>
+  <path d="M813.2 250l14 4.5l-14 4.5z"/>
+  <path d="M778 355V350H846V355z"/>
+  <path d="M864 512V300H904V512z"/>
+  <path d="M858 300Q880 259.7 884 204Q888 259.7 910 300z"/>
+  <path d="M882.8 204V188H885.2V204z"/>
+  <path d="M885.2 188l14 4.5l-14 4.5z"/>
+  <path d="M856 305V300H912V305z"/>
+  <path d="M922 512V410H958V512z"/>
+  <path d="M916 410Q936.4 387.3 940 356Q943.6 387.3 964 410z"/>
+  <path d="M938.8 356V340H941.2V356z"/>
+  <path d="M941.2 340l14 4.5l-14 4.5z"/>
+  <path d="M914 415V410H966V415z"/>
+  <path d="M660 460V312H692V460z"/>
+  <path d="M654 312Q672.8 284.3 676 246Q679.2 284.3 698 312z"/>
+  <path d="M674.8 246V230H677.2V246z"/>
+  <path d="M677.2 230l14 4.5l-14 4.5z"/>
+  <path d="M652 317V312H700V317z"/>
+  <path d="M534 506V466a26 26 0 0 1 52 0V506z"/>
+ </clipPath><linearGradient id="fillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".25" stop-color="#ffd27a"/><stop offset=".7" stop-color="#ff8fb8"/><stop offset="1" stop-color="#b48cff"/></linearGradient><linearGradient id="sweepG"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     <g clip-path="url(#cstlClip)">
-      <rect class="wash" id="shWash" x="0" y="0" width="1100" height="360" fill="#070a1a"/>
-      <image id="shImg" x="0" y="-120" width="1100" height="480" preserveAspectRatio="xMidYMid slice" opacity="0"/>
-      <rect id="shSweep" x="-300" y="0" width="240" height="360" fill="url(#sweepG)" opacity="0"/>
+      <rect class="wash" id="shWash" x="-1600" y="0" width="4300" height="600" fill="#070a1a"/>
+      <image id="shImg" x="120" y="0" width="860" height="560" preserveAspectRatio="xMidYMid slice" opacity="0"/>
+      <rect id="shFill" x="-1600" y="600" width="4300" height="600" fill="url(#fillG)" opacity=".9"/>
+      <rect id="shSweep" x="-300" y="0" width="240" height="600" fill="url(#sweepG)" opacity="0"/>
     </g>
-    <defs><linearGradient id="sweepG"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     <g id="shTrace">
-  <path class="trace" pathLength="1" d="M0 360V300h1100v60z"/>
-  <path class="trace" pathLength="1" d="M250 300V200h600v100z"/>
-  <path class="trace" pathLength="1" d="M250 200v-14h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v10h20v-10h20v14z"/>
-  <path class="trace" pathLength="1" d="M470 300V110h160v190z"/><path class="trace" pathLength="1" d="M455 110L550 0l95 110z"/>
-  <path class="trace" pathLength="1" d="M300 300V150h70v150z"/><path class="trace" pathLength="1" d="M290 150l45-80 45 80z"/>
-  <path class="trace" pathLength="1" d="M730 300V150h70v150z"/><path class="trace" pathLength="1" d="M720 150l45-80 45 80z"/>
-  <path class="trace" pathLength="1" d="M400 300V170h45v130z"/><path class="trace" pathLength="1" d="M393 170l29-55 29 55z"/>
-  <path class="trace" pathLength="1" d="M655 300V170h45v130z"/><path class="trace" pathLength="1" d="M648 170l29-55 29 55z"/>
-  <path class="trace" pathLength="1" d="M170 300V230h50v70z"/><path class="trace" pathLength="1" d="M163 230l32-50 32 50z"/>
-  <path class="trace" pathLength="1" d="M880 300V230h50v70z"/><path class="trace" pathLength="1" d="M873 230l32-50 32 50z"/>
-  <path class="trace" pathLength="1" d="M520 300v-60a30 30 0 0 1 60 0v60z"/>
+  <path class="trace" pathLength="1" d="M-1600 600V560C-600 556 40 548 120 528C200 512 240 506 300 504L800 504C860 506 920 516 980 530C1060 548 1700 556 2700 560V600z"/>
+  <path class="trace" pathLength="1" d="M150 512V446H950V512z"/>
+  <path class="trace" pathLength="1" d="M150 446V437H164V446H178V437H192V446H206V437H220V446H234V437H248V446H262V437H276V446H290V437H304V446H318V437H332V446H346V437H360V446H374V437H388V446H402V437H416V446H430V437H444V446H458V437H472V446H486V437H500V446H514V437H528V446H542V437H556V446H570V437H584V446H598V437H612V446H626V437H640V446H654V437H668V446H682V437H696V446H710V437H724V446H738V437H752V446H766V437H780V446H794V437H808V446H822V437H836V446H850V437H864V446H878V437H892V446H906V437H920V446H934V437H948V446H950V450H150z"/>
+  <path class="trace" pathLength="1" d="M470 506V300H650V506z"/>
+  <path class="trace" pathLength="1" d="M470 300V292H482V300H494V292H506V300H518V292H530V300H542V292H554V300H566V292H578V300H590V292H602V300H614V292H626V300H638V292H650V300V304H470z"/>
+  <path class="trace" pathLength="1" d="M500 300V210H620V300z"/>
+  <path class="trace" pathLength="1" d="M500 210V203H510V210H520V203H530V210H540V203H550V210H560V203H570V210H580V203H590V210H600V203H610V210H620V214H500z"/>
+  <path class="trace" pathLength="1" d="M533 210V120H587V210z"/>
+  <path class="trace" pathLength="1" d="M527 120Q554.6 74.6 560 12Q565.4 74.6 593 120z"/>
+  <path class="trace" pathLength="1" d="M558.8 12V-4H561.2V12z"/>
+  <path class="trace" pathLength="1" d="M561.2 -4l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M525 125V120H595V125z"/>
+  <path class="trace" pathLength="1" d="M465 300V262H487V300z"/>
+  <path class="trace" pathLength="1" d="M459 262Q473.8 242.7 476 216Q478.2 242.7 493 262z"/>
+  <path class="trace" pathLength="1" d="M474.8 216V200H477.2V216z"/>
+  <path class="trace" pathLength="1" d="M477.2 200l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M457 267V262H495V267z"/>
+  <path class="trace" pathLength="1" d="M633 300V262H655V300z"/>
+  <path class="trace" pathLength="1" d="M627 262Q641.8 242.7 644 216Q646.2 242.7 661 262z"/>
+  <path class="trace" pathLength="1" d="M642.8 216V200H645.2V216z"/>
+  <path class="trace" pathLength="1" d="M645.2 200l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M625 267V262H663V267z"/>
+  <path class="trace" pathLength="1" d="M495 214V176H513V214z"/>
+  <path class="trace" pathLength="1" d="M489 176Q502.2 159.2 504 136Q505.8 159.2 519 176z"/>
+  <path class="trace" pathLength="1" d="M502.8 136V120H505.2V136z"/>
+  <path class="trace" pathLength="1" d="M505.2 120l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M487 181V176H521V181z"/>
+  <path class="trace" pathLength="1" d="M607 214V176H625V214z"/>
+  <path class="trace" pathLength="1" d="M601 176Q614.2 159.2 616 136Q617.8 159.2 631 176z"/>
+  <path class="trace" pathLength="1" d="M614.8 136V120H617.2V136z"/>
+  <path class="trace" pathLength="1" d="M617.2 120l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M599 181V176H633V181z"/>
+  <path class="trace" pathLength="1" d="M355 506V232H429V506z"/>
+  <path class="trace" pathLength="1" d="M349 232Q384.6 182.4 392 114Q399.4 182.4 435 232z"/>
+  <path class="trace" pathLength="1" d="M390.8 114V98H393.2V114z"/>
+  <path class="trace" pathLength="1" d="M393.2 98l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M347 237V232H437V237z"/>
+  <path class="trace" pathLength="1" d="M295 500V330H341V500z"/>
+  <path class="trace" pathLength="1" d="M289 330Q313.4 293.9 318 244Q322.6 293.9 347 330z"/>
+  <path class="trace" pathLength="1" d="M316.8 244V228H319.2V244z"/>
+  <path class="trace" pathLength="1" d="M319.2 228l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M287 335V330H349V335z"/>
+  <path class="trace" pathLength="1" d="M221 512V206H255V512z"/>
+  <path class="trace" pathLength="1" d="M215 206Q234.6 162.3 238 102Q241.4 162.3 261 206z"/>
+  <path class="trace" pathLength="1" d="M236.8 102V86H239.2V102z"/>
+  <path class="trace" pathLength="1" d="M239.2 86l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M213 211V206H263V211z"/>
+  <path class="trace" pathLength="1" d="M156 512V388H196V512z"/>
+  <path class="trace" pathLength="1" d="M150 388Q172 362.8 176 328Q180 362.8 202 388z"/>
+  <path class="trace" pathLength="1" d="M174.8 328V312H177.2V328z"/>
+  <path class="trace" pathLength="1" d="M177.2 312l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M148 393V388H204V393z"/>
+  <path class="trace" pathLength="1" d="M424 460V300H456V460z"/>
+  <path class="trace" pathLength="1" d="M418 300Q436.8 270.6 440 230Q443.2 270.6 462 300z"/>
+  <path class="trace" pathLength="1" d="M438.8 230V214H441.2V230z"/>
+  <path class="trace" pathLength="1" d="M441.2 214l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M416 305V300H464V305z"/>
+  <path class="trace" pathLength="1" d="M686 506V260H770V506z"/>
+  <path class="trace" pathLength="1" d="M680 260Q719.6 213.8 728 150Q736.4 213.8 776 260z"/>
+  <path class="trace" pathLength="1" d="M726.8 150V134H729.2V150z"/>
+  <path class="trace" pathLength="1" d="M729.2 134l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M678 265V260H778V265z"/>
+  <path class="trace" pathLength="1" d="M786 500V350H838V500z"/>
+  <path class="trace" pathLength="1" d="M780 350Q806.8 314.7 812 266Q817.2 314.7 844 350z"/>
+  <path class="trace" pathLength="1" d="M810.8 266V250H813.2V266z"/>
+  <path class="trace" pathLength="1" d="M813.2 250l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M778 355V350H846V355z"/>
+  <path class="trace" pathLength="1" d="M864 512V300H904V512z"/>
+  <path class="trace" pathLength="1" d="M858 300Q880 259.7 884 204Q888 259.7 910 300z"/>
+  <path class="trace" pathLength="1" d="M882.8 204V188H885.2V204z"/>
+  <path class="trace" pathLength="1" d="M885.2 188l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M856 305V300H912V305z"/>
+  <path class="trace" pathLength="1" d="M922 512V410H958V512z"/>
+  <path class="trace" pathLength="1" d="M916 410Q936.4 387.3 940 356Q943.6 387.3 964 410z"/>
+  <path class="trace" pathLength="1" d="M938.8 356V340H941.2V356z"/>
+  <path class="trace" pathLength="1" d="M941.2 340l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M914 415V410H966V415z"/>
+  <path class="trace" pathLength="1" d="M660 460V312H692V460z"/>
+  <path class="trace" pathLength="1" d="M654 312Q672.8 284.3 676 246Q679.2 284.3 698 312z"/>
+  <path class="trace" pathLength="1" d="M674.8 246V230H677.2V246z"/>
+  <path class="trace" pathLength="1" d="M677.2 230l14 4.5l-14 4.5z"/>
+  <path class="trace" pathLength="1" d="M652 317V312H700V317z"/>
+  <path class="trace" pathLength="1" d="M534 506V466a26 26 0 0 1 52 0V506z"/>
  </g>
-    <g>
-  <rect class="sw" x="540" y="140" width="20" height="30" rx="10"/><rect class="sw" x="525" y="190" width="14" height="22" rx="7"/><rect class="sw" x="561" y="190" width="14" height="22" rx="7"/>
-  <rect class="sw" x="327" y="180" width="16" height="24" rx="8"/><rect class="sw" x="757" y="180" width="16" height="24" rx="8"/>
-  <rect class="sw" x="415" y="200" width="14" height="20" rx="7"/><rect class="sw" x="670" y="200" width="14" height="20" rx="7"/>
-  <rect class="sw" x="188" y="250" width="14" height="20" rx="7"/><rect class="sw" x="898" y="250" width="14" height="20" rx="7"/>
-  <rect class="sw" x="320" y="240" width="12" height="18" rx="6"/><rect class="sw" x="770" y="240" width="12" height="18" rx="6"/>
- </g>
+    <g><rect class="sw" x="554.1" y="150.0" width="11.9" height="19.4" rx="5.9"/><rect class="sw" x="383.9" y="280.0" width="16.3" height="26.6" rx="8.1"/><rect class="sw" x="383.9" y="340.0" width="16.3" height="26.6" rx="8.1"/><rect class="sw" x="383.9" y="400.0" width="16.3" height="26.6" rx="8.1"/><rect class="sw" x="312.9" y="370.0" width="10.1" height="16.6" rx="5.1"/><rect class="sw" x="312.9" y="420.0" width="10.1" height="16.6" rx="5.1"/><rect class="sw" x="234.0" y="250.0" width="8.0" height="14.0" rx="4.0"/><rect class="sw" x="234.0" y="300.0" width="8.0" height="14.0" rx="4.0"/><rect class="sw" x="234.0" y="360.0" width="8.0" height="14.0" rx="4.0"/><rect class="sw" x="234.0" y="420.0" width="8.0" height="14.0" rx="4.0"/><rect class="sw" x="171.6" y="420.0" width="8.8" height="14.4" rx="4.4"/><rect class="sw" x="436.0" y="330.0" width="8.0" height="14.0" rx="4.0"/><rect class="sw" x="718.8" y="300.0" width="18.5" height="30.2" rx="9.2"/><rect class="sw" x="718.8" y="360.0" width="18.5" height="30.2" rx="9.2"/><rect class="sw" x="718.8" y="420.0" width="18.5" height="30.2" rx="9.2"/><rect class="sw" x="806.3" y="390.0" width="11.4" height="18.7" rx="5.7"/><rect class="sw" x="806.3" y="440.0" width="11.4" height="18.7" rx="5.7"/><rect class="sw" x="879.6" y="340.0" width="8.8" height="14.4" rx="4.4"/><rect class="sw" x="879.6" y="400.0" width="8.8" height="14.4" rx="4.4"/><rect class="sw" x="936.0" y="440.0" width="8.0" height="14.0" rx="4.0"/><rect class="sw" x="672.0" y="342.0" width="8.0" height="14.0" rx="4.0"/><rect class="sw" x="495.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="sw" x="525.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="sw" x="585.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="sw" x="615.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="sw" x="523.5" y="236.0" width="9.0" height="18.0" rx="4.5"/><rect class="sw" x="587.5" y="236.0" width="9.0" height="18.0" rx="4.5"/><rect class="sw" x="553.0" y="250.0" width="14.0" height="26.0" rx="7.0"/></g>
   </svg>
-  <canvas id="shSpark"></canvas>
+  
 </section>
 <section class="scene" id="s-parade">
   <h3>夜間遊行</h3>
@@ -496,6 +747,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
   <h1 class="big serif" style="font-size:clamp(50px,8vw,120px)">Check-out time: <i>∞</i></h1>
   <div class="bar"><span>0:00</span><i><b style="animation:none;width:100%"></b></i><span>∞</span></div>
   <p class="hint">下一首，我們一起寫</p>
+  <div id="ckCard"><small>GUEST SIGNATURE ・ ROOM 826</small><canvas id="sigC"></canvas><small id="sigHint">請在手機上簽名退房</small><div id="stamp">CHECKED OUT ・ ∞</div></div>
 </section>
 
 <style>
@@ -505,7 +757,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 #gate p{opacity:.8}
 .btn{background:var(--paper);color:var(--night);padding:.7em 1.6em;border-radius:999px;font-size:20px;min-height:48px}
 .btn.alt{background:transparent;color:var(--paper);border:2px solid rgba(251,244,230,.5)}
-#skip{position:fixed;left:12px;bottom:12px;z-index:25;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(251,244,230,.14);color:var(--paper);font-size:15px;opacity:0;transition:opacity .4s}
+#skip{display:none!important;position:fixed;left:12px;bottom:12px;z-index:25;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(251,244,230,.14);color:var(--paper);font-size:15px;opacity:0;transition:opacity .4s}
 #skip.show,#skip:focus-visible{opacity:.75}#skip:hover{opacity:1}
 #hostBtn{position:fixed;right:12px;bottom:12px;z-index:15;width:44px;height:44px;border-radius:50%;background:rgba(251,244,230,.12);color:var(--paper);opacity:.35}
 #host{position:fixed;right:12px;bottom:66px;z-index:16;width:min(400px,92vw);max-height:80vh;overflow:auto;background:#fffaf0;color:var(--ink);border-radius:18px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5);font-size:15px}
@@ -527,7 +779,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <button id="skip" aria-label="跳過，進到下一幕">跳過 ⏭</button>
 <button id="hostBtn" aria-label="控制台">☰</button>
 <div id="host" hidden>
-  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1212-1613</small>
+  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1212-1835</small>
   <h4>場景</h4><div class="row" id="sceneBtns"></div>
   <h4>模擬手機（測試用）</h4>
   <div class="row"><button data-sim="checkin">感應房卡</button><button data-sim="draw">抽一張卡</button><button data-sim="scratch">刮開一張</button><button data-sim="quiz">答一題/下一題</button><button data-sim="wish">放一盞天燈</button><button data-sim="fw">放煙火</button><button data-sim="elev">搭電梯到下一層</button><button data-sim="choice">隨機結局</button><button data-sim="shot">拍一張</button></div>
@@ -623,13 +875,15 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 .popts button{background:rgba(251,244,230,.1);color:var(--paper);border:2px solid rgba(251,244,230,.35);border-radius:14px;padding:12px 14px;font-size:18px;text-align:left;min-height:52px}
 .popts button.pick{border-color:var(--gold);background:rgba(255,201,74,.25)}
 .popts button.right{border-color:#8ff0b8;background:rgba(143,240,184,.3)}
+#showpad[hidden]{display:none}#holdWrap{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:2vh}#holdWrap[hidden]{display:none}#holdBtn{position:relative;width:min(64vw,260px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(circle,rgba(255,210,122,.35),rgba(255,143,184,.12) 60%,transparent 72%)}#holdBtn svg{position:absolute;inset:0;width:100%;height:100%}#holdBtn b{font-family:"Noto Serif TC",serif;font-weight:900;font-size:34px;color:#fff;letter-spacing:.2em}#holdBtn.down{transform:scale(.96)}
 .fwpad{width:100%;max-width:380px;height:56vh;border-radius:28px;background:radial-gradient(circle at 50% 40%,rgba(255,201,74,.25),rgba(255,111,145,.15) 50%,rgba(251,244,230,.05));border:2px dashed rgba(251,244,230,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
 .fwpad b{font-family:"Cormorant Garamond",serif;font-size:90px;font-weight:400;line-height:1}
 #finalImg{width:min(70vw,300px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 </style>
 <div id="phone" hidden>
+  <div id="react" hidden><button data-r="♥">♥️</button><button data-r="🥹">🥹</button><button data-r="😂">😂</button><button data-r="✨">✨</button></div>
   <div class="pv" id="p-key">
-    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1212-1613</small></div>
+    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1212-1835</small></div>
     <p id="keyTip">房卡已讀取。請輸入房號，打開房門。</p>
     <p class="dots" id="pDots">_ _ _</p>
     <div class="pad" id="pad"></div>
@@ -642,8 +896,11 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
   <div class="pv" id="p-welcome">
     <h2 class="serif">Room 826</h2>
     <p>歡迎回家。請抬頭看前方 ✦</p>
+    <p>今天，是我們的第 <b class="dayN" id="dayN2">—</b> 天。</p>
     <p>這間飯店的電梯，會帶你回到我們的每一個時期。</p>
     <ul class="list"><li>1F ・ 2025.08.26 我們的開始</li><li>2F ・ 2025.12.03 第 100 天</li><li>3F ・ 2026.05.20 520</li><li>4F ・ 現在</li><li>5F ・ 未來</li></ul>
+    <p style="margin-top:18px;font-size:14px;opacity:.8">搭電梯前，把拇指放在這顆心上 ↓</p>
+    <button id="pHeart">♥</button>
     <button class="btn next" data-floor="1">搭電梯到 1F</button>
   </div>
   <div class="pv" id="p-scratch">
@@ -709,8 +966,9 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
   <div class="pv" id="p-show">
     <div id="glow" style="position:fixed;inset:0;z-index:-1;transition:background 1s;background:#000"></div>
     <h2>光影秀</h2>
-    <p>把手機舉高，讓它跟著一起亮。<br>點一下螢幕，城堡上會多一道光。</p>
-    <div class="fwpad" id="showpad" style="background:transparent"><b>✦</b><span>點我</span></div>
+    <p id="showTip">你就是那道光。<br>手指在下面滑，大螢幕上的光會跟著你走；<br>點一下，城堡上空就多一朵煙火。</p>
+    <div class="fwpad" id="showpad" style="background:transparent"><b>✦</b><span>滑動，或點一下</span></div>
+    <div id="holdWrap" hidden><div id="holdBtn"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(251,244,230,.2)" stroke-width="6"/><circle id="holdRing" cx="60" cy="60" r="54" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 60 60)"/></svg><b id="holdTxt">按住</b></div><p id="holdSub">按住不要放，把城堡點亮</p></div>
   </div>
   <div class="pv" id="p-parade">
     <h2>夜間遊行</h2>
@@ -719,6 +977,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
   </div>
   <div class="pv" id="p-end">
     <h2 class="serif">Check-out：∞</h2>
+    <div id="sigWrap"><p>最後一件事：在這裡簽名退房。<br>你的筆跡會出現在大螢幕上。</p><canvas id="pSig"></canvas><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="btn alt" id="sigClr">重簽</button><button class="btn" id="sigOk">簽好了</button></div></div>
     <img id="finalImg" alt="我們的四格拍貼" hidden>
     <p id="endTip">謝謝你入住 Room 826。</p>
   </div>
@@ -821,15 +1080,62 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const cv=$('#sky'),cx=cv.getContext('2d');let W,H,stars=[],parts=[];
 function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;stars=Array.from({length:PHONE?90:220},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,p:Math.random()*6}))}
 size();addEventListener('resize',size);
-function burst(x=Math.random()*W,y=Math.random()*H*.5+H*.08,n=90,hues=[45,340,200,280,20]){for(let i=0;i<n;i++){const h=hues[Math.random()*hues.length|0],a=Math.random()*Math.PI*2,s=(Math.random()*4+2)*devicePixelRatio;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h})}}
 function bubbles(n=1){for(let i=0;i<n;i++){const b=document.createElement('i');b.className='bub';const w=12+Math.random()*34;b.style.cssText=`left:${Math.random()*100}vw;width:${w}px;height:${w}px;--dx:${(Math.random()-.5)*20}vw;animation-duration:${10+Math.random()*10}s`;document.body.append(b);setTimeout(()=>b.remove(),21000)}}
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>bubbles(1),PHONE?2600:1400);
-let fwTimer=null;function fireworks(sec=6){clearInterval(fwTimer);let k=0;fwTimer=setInterval(()=>{burst();if(!PHONE)sparkle();if(++k>sec*2)clearInterval(fwTimer)},500)}
+let fwTimer=null;function fireworks(sec=6){clearInterval(fwTimer);let k=0;fwTimer=setInterval(()=>{FX.random(undefined,Math.random()<.3);if(Math.random()<.35)FX.random(undefined,false);if(++k>sec*2)clearInterval(fwTimer)},500)}
 let shoot=[];setInterval(()=>{if(!PHONE&&Math.random()<.6)shoot.push({x:Math.random()*W*.8+W*.2,y:Math.random()*H*.3,l:1})},5000);
 function tick(t){cx.clearRect(0,0,W,H);
  for(const s of shoot){const d=14*devicePixelRatio;s.x-=d;s.y+=d*.45;s.l-=.018;const g=cx.createLinearGradient(s.x,s.y,s.x+160*devicePixelRatio,s.y-72*devicePixelRatio);g.addColorStop(0,`rgba(255,255,255,${Math.max(s.l,0)})`);g.addColorStop(1,'rgba(255,255,255,0)');cx.strokeStyle=g;cx.lineWidth=2.4*devicePixelRatio;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x+160*devicePixelRatio,s.y-72*devicePixelRatio);cx.stroke()}shoot=shoot.filter(s=>s.l>0);for(const s of stars){cx.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));cx.fillStyle=s.r>1.4?'#f6e3b4':'#fff';cx.beginPath();cx.arc(s.x,s.y,s.r*devicePixelRatio,0,7);cx.fill()}
  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.04*devicePixelRatio;p.vx*=.985;p.l-=.011;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=`hsl(${p.h},95%,70%)`;cx.beginPath();cx.arc(p.x,p.y,2.2*devicePixelRatio,0,7);cx.fill()}
  parts=parts.filter(p=>p.l>0);cx.globalAlpha=1;requestAnimationFrame(tick)}
+/* ---------- 煙火引擎：全螢幕、升空、形狀、拖尾、照亮夜空 ---------- */
+const FX=(()=>{const c=$('#fx'),g=c.getContext('2d');let W2,H2,D,P=[],R=[],F=[],run=false,onBoom=null;
+ function sz(){D=Math.min(devicePixelRatio||1,2);W2=c.width=innerWidth*D;H2=c.height=innerHeight*D}sz();addEventListener('resize',sz);
+ const HUES={gold:[44,95,62],pink:[340,95,72],blue:[200,95,68],violet:[275,90,74],green:[150,85,62],red:[2,95,64],white:[50,30,96],orange:[24,100,62]};
+ const pick=a=>a[Math.random()*a.length|0];
+ const col=h=>typeof h==='string'?(HUES[h]||HUES.gold):[h,95,66];
+ function pt(x,y,vx,vy,cl,o={}){if(P.length>5200)return;P.push({x,y,px:x,py:y,vx,vy,c:cl,l:1,dc:o.dc||(.010+Math.random()*.008),dr:o.dr||.965,gr:(o.gr??.045)*D,s:(o.s||1.6)*D,tw:o.tw||0,cr:o.cr||0,k:o.k||0})}
+ function flash(x,y,cl,r=.5,a=.5){if(F.length>3)return;F.push({x,y,c:cl,r:r*Math.min(W2,H2),a})}
+ const TXT={};function textPts(s){if(TXT[s])return TXT[s];const o=document.createElement('canvas'),q=o.getContext('2d'),S=120;o.width=S*s.length*.8+40;o.height=S*1.3;q.fillStyle='#fff';q.font=`900 ${S}px "Noto Serif TC",serif`;q.textAlign='center';q.textBaseline='middle';q.fillText(s,o.width/2,o.height/2);const d=q.getImageData(0,0,o.width,o.height).data,out=[];for(let y=0;y<o.height;y+=5)for(let x=0;x<o.width;x+=5)if(d[(y*o.width+x)*4+3]>128)out.push([(x-o.width/2)/S,(y-o.height/2)/S]);return TXT[s]=out}
+ function explode(x,y,type,h,h2){const cl=col(h),c2=col(h2||h),U=Math.min(W2,H2),big=type!=='small';
+  if(onBoom)onBoom(x/W2,y/H2,cl,big);flash(x,y,cl,big?.5:.28,big?.26:.14);
+  const sp=(R0,dr)=>R0*U*(1-dr);
+  if(type==='peony'||type==='small'||type==='big'){const n=type==='small'?60:type==='big'?200:130,dr=.955,v=sp(type==='small'?.16:type==='big'?.34:.26,dr);for(let i=0;i<n;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*.25+.75;pt(x,y,Math.cos(a)*v*r,Math.sin(a)*v*r,i%4?cl:c2,{dr,tw:Math.random()<.3?1:0})}
+   if(type==='big'){const v2=sp(.17,dr);for(let i=0;i<70;i++){const a=i/70*6.283;pt(x,y,Math.cos(a)*v2,Math.sin(a)*v2,HUES.white,{dr,s:1.3})}}}
+  else if(type==='willow'){const dr=.975,v=sp(.24,dr);for(let i=0;i<150;i++){const a=Math.random()*6.283,r=Math.random()*.3+.7;pt(x,y,Math.cos(a)*v*r,Math.sin(a)*v*r,HUES.gold,{dr,dc:.0045+Math.random()*.003,gr:.03,s:1.4,tw:1})}}
+  else if(type==='ring'){const dr=.955,v=sp(.27,dr),rot=Math.random()*3.14,tilt=.35+Math.random()*.5;for(let i=0;i<90;i++){const a=i/90*6.283,ux=Math.cos(a),uy=Math.sin(a)*tilt;pt(x,y,(ux*Math.cos(rot)-uy*Math.sin(rot))*v,(ux*Math.sin(rot)+uy*Math.cos(rot))*v,cl,{dr,gr:.025,s:1.9})}explode(x,y,'small',h2||'white')}
+  else if(type==='heart'){const dr=.94,v=sp(.017,dr);for(let i=0;i<140;i++){const t=i/140*6.283,hx=16*Math.sin(t)**3,hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));pt(x,y,hx*v,hy*v,HUES.pink,{dr,gr:.012,dc:.0075,s:2.1})}}
+  else if(type==='palm'){const dr=.965,v=sp(.3,dr);for(let k=0;k<9;k++){const a=k/9*6.283+Math.random()*.2;for(let j=0;j<16;j++){const r=1-j*.035;pt(x,y,Math.cos(a)*v*r,Math.sin(a)*v*r,cl,{dr,dc:.007,gr:.05,s:2.4-j*.08})}}}
+  else if(type==='crackle'){const dr=.955,v=sp(.22,dr);for(let i=0;i<110;i++){const a=Math.random()*6.283;pt(x,y,Math.cos(a)*v,Math.sin(a)*v,HUES.gold,{dr,cr:1,dc:.014})}}
+  else if(type.startsWith('text:')){const pts=textPts(type.slice(5)),dr=.9,S=U*.42,v=S*(1-dr);for(const [px,py] of pts)pt(x,y,px*v,py*v,(px+py)%0.4<.2?cl:c2,{dr,gr:.004,dc:.0042+Math.random()*.001,s:2.8})}
+  kick()}
+ function rocket(xf,yf,type,h,h2,delay=0){setTimeout(()=>{const x=xf*W2,ty=yf*H2,x0=x+(Math.random()-.5)*W2*.06;R.push({x:x0,y:H2+10,sx:x0,sy:H2+10,tx:x,ty,t0:performance.now(),T:950+Math.random()*400,type,h,h2});kick()},delay)}
+ function kick(){if(!run){run=true;requestAnimationFrame(loop)}}
+ function loop(){g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.2)';g.fillRect(0,0,W2,H2);g.globalCompositeOperation='lighter';
+  for(const r of R){const k=Math.min(1,(performance.now()-r.t0)/r.T),e=1-(1-k)**2.2;const nx=r.sx+(r.tx-r.sx)*e,ny=r.sy+(r.ty-r.sy)*e;g.strokeStyle='rgba(255,220,160,.9)';g.lineWidth=2.2*D;g.beginPath();g.moveTo(r.x,r.y);g.lineTo(nx,ny);g.stroke();
+   if(Math.random()<.8)pt(nx,ny,(Math.random()-.5)*D,Math.random()*1.5*D,HUES.orange,{dc:.04,s:1.1,gr:.02});r.x=nx;r.y=ny;if(k>=1){r.dead=1;explode(r.tx,r.ty,r.type,r.h,r.h2)}}
+  R=R.filter(r=>!r.dead);
+  for(const f of F){const gr=g.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);gr.addColorStop(0,`hsla(${f.c[0]},${f.c[1]}%,${f.c[2]}%,${f.a*.5})`);gr.addColorStop(1,'hsla(0,0%,0%,0)');g.fillStyle=gr;g.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2);f.a*=.8}F=F.filter(f=>f.a>.02);
+  const add=[];for(const p of P){p.px=p.x;p.py=p.y;p.vx*=p.dr;p.vy=p.vy*p.dr+p.gr;p.x+=p.vx;p.y+=p.vy;p.l-=p.dc;
+   if(p.cr&&p.l<.55&&!p.k){p.k=1;for(let i=0;i<4;i++)add.push([p.x,p.y,(Math.random()-.5)*3*D,(Math.random()-.5)*3*D])}
+   const a=Math.max(0,p.l)*(p.tw?(.55+.45*Math.sin(p.l*60)):1);if(a<=0)continue;g.strokeStyle=`hsla(${p.c[0]},${p.c[1]}%,${Math.min(96,p.c[2]+(1-p.l)*-10+p.l*14)}%,${a})`;g.lineWidth=p.s*Math.max(.4,p.l);g.lineCap='round';g.beginPath();g.moveTo(p.px,p.py);g.lineTo(p.x+.01,p.y);g.stroke()}
+  P=P.filter(p=>p.l>0&&p.y<H2+40);for(const a of add)pt(a[0],a[1],a[2],a[3],HUES.white,{dc:.05,s:1,dr:.9,gr:.02});
+  if(P.length||R.length||F.length)requestAnimationFrame(loop);else{run=false;g.clearRect(0,0,W2,H2)}}
+ const TYPES=['peony','peony','ring','willow','palm','crackle','big'],HS=['gold','pink','blue','violet','green','red','orange'];
+ return{rocket,explode:(xf,yf,t,h,h2)=>explode(xf*W2,yf*H2,t,h,h2),
+  random(xf,big){rocket(xf??(.1+Math.random()*.8),.16+Math.random()*.3,big?pick(['big','heart','ring','palm','willow']):pick(TYPES.slice(0,6)),pick(HS),pick(HS))},
+  barrage(n=12,ms=220,types){for(let i=0;i<n;i++)rocket(.06+Math.random()*.88,.14+Math.random()*.32,types?pick(types):pick(TYPES),pick(HS),pick(HS),i*ms)},
+  curtain(n=9,delay=0){for(let i=0;i<n;i++)rocket((i+.5)/n,.18+(i%2)*.06,'willow','gold','gold',delay+i*90)},
+  trail(xf,yf,h){const cl=col(h||'gold');for(let i=0;i<5;i++)pt(xf*W2,yf*H2,(Math.random()-.5)*2.4*D,(Math.random()-.5)*2.4*D,i%2?cl:HUES.white,{dc:.025+Math.random()*.02,dr:.94,gr:.03,s:1.5,tw:1});kick()},
+  set onBoom(f){onBoom=f}}})();
+window.FX=FX;
+{const st=new Date(2025,7,26),nw=new Date(),n=Math.floor((new Date(nw.getFullYear(),nw.getMonth(),nw.getDate())-st)/864e5)+1;for(const id of ['dayN1','dayN2']){const e=document.getElementById(id);if(e)e.textContent=n}}
+/* 舊的 burst() 改走新引擎：座標仍是 sky 畫布像素 */
+function burst(x,y,n=90,hues){const xf=(x??Math.random()*W)/W,yf=(y??(Math.random()*H*.5+H*.08))/H;FX.explode(xf,yf,n>=150?'big':n<=40?'small':pick2(['peony','ring','crackle','palm']),hues?hues[Math.random()*hues.length|0]:pick2(['gold','pink','blue','violet','green']))}
+function pick2(a){return a[Math.random()*a.length|0]}
+let lastBoomTx=0;if(!PHONE)FX.onBoom=(x,y,c,big)=>{const hs=`hsl(${c[0]},${c[1]}%,${c[2]}%)`;
+ for(const el of [$('#castle'),$('#showSvg')]){if(el&&el.getClientRects().length)el.animate([{filter:`brightness(${big?1.9:1.4}) drop-shadow(0 0 ${big?60:30}px ${hs})`},{filter:'brightness(1) drop-shadow(0 0 0 transparent)'}],{duration:big?900:600,easing:'ease-out'})}
+ const n=performance.now();if(n-lastBoomTx>180&&typeof send==='function'){lastBoomTx=n;send('sp',{kind:'boom',c:hs,big:big?1:0})}};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(tick);else tick(0);
 addEventListener('pointermove',e=>{if(PHONE||Math.random()>.35)return;parts.push({x:e.clientX*devicePixelRatio,y:e.clientY*devicePixelRatio,vx:(Math.random()-.5)*1.5,vy:-Math.random()*1.5,l:.8,h:45})});
 
@@ -951,7 +1257,7 @@ if(!PHONE){$('#screen').hidden=false;
  let qi=0,qPts=0,qLock=false;
  function qShow(i,reset){if(reset){qPts=0;$('#qPts').textContent='0'}qi=i;qLock=false;if(i>=QUIZ.length)return qFinal();const [q,opts]=QUIZ[i];$('#qRound').textContent=`Q${i+1} / ${QUIZ.length}`;$('#qQ').textContent=q;
   $('#qOpts').innerHTML=opts.map((o,k)=>`<div data-k="${k}"><b>${'ABCD'[k]}</b><span></span></div>`).join('');$$('#qOpts div').forEach((d,k)=>d.querySelector('span').textContent=opts[k]);$('#qNote').textContent='在手機上選一個答案';sparkle()}
- async function qAnswer(i,a){if(i!==qi)qShow(i);if(qLock)return;qLock=true;const [,,ok,note]=QUIZ[i],ds=$$('#qOpts div');ds[a]&&ds[a].classList.add('pick');$('#qNote').textContent='……';
+ async function qAnswer(i,a){if(i!==qi)qShow(i);if(qLock)return;qLock=true;const [,,ok,note]=QUIZ[i],ds=$$('#qOpts div');ds.forEach(x=>x.classList.remove('hov'));ds[a]&&ds[a].classList.add('pick');$('#qNote').textContent='……';
   for(let k=0;k<6;k++)setTimeout(()=>bell(300+k*60,0,.2,.06),k*220);await sleep(1600);
   ds.forEach((d,k)=>d.classList.add(k===ok?'right':'wrong'));
   if(a===ok){qPts++;$('#qPts').textContent=qPts;chime();burst(W/2,H*.5,110);$('#qNote').textContent='答對了！'+note}else{bell(220,0,.6,.12);bell(196,.25,.8,.12);$('#qNote').textContent='答錯了～ '+note}}
@@ -960,13 +1266,30 @@ if(!PHONE){$('#screen').hidden=false;
  /* 煙火秀 */
  let fwN=0;
  function boom(big){if(!ac||!SFX)return;const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/d.length*6);const s2=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=big?500:900;g.gain.value=big?.6:.3;s2.buffer=b;s2.connect(f);f.connect(g);g.connect(ac.destination);s2.start()}
- function fwShot(x,big){const X=Math.max(.05,Math.min(.95,x||Math.random()))*W,Y=H*(.12+Math.random()*.35);burst(X,Y,big?220:90);if(big){setTimeout(()=>burst(X-W*.06,Y+H*.05,120),180);setTimeout(()=>burst(X+W*.06,Y+H*.04,120),320)}boom(big);sparkle();
-  fwN++;$('#fwCount').textContent=fwN;if(fwN===30){unlockKey=true;$('#fwMsg').textContent='解鎖：滿天煙火 ✦';fireworks(12);musicBox();setTimeout(()=>{if(cur==='fw')overlay('Room 826 永遠營業中','—— 謝謝你，讓我的日子不再千篇一律',{ms:7000})},2500)}}
+ function fwShot(x,big){const xf=Math.max(.06,Math.min(.94,x||Math.random()));fwN++;$('#fwCount').textContent=fwN;
+  if(fwN%10===0&&fwN<30){FX.rocket(xf,.26,'heart','pink');FX.rocket(Math.max(.1,xf-.18),.34,'ring','gold','pink',350);FX.rocket(Math.min(.9,xf+.18),.34,'ring','gold','pink',500);$('#fwMsg').textContent=`${fwN} 顆 ♥ 再 ${30-fwN} 顆`}
+  else if(big)FX.rocket(xf,.18+Math.random()*.14,pick2(['big','willow','palm','heart']),pick2(['gold','pink','blue','violet']),pick2(['white','gold']));
+  else FX.random(xf,false);
+  if(fwN===30){unlockKey=true;$('#fwMsg').textContent='解鎖：滿天煙火 ✦';fwFinale()}}
+ async function fwFinale(){FX.barrage(14,160);await sleep(2600);if(cur!=='fw')return;FX.rocket(.5,.3,'text:826','gold','pink');await sleep(1800);FX.rocket(.25,.32,'heart','pink');FX.rocket(.75,.32,'heart','pink',200);await sleep(1600);FX.curtain(11);await sleep(1500);FX.rocket(.5,.28,'text:∞','pink','violet');fireworks(8);musicBox();await sleep(5500);if(cur==='fw')overlay('Room 826 永遠營業中','—— 謝謝你，讓我的日子不再千篇一律',{ms:7000})}
  /* 天燈：吹氣時先在底部亮起來 */
+ function wishTyping(x){let l=$('#preLan');if(!l){l=document.createElement('i');l.id='preLan';l.className='lan big';l.style.cssText='animation:none;bottom:4vh;--w:min(12vw,150px);margin-left:calc(min(12vw,150px)/-2)';document.body.append(l)}l.classList.add('typing');l.textContent=x||'';$('#wishHint').textContent=x?'他正在寫願望……':'在手機寫下一個願望，往上滑，放它飛'}
  function blowLevel(v){if(cur!=='wish')return;let l=$('#preLan');if(!l){l=document.createElement('i');l.id='preLan';l.className='lan big';l.style.cssText='animation:none;bottom:4vh;--w:min(12vw,150px);margin-left:calc(min(12vw,150px)/-2)';l.textContent='✦';document.body.append(l)}
   v=Math.max(0,Math.min(1,v||0));l.style.filter=`brightness(${.7+v*.9})`;l.style.boxShadow=`0 0 ${30+v*120}px ${10+v*50}px rgba(255,170,80,${.35+v*.4})`;l.style.transform=`translateY(${-v*4}vh) scale(${1+v*.25})`;$('#wishHint').textContent=v>.1?'他正在吹氣……':'在手機寫下一個願望，對手機吹一口氣，或往上滑'}
  /* 最後的選擇與結局 */
  let unlockKey=false;
+ const POSES=[['比一個 826','POSE 1'],['看著對方，不准笑','POSE 2'],['靠近一點，再近一點','POSE 3'],['今晚最開心的笑','POSE 4']];
+ function poseShow(n){const P=$('#pose');if(n>=4){P.textContent='';return}P.innerHTML='';P.append(POSES[n][0]);const sm=document.createElement('small');sm.textContent=`第 ${n+1} 張 ・ ${POSES[n][1]}`;P.append(sm);P.animate([{opacity:0,transform:'translateY(20px) scale(.9)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.2,1.4,.4,1)'})}
+ function doorTouch(e,p){const d=$(`#doors .dr[data-k="${e}"]`);if(!d||d.classList.contains('pick'))return;$$('#doors .dr').forEach(x=>{if(x!==d){x.classList.remove('touch');x.style.transform=''}});
+  if(p<=0){d.classList.remove('touch');d.style.transform='';return}d.classList.add('touch');d.style.transition='transform .15s linear';d.style.transform=`perspective(900px) rotateY(${(-p*32).toFixed(1)}deg)`;if(Math.random()<.4)FX.trail(.5,.5,'gold')}
+ let sigLast=null;function sigDraw(pts){const c=$('#sigC'),g=c.getContext('2d');if(c.width!==c.offsetWidth*2){c.width=c.offsetWidth*2;c.height=c.offsetHeight*2}g.strokeStyle='#ffe39a';g.lineWidth=5;g.lineCap='round';g.lineJoin='round';g.shadowColor='#ffd27a';g.shadowBlur=12;
+  for(const [x,y,n] of pts){const X=x*c.width,Y=y*c.height;if(n||!sigLast){sigLast=[X,Y];continue}g.beginPath();g.moveTo(sigLast[0],sigLast[1]);g.lineTo(X,Y);g.stroke();sigLast=[X,Y]}$('#sigHint').textContent='他正在簽名……'}
+ function sigReset(){const c=$('#sigC');c.getContext('2d').clearRect(0,0,c.width,c.height);sigLast=null;$('#stamp').classList.remove('on');$('#sigHint').textContent='請在手機上簽名退房'}
+ async function sigDone(){if($('#stamp').classList.contains('on'))return;$('#sigHint').textContent='退房完成。房間會一直為你保留。';$('#stamp').classList.add('on');{const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}FX.barrage(10,160);setTimeout(()=>FX.rocket(.5,.3,'text:∞','pink','gold'),1800);setTimeout(()=>FX.curtain(11),3400);musicBox()}
+ const RXC={};function react(r){const e=document.createElement('i');e.className='rx';e.textContent=r==='♥'?'♥':r;if(r==='♥')e.style.color='#ff6f91';e.style.left=(8+Math.random()*84)+'vw';e.style.setProperty('--dx',((Math.random()-.5)*18).toFixed(1)+'vw');e.style.setProperty('--r',((Math.random()-.5)*40).toFixed(0)+'deg');document.body.append(e);setTimeout(()=>e.remove(),4300);
+  const n=Date.now();RXC[r]=(RXC[r]||[]).filter(t=>n-t<3000);RXC[r].push(n);if(RXC[r].length===6){RXC[r]=[];const c=document.createElement('div');c.className='rxCombo';c.textContent=r+' ×6';document.body.append(c);setTimeout(()=>c.remove(),1900);if(r==='♥')FX.rocket(.5,.3,'heart','pink');else FX.random(.5,true)}}
+ let hbT=null,bpm=0;function heartOn(on){const H=$('#heartBig');clearInterval(hbT);if(!on){H.classList.remove('on');return}if(cur!=='door'&&cur!=='lobby')return;H.classList.add('on');bpm=72;
+  const beat=()=>{bpm=Math.min(118,bpm+2+Math.random()*3);$('#bpm').textContent=Math.round(bpm)+' BPM';H.querySelector('b').animate([{transform:'scale(1)'},{transform:'scale(1.22)',offset:.15},{transform:'scale(1)',offset:.3},{transform:'scale(1.12)',offset:.45},{transform:'scale(1)'}],{duration:60000/bpm*1.6,easing:'ease-out'})};beat();hbT=setInterval(beat,750)}
  function doorsShow(){$('#doors').innerHTML=ENDINGS.map(([k,t,en,no])=>`<div class="dr${k==='call'?' secret':''}" data-k="${k}" ${k==='call'&&!unlockKey?'hidden':''}><i class="plate">${no}</i><b>${en}</b><span>${t}</span><i class="knob"></i><i class="glowline"></i></div>`).join('');chime();
   setTimeout(()=>{if(cur!=='choice')return;const d=$('#doors .dr.secret:not([hidden])')||$$('#doors .dr')[3];if(d){d.classList.add('shake');[0,.18,.36].forEach(t=>bell(140,t,.25,.2));setTimeout(()=>d.classList.remove('shake'),900)}},4500)}
  async function typeLine(el,txt,ms=90){el.textContent='';for(const ch of [...txt]){el.textContent+=ch;await sleep(ms)}}
@@ -976,7 +1299,7 @@ if(!PHONE){$('#screen').hidden=false;
   await new Promise(r=>{vs.onended=r;vs.onerror=r;const iv=setInterval(()=>{if(!live()){vs.pause();clearInterval(iv);r()}},300);setTimeout(r,300000)});M.innerHTML='';send('sp',{kind:'voice',on:0});if(bgmOK)bgmFade(bgmTarget,2000);return true}
  async function voiceBreak(live,L,S,M){if(!live())return;S.textContent='';await typeLine(L,'還有一段話，想親口對你說。',110);await sleep(1200);document.body.style.transition='filter 1.5s';document.body.style.filter='brightness(.6)';const ok=await playVoice(live,L,M);document.body.style.filter='';return ok}
  async function ending(k){const my=++endRun;const live=()=>my===endRun;
-  $$('#doors .dr').forEach(d=>d.classList.add(d.dataset.k===k?'pick':'out'));[0,.12].forEach(t=>bell(180,t,.5,.18));await sleep(900);{const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}chime();await sleep(2200);if(!live())return;
+  $$('#doors .dr').forEach(d=>{d.style.transform='';d.style.transition='';d.classList.remove('touch');d.classList.add(d.dataset.k===k?'pick':'out')});[0,.12].forEach(t=>bell(180,t,.5,.18));await sleep(900);{const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}chime();await sleep(2200);if(!live())return;
   go('ending',{silent:true});endRun=my;const L=$('#endLine'),S=$('#endSub'),M=$('#endMedia');L.textContent='';S.textContent='';M.innerHTML='';$('#ckBar').hidden=true;
   const noise=(sec=.6,v=.35)=>{if(!ac||!SFX)return;const bf=ac.createBuffer(1,ac.sampleRate*sec,ac.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const src=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;src.buffer=bf;src.connect(g);g.connect(ac.destination);src.start()};
   const alarm=n=>{for(let i=0;i<n;i++){bell(880,i*.5,.25,.2);bell(660,i*.5+.25,.25,.2)}};
@@ -1019,11 +1342,11 @@ if(!PHONE){$('#screen').hidden=false;
  /* 煙火倒數 */
  let cdRun=0;
  async function countdown(){const my=++cdRun,C=$('#cd'),B=$('#cdN');if(bgmOK)bgmFade(bgmTarget*.35,1500);await sleep(1800);if(my!==cdRun)return;C.classList.add('on');$('#fwCount').style.opacity=0;
-  for(let n=10;n>=1;n--){if(my!==cdRun){C.classList.remove('on');$('#fwCount').style.opacity='';return}B.textContent=n;send('sp',{kind:'cd',n});bell(n<=3?880:660,0,.5,.12);
+  for(let n=10;n>=1;n--){if(my!==cdRun){C.classList.remove('on');$('#fwCount').style.opacity='';return}B.textContent=n;send('sp',{kind:'cd',n});if(n===1)FX.barrage(6,30,['big','peony','ring']);bell(n<=3?880:660,0,.5,.12);
    B.animate([{transform:'scale(1.6)',opacity:0,filter:'blur(10px)'},{transform:'scale(1)',opacity:1,filter:'none',offset:.3},{transform:'scale(.85)',opacity:.2}],{duration:1000,easing:'ease-out'});
    $('#cdRing').animate([{transform:'scale(.6)',opacity:1},{transform:'scale(1.25)',opacity:0}],{duration:1000,easing:'ease-out'});await sleep(1000)}
   if(my!==cdRun)return;C.classList.remove('on');$('#fwCount').style.opacity='';send('sp',{kind:'cd',n:0});if(bgmOK){const a=bgmEl();a.volume=Math.min(1,bgmTarget);bgmFade(1,800)}
-  for(let i=0;i<6;i++)setTimeout(()=>{burst(W*(.15+Math.random()*.7),H*(.15+Math.random()*.3),200,[45,40,30,350,200]);boom(true)},i*220);fireworks(8);
+  FX.curtain(9,600);setTimeout(()=>FX.barrage(10,180),1600);setTimeout(()=>fireworks(6),3500);
   $('#fwMsg').textContent='換你點燃了 ✦ 放到 30 顆，有東西會解鎖';setTimeout(()=>{if(bgmOK)bgmFade(bgmTarget,4000)},9000)}
  /* 光影秀：跟著音樂的城堡投影 */
  let showRun=0,an=null,anBuf=null;
@@ -1031,34 +1354,49 @@ if(!PHONE){$('#screen').hidden=false;
  function level(t){if(an){an.getByteFrequencyData(anBuf);let s=0;for(let i=1;i<12;i++)s+=anBuf[i];return Math.min(1,s/(11*200))}return .5+.5*Math.sin(t/260)*Math.sin(t/900)}
  const PAL=[['#e2c07d','#3a2a10'],['#ff8fb8','#3a1026'],['#8fd3ff','#0e2a44'],['#b48cff','#24164a'],['#9ff0c8','#0e3a2a'],['#ffd27a','#4a2a0a']];
  function showColor(i){const [c,bg]=PAL[i%PAL.length];$('#s-show').style.setProperty('--sc',c);$('#shWash').setAttribute('fill',bg);send('sp',{kind:'glow',c})}
- async function lightShow(){const my=++showRun,live=()=>my===showRun&&cur==='show',T=$('#shT'),S=$('#shS'),img=$('#shImg');
+ let holdOn=false,holdP=0,swBox=[],wandT=null,wx=.5,wy=.5;
+ function setHold(p){holdP=Math.max(holdP,Math.min(1,p));$('#shFill').setAttribute('y',(600-holdP*620).toFixed(1));$('#litPct').textContent=holdP>=1?'✦ 點亮了 ✦':Math.round(holdP*100)+' %';$('#s-show').style.setProperty('--lvl',(.3+holdP*.7).toFixed(2));
+  if(Math.random()<.35)FX.trail(.2+Math.random()*.6,.9-holdP*.6,pick2(['gold','pink']))}
+ function wandMove(x,y){if(cur!=='show')return;const w=$('#wand');wx=x;wy=y;w.style.transform=`translate(${(x*innerWidth).toFixed(0)}px,${(y*innerHeight).toFixed(0)}px)`;w.classList.add('on');clearTimeout(wandT);wandT=setTimeout(()=>w.classList.remove('on'),1600);
+  FX.trail(x,y,pick2(['gold','pink','blue','white']));
+  if(!swBox.length)swBox=$$('#showSvg .sw').map(e=>{const b=e.getBoundingClientRect();return[e,(b.left+b.width/2)/innerWidth,(b.top+b.height/2)/innerHeight]});
+  for(const [e,ex,ey] of swBox){if(Math.hypot((ex-x)*innerWidth,(ey-y)*innerHeight)<innerHeight*.13){e.classList.add('hot');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('hot'),1400)}}}
+ addEventListener('resize',()=>swBox=[]);
+ async function lightShow(){swBox=[];const my=++showRun,live=()=>my===showRun&&cur==='show',T=$('#shT'),S=$('#shS'),img=$('#shImg');
   T.classList.remove('on');S.classList.remove('on');$('#beams').classList.remove('on');img.setAttribute('opacity',0);$('#shWash').setAttribute('fill','#070a1a');$$('#shTrace .trace').forEach(p=>{p.style.transition='none';p.style.strokeDashoffset=1;p.style.opacity=0});
   $('#castle').style.opacity=0;analyser();musicBox();if(bgmOK)bgmFade(1,2000);send('sp',{kind:'showon'});
-  const sc=$('#shSpark'),g=sc.getContext('2d');const rs=()=>{sc.width=sc.offsetWidth*devicePixelRatio;sc.height=sc.offsetHeight*devicePixelRatio};rs();let sp=[];
-  window._shSpark=(x,y,c)=>{for(let i=0;i<60;i++){const a=Math.random()*7,v=(Math.random()*5+2)*devicePixelRatio;sp.push({x:x*sc.width,y:y*sc.height,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:c||getComputedStyle($('#s-show')).getPropertyValue('--sc')||'#fff'})}};
-  const loop=t=>{if(my!==showRun)return;const lv=level(t);$('#s-show').style.setProperty('--lvl',lv.toFixed(3));g.clearRect(0,0,sc.width,sc.height);
-   for(const p of sp){p.x+=p.vx;p.y+=p.vy;p.vy+=.05*devicePixelRatio;p.l-=.015;g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.4*devicePixelRatio,0,7);g.fill()}sp=sp.filter(p=>p.l>0);g.globalAlpha=1;
-   if(lv>.82&&Math.random()<.25)window._shSpark(.15+Math.random()*.7,.25+Math.random()*.3);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+  let lastBeat=0,prevLv=0,beatOn=false;
+  window._shSpark=(x,y)=>FX.rocket(Math.max(.06,Math.min(.94,x)),Math.max(.12,Math.min(.5,y)),pick2(['peony','ring','crackle','palm']),pick2(['gold','pink','blue','violet','green']),'white');
+  const loop=t=>{if(my!==showRun)return;const lv=level(t);$('#s-show').style.setProperty('--lvl',lv.toFixed(3));
+   if(beatOn&&lv-prevLv>.12&&lv>.55&&t-lastBeat>650){lastBeat=t;FX.random(undefined,lv>.85)}prevLv=prevLv*.8+lv*.2;requestAnimationFrame(loop)};requestAnimationFrame(loop);
   const say=async(t,s2,ms=3200)=>{T.textContent=t;S.textContent=s2||'';T.classList.add('on');S.classList.toggle('on',!!s2);await sleep(ms);T.classList.remove('on');S.classList.remove('on');await sleep(900)};
   await sleep(1500);if(!live())return;
   /* 1. 金線描出城堡 */
   await say('Our ∞ Hotel','NIGHT LIGHT SHOW',3600);if(!live())return;
   $$('#shTrace .trace').forEach((p,i)=>{p.style.opacity=1;p.style.transition=`stroke-dashoffset 2.4s ease ${i*.12}s`;requestAnimationFrame(()=>p.style.strokeDashoffset=0)});await sleep(3600);if(!live())return;
   /* 2. 顏色流動、光束 */
-  $('#beams').classList.add('on');for(let i=0;i<6;i++){if(!live())return;showColor(i);const sw=$('#shSweep');sw.setAttribute('opacity',1);sw.animate([{transform:'translateX(0)'},{transform:'translateX(1600px)'}],{duration:1600,easing:'ease-in-out'});fireworks(1);await sleep(1800)}
+  beatOn=true;$('#beams').classList.add('on');for(let i=0;i<6;i++){if(!live())return;showColor(i);const sw=$('#shSweep');sw.setAttribute('opacity',1);sw.animate([{transform:'translateX(0)'},{transform:'translateX(1600px)'}],{duration:1600,easing:'ease-in-out'});FX.rocket(i%2?.78:.22,.22,['peony','ring','palm','willow','crackle','big'][i],['gold','pink','blue','violet','green','orange'][i],'white');await sleep(1800)}
   /* 3. 照片投在城堡上 */
-  await say('那些我們走過的日子','',2800);if(!live())return;
+  beatOn=false;await say('那些我們走過的日子','',2800);if(!live())return;
   for(let i=0;i<PHOTOS.length;i++){if(!live())return;showColor(i);img.setAttribute('href',PHOTOS[i][0]);img.setAttribute('opacity',0);
    img.animate([{opacity:0,transform:'scale(1.15)'},{opacity:.92,transform:'scale(1.02)',offset:.25},{opacity:.92,transform:'scale(1)',offset:.8},{opacity:0,transform:'scale(.98)'}],{duration:3200,easing:'ease-in-out'});
    S.textContent=PHOTOS[i][1];S.classList.add('on');await sleep(3200)}
   S.classList.remove('on');img.setAttribute('opacity',0);
   /* 4. 時間的光 */
-  for(const [d,n] of [['2025.08.26','開始'],['2025.12.03','第 100 天'],['2026.05.20','520'],['2026.08.26','一週年'],[today,'今晚']]){if(!live())return;showColor(Math.random()*6|0);window._shSpark(.5,.45);await say(d,n,1500)}
+  for(const [d,n,f] of [['2025.08.26','開始','text:826'],['2025.12.03','第 100 天','text:100'],['2026.05.20','520','text:520'],['2026.08.26','一週年','heart'],[today,'今晚','text:∞']]){if(!live())return;showColor(Math.random()*6|0);FX.rocket(.5,.4,f,pick2(['gold','pink','blue','violet']),'white');FX.rocket(.2,.46,'ring','gold','pink',400);FX.rocket(.8,.46,'ring','gold','pink',550);await sleep(1300);await say(d,n,2600)}beatOn=true;
+  /* 4.5 由他親手點亮城堡 */
+  if(!live())return;beatOn=false;await say('最後這一幕，交給你','',2600);if(!live())return;
+  T.textContent='把城堡點亮';S.textContent='請按住手機';T.classList.add('on');S.classList.add('on');$('#litPct').textContent='0 %';$('#litPct').classList.add('on');
+  holdOn=true;holdP=0;send('sp',{kind:'hold',on:1});
+  const t0=Date.now();await new Promise(r=>{const ck=setInterval(()=>{if(!live()||holdP>=1||Date.now()-t0>30000){clearInterval(ck);r()}else if(Date.now()-t0>22000){setHold(holdP+.02)}},100)});
+  holdOn=false;send('sp',{kind:'hold',on:0});if(!live())return;setHold(1);T.classList.remove('on');S.classList.remove('on');$('#litPct').textContent='✦ 點亮了 ✦';
+  {const f=$('#flash');if(f){f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}}FX.curtain(13);await sleep(1400);$('#litPct').classList.remove('on');
+  $('#shFill').animate([{opacity:.9},{opacity:0}],{duration:2500,fill:'forwards'});setTimeout(()=>{$('#shFill').setAttribute('y',600);$('#shFill').getAnimations().forEach(a=>a.cancel())},2600);beatOn=true;
   /* 5. 終曲 */
-  if(!live())return;for(let i=0;i<10;i++)setTimeout(()=>{showColor(i);window._shSpark(Math.random()*.8+.1,Math.random()*.4+.2)},i*350);fireworks(14);
+  if(!live())return;for(let i=0;i<10;i++)setTimeout(()=>showColor(i),i*350);FX.barrage(16,140);setTimeout(()=>FX.curtain(13),2400);setTimeout(()=>{FX.rocket(.3,.42,'heart','pink');FX.rocket(.7,.42,'heart','pink',150)},4200);setTimeout(()=>fireworks(10),5200);
   await say('Room 826','永遠營業中 ・ ∞',6000);if(!live())return;
   await say('謝謝你，住進我的生活','',4200);if(!live())return;
-  send('sp',{kind:'showoff'});$('#castle').style.opacity='';go('parade')}
+  beatOn=false;send('sp',{kind:'showoff'});$('#castle').style.opacity='';go('parade')}
  /* 夜間遊行 */
  let paradeRun=0;
  async function parade(){const my=++paradeRun;$$('.float').forEach(f=>f.remove());const L=$('#lights');L.innerHTML=Array.from({length:24},(_,i)=>`<i style="--y:${Math.round(18*Math.sin(i/23*Math.PI))};animation-delay:${(i%5)*.3}s"></i>`).join('');
@@ -1080,7 +1418,7 @@ if(!PHONE){$('#screen').hidden=false;
   hideFlip();hideOverlay();applyBg(k);if(!floorOf(k)){$('#floorTag').classList.remove('on')}else{curFloor=floorOf(k);const f=FLOORS.find(x=>x.n===curFloor);if(f){$('#floorTag').textContent=`${f.n}F ・ ${f.date==='TODAY'?today:f.date} ・ ${f.name}`;$('#floorTag').classList.add('on')}}{const sc=$('#s-'+k);if(sc&&!matchMedia('(prefers-reduced-motion:reduce)').matches)[...sc.children].filter(c=>c.tagName!=='STYLE').forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(26px)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'none'}],{duration:1400,delay:300+i*180,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}))}$('#castle').classList.toggle('dim',!['lobby','door','end'].includes(k));lanterns(k==='wish');if(k==='draw')resetDraw();else toneSet(0);
   if(k!=='reel'){reelRun++;stopBox()}
   if(k==='lobby')$('#s-door').classList.remove('open');
-  if(k==='door')openDoor();if(k==='scratch')scrLoad(0);if(k==='quiz')qShow(0,true);if(k==='fw'){fwN=0;$('#fwCount').textContent='0';$('#fwMsg').textContent='放到 30 顆，有東西會解鎖';countdown()}if(k!=='fw')cdRun++;if(k!=='show')$('#castle').style.opacity='';if(k==='parade')parade();else paradeRun++;if(k==='show')lightShow();else showRun++;if(k==='lobby')$('#codeDots').textContent='';if(k!=='lobby'){annRun++;$('#ann').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}}if(k==='choice')doorsShow();if(k!=='ending')endRun++;if(k==='reel')reel();if(k==='booth')booth();if(k==='end'){fireworks(10);musicBox()}
+  if(k==='door')openDoor();if(k==='scratch')scrLoad(0);if(k==='quiz')qShow(0,true);if(k==='fw'){fwN=0;$('#fwCount').textContent='0';$('#fwMsg').textContent='放到 30 顆，有東西會解鎖';countdown()}if(k!=='fw')cdRun++;if(k!=='show')$('#castle').style.opacity='';if(k==='parade')parade();else paradeRun++;if(k==='show')lightShow();else showRun++;if(k==='lobby')$('#codeDots').textContent='';if(k!=='lobby'){annRun++;$('#ann').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}}if(k==='choice')doorsShow();if(k!=='ending')endRun++;if(k==='reel')reel();if(k==='booth')booth();if(k==='end'){fireworks(10);musicBox();sigReset()}if(k!=='door'&&k!=='lobby')heartOn(false);
   if(!silent)send('scene',{s:toPhone[k]})}
  async function openDoor(){const d=$('#s-door');d.classList.remove('open');await sleep(700);chime();d.classList.add('open');await sleep(1800);fireworks(5);await sleep(7000)}
  async function reel(){const my=++reelRun,b=$('#board');b.innerHTML='';$('#itin').classList.remove('on');musicBox();
@@ -1101,9 +1439,9 @@ if(!PHONE){$('#screen').hidden=false;
   $('#elInd').textContent=curFloor?curFloor+'F':'L';$('#elDate').textContent='';$('#elName').textContent='';$('#elSay').textContent='';E.classList.add('on');E.classList.remove('shut');void E.offsetWidth;
   await sleep(150);E.classList.add('shut');$('#elSay').textContent=`前往 ${n}F`;send('sp',{kind:'elev',n,on:1});await sleep(1500);if(my!==elRun)return;
   E.classList.remove('shut');await sleep(1400);
-  for(let k=(curFloor||0)+1;k<=n;k++){$('#elInd').textContent=k+'F';$('#elInd').animate([{opacity:.3},{opacity:1}],{duration:300});await sleep(700)}
+  for(let k=(curFloor||0)+1;k<=n;k++){$('#elInd').textContent=k+'F';send('sp',{kind:'etick',k});$('#elInd').animate([{opacity:.3},{opacity:1}],{duration:300});await sleep(700)}
   if(my!==elRun)return;await typeLine($('#elDate'),fDate(f),90);await sleep(300);await typeLine($('#elName'),f.name,140);await sleep(1600);if(my!==elRun)return;
-  E.classList.add('shut');await sleep(1400);curFloor=n;go(f.scene,{silent:false,fromElev:true});const tag=$('#floorTag');tag.textContent=`${n}F ・ ${fDate(f)} ・ ${f.name}`;tag.classList.add('on');
+  send('sp',{kind:'ding',n});E.classList.add('shut');await sleep(1400);curFloor=n;go(f.scene,{silent:false,fromElev:true});const tag=$('#floorTag');tag.textContent=`${n}F ・ ${fDate(f)} ・ ${f.name}`;tag.classList.add('on');
   await sleep(500);E.classList.remove('shut');await sleep(1400);if(my===elRun){E.classList.remove('on');send('sp',{kind:'elev',n,on:0})}}
  async function reveal(i,tier){const secret=i<0||tier==='secret',[t,m,g]=secret?SECRET:CARDS[i%CARDS.length],_r=drawnT.includes(t)||drawnT.push(t),f=$('#cardFace');f.className='card'+(secret?' secret':'');f.innerHTML='<span class="no"></span><h4></h4><p></p><div class="gift"></div>';
   ++drawCount;f.querySelector('.no').textContent=secret?'隱藏的承諾 ・ 3F':`承諾 ${Math.min(drawCount,3)} ／ 3 ・ 3F ・ 2026.05.20`;f.querySelector('h4').textContent=t;f.querySelector('p').textContent=m;const gf=f.querySelector('.gift');gf.innerHTML='<i>兌換券</i><span></span>';gf.querySelector('span').textContent=String(g).replace(/^兌換[：:]\s*/,'');
@@ -1142,14 +1480,14 @@ if(!PHONE){$('#screen').hidden=false;
   fl.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-50%) scale(1.04)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:500,easing:'ease-out'});
   for(const p of parts){p.animate([{opacity:0,transform:'translateY(14px)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'none'}],{duration:700,easing:'ease-out',fill:'forwards'});await sleep(450)}
   round=Math.min(round+1,3);if(secret)round=4;$('#roundT').textContent=round<3?`已收下 ${round} 張 ・ 等他抽第 ${round+1} 張`:round===3?'三張都收下了……咦？有一張卡在發光':'全部抽完了 ✦';}
- async function booth(){shots=[];got={};doneStrip=false;$('#s-booth').classList.remove('done');$('#boothT').textContent='拍貼機・最終章';$('#boothP').textContent='拿起手機，拍下今晚的四格。';await drawStrip($('#strip'),shots)}
+ async function booth(){shots=[];got={};doneStrip=false;$('#s-booth').classList.remove('done');$('#boothT').textContent='拍貼機・最終章';$('#boothP').textContent='拿起手機，拍下今晚的四格。';poseShow(0);await drawStrip($('#strip'),shots)}
  async function addShot(url,k){if(got[k]===url)return;const im=await loadImg(url);if(!im)return;got[k]=url;shots[k]=im;const n=shots.filter(Boolean).length;
   const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');shutter();await drawStrip($('#strip'),shots);
-  $('#boothP').textContent=n<4?`第 ${n} 張 ✓ 還剩 ${4-n} 張`:'沖洗中…';
+  $('#boothP').textContent=n<4?`第 ${n} 張 ✓ 還剩 ${4-n} 張`:'沖洗中…';poseShow([0,1,2,3].find(i=>!shots[i])??4);
   if(n===4&&!doneStrip){doneStrip=true;await sleep(2200);$('#boothT').textContent='這是今晚的我們';$('#boothP').textContent='已經傳到你的手機，長按就能存下來。';$('#s-booth').classList.add('done');fireworks(6);musicBox();
    send('strip',{url:$('#strip').toDataURL('image/jpeg',.8)})}}
  on('shot',async d=>{if(cur!=='booth'){go('booth');await sleep(900)}addShot(d.url,d.k|0)});
- on('ev',d=>{if(d.t==='checkin')go('door');
+ on('ev',d=>{if(d.t==='checkin'){$('#lobbyHint').classList.remove('said');go('door')}
   else if(d.t==='code'){if(cur!=='lobby')go('lobby',{silent:true});const n=d.n|0;$('#codeDots').classList.remove('bad');$('#codeDots').textContent='●'.repeat(n)+'○'.repeat(Math.max(0,3-n));bell(800+n*120,0,.3,.07);$('#lobbyHint').textContent=n?'正在輸入房號……':'請用手機掃描你的房卡'}
   else if(d.t==='code-bad'){const c=$('#codeDots');c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');bell(200,0,.5,.12);$('#lobbyHint').textContent='房號不對喔，再看一次房卡'}
   else if(d.t==='scratch'){if(cur!=='scratch')go('scratch',{silent:true});if(d.k!==sk)scrLoad(d.k|0);if(Array.isArray(d.pts))scrPts(d.pts.slice(0,80));if(d.done)scrDone(d.k|0)}
@@ -1159,9 +1497,21 @@ if(!PHONE){$('#screen').hidden=false;
   else if(d.t==='unlock'){unlockKey=true;if(cur==='choice')doorsShow()}
   else if(d.t==='choice'&&ENDINGS.some(e=>e[0]===d.e)){if(cur!=='choice'){go('choice',{silent:true})}setTimeout(()=>ending(d.e),cur==='choice'?0:1200)}
   else if(d.t==='call-ok'){callWait&&callWait()}
-  else if(d.t==='voice'){$('#lobbyHint').textContent=d.on?'他正在說暗號……':'請用手機掃描你的房卡'}
+  else if(d.t==='voice'){const h=$('#lobbyHint');if(d.on){h.classList.add('said');h.textContent='……'}else if(h.textContent==='……'){h.classList.remove('said');h.textContent='請用手機掃描你的房卡'}}
   else if(d.t==='tochoice'){if(cur!=='choice'&&cur!=='ending')go('choice',{silent:true})}
   else if(d.t==='floor'){const n=+d.n;if($('#elev').classList.contains('on')&&elTo===n){send('sp',{kind:'elev',n,on:1});return}elevate(n)}
+  else if(d.t==='react'&&['♥','🥹','😂','✨'].includes(d.r)){react(d.r)}
+  else if(d.t==='heart'){heartOn(!!d.on)}
+  else if(d.t==='egg'){overlay('被你發現了 ✦','這間飯店的每一盞燈，都是為你開的。',{ms:6000});FX.rocket(.5,.3,'heart','pink')}
+  else if(d.t==='voice-t'){const h=$('#lobbyHint');h.classList.add('said');h.textContent='「'+String(d.x||'').slice(0,20)+'」'}
+  else if(d.t==='quiz-h'){if(cur==='quiz'&&(d.i|0)===qi&&!qLock){$$('#qOpts div').forEach((x,k)=>x.classList.toggle('hov',k===(d.a|0)))}}
+  else if(d.t==='wish-t'){if(cur==='wish')wishTyping(String(d.x||'').slice(0,40))}
+  else if(d.t==='door-h'){if(cur==='choice')doorTouch(String(d.e),+d.p||0)}
+  else if(d.t==='sig'){if(cur==='end'&&Array.isArray(d.pts))sigDraw(d.pts.slice(0,120))}
+  else if(d.t==='sig-clr'){if(cur==='end')sigReset()}
+  else if(d.t==='sig-done'){if(cur==='end')sigDone()}
+  else if(d.t==='wand'){wandMove(Math.max(0,Math.min(1,+d.x||0)),Math.max(0,Math.min(1,+d.y||0)))}
+  else if(d.t==='hold'){if(holdOn&&cur==='show')setHold(+d.p||0)}
   else if(d.t==='spark'){if(cur==='show'&&window._shSpark)window._shSpark(+d.x||.5,.3+Math.random()*.3)}
   else if(d.t==='confetti'){if(cur==='parade')confetti(+d.x)}
   else if(d.t==='fw'){if(cur!=='fw')go('fw',{silent:true});fwShot(+d.x,!!d.big)}
@@ -1230,13 +1580,14 @@ else{$('#phone').hidden=false;
  function openDoor(){if($('#voiceBox').hidden&&$('#tapOpen').hidden)return;$('#voiceBox').hidden=true;$('#tapOpen').hidden=true;$('#tapOpen').onclick()}
  $('#voiceBtn').addEventListener('pointerdown',e=>{audio();if(!SR){$('#keyTip').textContent='這支手機不能聽，直接按開門吧';$('#tapOpen').hidden=false;return}
   try{rec=new SR();rec.lang='zh-TW';rec.interimResults=true;rec.maxAlternatives=1;heard=false;
-   rec.onresult=ev=>{const t=[...ev.results].map(r=>r[0].transcript).join('');$('#keyTip').textContent='聽到：「'+t+'」';if(/回來|回家|我回|來了/.test(t)||ev.results[0].isFinal){heard=true;try{rec.stop()}catch(x){}setTimeout(openDoor,500)}};
+   rec.onresult=ev=>{const t=[...ev.results].map(r=>r[0].transcript).join('');$('#keyTip').textContent='聽到：「'+t+'」';{const n=Date.now();if(!window._vtT||n-window._vtT>220||ev.results[0].isFinal){window._vtT=n;send('ev',{t:'voice-t',x:t.slice(0,20)})}}if(/回來|回家|我回|來了/.test(t)||ev.results[0].isFinal){heard=true;try{rec.stop()}catch(x){}setTimeout(openDoor,500)}};
    rec.onerror=()=>{$('#keyTip').textContent='沒聽清楚，再說一次，或直接按開門';$('#tapOpen').hidden=false};
    rec.onend=()=>{$('#voiceBtn').classList.remove('rec');send('ev',{t:'voice',on:0});if(!heard)$('#tapOpen').hidden=false};
    rec.start();$('#voiceBtn').classList.add('rec');$('#voiceBtn').textContent='聽著呢……';send('ev',{t:'voice',on:1});buzz(20)}catch(x){$('#tapOpen').hidden=false}});
  $('#voiceBtn').addEventListener('pointerup',()=>{setTimeout(()=>{try{rec&&rec.stop()}catch(x){}},700)});
  /* 吹氣放天燈 */
  let mic=null,blowing=false;
+ {let wT=0,wTo=null;$('#wishT').addEventListener('input',()=>{const x=$('#wishT').value.slice(0,40),n=Date.now();clearTimeout(wTo);if(n-wT>130){wT=n;send('ev',{t:'wish-t',x})}else wTo=setTimeout(()=>{wT=Date.now();send('ev',{t:'wish-t',x:$('#wishT').value.slice(0,40)})},140)})}
  $('#blowBtn').onclick=async()=>{const t=$('#wishT').value.trim();if(!t){$('#wishTip').textContent='先寫下一個願望喔';$('#wishT').focus();return}audio();
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=512;src.connect(an);mic={st,an};
    const buf=new Uint8Array(an.fftSize);let hold=0,last=0;$('#blowBtn').hidden=true;$('#wishTip').textContent='對著手機用力吹 ✦';blowing=true;
@@ -1268,7 +1619,8 @@ else{$('#phone').hidden=false;
  function pqShow(i){pq=i;$('#toDraw').hidden=true;if(i>=QUIZ.length){$('#pqRound').textContent='RESULT';$('#pqQ').textContent='看大螢幕，你的默契值是……';$('#pqOpts').innerHTML='';$('#pqNote').textContent='';setTimeout(()=>$('#toDraw').hidden=false,4000);return}
   const [q,opts]=QUIZ[i];$('#pqRound').textContent=`Q${i+1} / ${QUIZ.length}`;$('#pqQ').textContent=q;$('#pqNote').textContent='';
   $('#pqOpts').innerHTML=opts.map((o,k)=>`<button data-k="${k}"></button>`).join('');$$('#pqOpts button').forEach((b,k)=>b.textContent=`${'ABCD'[k]}　${opts[k]}`);send('ev',{t:'quiz-q',i})}
- $('#pqOpts').onclick=e=>{const b=e.target.closest('button');if(!b||$('#pqOpts').dataset.lock==='1')return;audio();const a=+b.dataset.k;$('#pqOpts').dataset.lock='1';b.classList.add('pick');buzz(20);send('ev',{t:'quiz-a',i:pq,a});$('#pqNote').textContent='抬頭看答案……';
+ $('#pqOpts').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||$('#pqOpts').dataset.lock==='1')return;send('ev',{t:'quiz-h',i:pq,a:+b.dataset.k});buzz(8)});
+ $('#pqOpts').onclick=e=>{const b=e.target.closest('button');if(!b||$('#pqOpts').dataset.lock==='1')return;audio();const a=+b.dataset.k;$('#pqOpts').dataset.lock='1';b.classList.add('pick');buzz(20);send('ev',{t:'quiz-a',i:pq,a});$('#pqNote').textContent='抬頭看答案……';buzz([25,220,25,220,25,220,25]);
   setTimeout(()=>{const ok=QUIZ[pq][2];if(a===ok)qRight++;$$('#pqOpts button')[ok].classList.add('right');$('#pqNote').textContent=a===ok?'答對了 ✦':'差一點～';buzz(a===ok?[40,30,40]:[120])},1700);
   setTimeout(()=>{$('#pqOpts').dataset.lock='0';if(pcur==='quiz')pqShow(pq+1)},6500)};
  /* 煙火秀 */
@@ -1281,12 +1633,31 @@ else{$('#phone').hidden=false;
   let lastShake=0;addEventListener('devicemotion',e=>{if(pcur!=='fw')return;const a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0),n=Date.now();if(m>20&&n-lastShake>260){lastShake=n;fwFire(+Math.random().toFixed(3),m>32)}});
   $('#shakeBtn').hidden=true;fp.querySelector('span').textContent='搖手機，或點我'}catch(x){$('#shakeBtn').textContent='這裡不能搖，用點的';$('#shakeBtn').disabled=true}};
  /* 最後的選擇 */
- function chShow(){delete $('#chOpts').dataset.lock;$('#chTip').textContent='推開一扇門';send('ev',{t:'tochoice'});const unlocked=qRight>=6||fwc>=30;$('#chOpts').innerHTML=ENDINGS.filter(([k])=>k!=='call'||unlocked).map(([k,t])=>`<button data-e="${k}" class="${k==='call'?'secret':''}"></button>`).join('');
+ function chShow(){delete $('#chOpts').dataset.lock;$('#chTip').textContent='按住一扇門，把它推開';send('ev',{t:'tochoice'});const unlocked=qRight>=6||fwc>=30;$('#chOpts').innerHTML=ENDINGS.filter(([k])=>k!=='call'||unlocked).map(([k,t])=>`<button data-e="${k}" class="${k==='call'?'secret':''}"></button>`).join('');
   $$('#chOpts button').forEach(b=>{const e=ENDINGS.find(x=>x[0]===b.dataset.e);b.textContent=e[1].replace('<br>','')});if(unlocked){$('#chTip').textContent='有一扇門在發光……';send('ev',{t:'unlock'})}}
- $('#chOpts').onclick=e=>{const b=e.target.closest('button');if(!b||$('#chOpts').dataset.lock)return;$('#chOpts').dataset.lock='1';audio();chime();buzz([60,40,160]);b.classList.add('pick');send('ev',{t:'choice',e:b.dataset.e});$('#chTip').textContent='門開了。抬頭看 ✦'};
- const _pgo=pgo;pgo=function(k){const first=k!==pcur;_pgo(k);if(first&&k==='scratch')pLoad(0);if(first&&k==='quiz')pqShow(0);if(first&&k==='choice')chShow()};
+ {let hb=null,hp=0,hT=null,sent=0;
+ const fire=b=>{if($('#chOpts').dataset.lock)return;$('#chOpts').dataset.lock='1';audio();chime();buzz([60,40,160]);b.classList.add('pick');b.style.setProperty('--p',1);send('ev',{t:'choice',e:b.dataset.e});$('#chTip').textContent='門開了。抬頭看 ✦'};
+ const tick=()=>{if(!hb)return;hp=Math.min(1,hp+.08);hb.style.setProperty('--p',hp.toFixed(2));buzz(hp>.7?25:10);const n=Date.now();if(n-sent>110){sent=n;send('ev',{t:'door-h',e:hb.dataset.e,p:+hp.toFixed(2)})}if(hp>=1){clearInterval(hT);hT=null;const b=hb;hb=null;fire(b)}};
+ $('#chOpts').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||$('#chOpts').dataset.lock)return;e.preventDefault();audio();hb=b;hp=0;$('#chTip').textContent='繼續按著，門正在打開……';clearInterval(hT);hT=setInterval(tick,100)});
+ const rel=()=>{if(!hb)return;const b=hb;hb=null;clearInterval(hT);hT=null;b.style.setProperty('--p',0);send('ev',{t:'door-h',e:b.dataset.e,p:0});if(!$('#chOpts').dataset.lock)$('#chTip').textContent='按住一扇門，把它推開'};
+ $('#chOpts').addEventListener('pointerup',rel);$('#chOpts').addEventListener('pointercancel',rel);$('#chOpts').addEventListener('pointerleave',rel);$('#chOpts').addEventListener('contextmenu',e=>e.preventDefault())}
+ const _pgo=pgo;pgo=function(k){const first=k!==pcur;_pgo(k);$('#react').hidden=!['scratch','quiz','draw','booth','wish','fw','show','parade','end'].includes(k);if(k!=='welcome'){const ph=$('#pHeart');ph&&ph.dispatchEvent(new Event('pointerup'))}if(first&&k==='scratch')pLoad(0);if(first&&k==='quiz')pqShow(0);if(first&&k==='choice')chShow();if(first&&k==='end'){const c=$('#pSig');c.getContext('2d').clearRect(0,0,c.width,c.height);$('#sigOk').hidden=false;$('#sigClr').hidden=false;$('#sigWrap').querySelector('p').innerHTML='最後一件事：在這裡簽名退房。<br>你的筆跡會出現在大螢幕上。'}};
  $('#tapOpen').onclick=()=>{audio();chime();buzz([60,40,120]);burst(innerWidth*devicePixelRatio/2,innerHeight*devicePixelRatio/2,120);send('ev',{t:'checkin'});setTimeout(()=>{if(pcur==='key')pgo('welcome')},900)};
  $$('[data-go]').forEach(b=>b.onclick=()=>pgo(b.dataset.go));
+ {const c=$('#pSig'),g=c.getContext('2d');let dn=false,buf=[],last=0;
+ const fit=()=>{if(c.width!==c.offsetWidth*devicePixelRatio){c.width=c.offsetWidth*devicePixelRatio;c.height=c.offsetHeight*devicePixelRatio}};
+ const P=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]};
+ const flush=()=>{if(buf.length){send('ev',{t:'sig',pts:buf.map(([x,y,n])=>[+x.toFixed(3),+y.toFixed(3),n])});buf=[]}};
+ let lp=null;c.addEventListener('pointerdown',e=>{fit();audio();dn=true;try{c.setPointerCapture(e.pointerId)}catch(x){}const p=P(e);lp=p;buf.push([p[0],p[1],1])});
+ c.addEventListener('pointermove',e=>{if(!dn)return;const p=P(e);g.strokeStyle='#ffe39a';g.lineWidth=3*devicePixelRatio;g.lineCap='round';g.beginPath();g.moveTo(lp[0]*c.width,lp[1]*c.height);g.lineTo(p[0]*c.width,p[1]*c.height);g.stroke();lp=p;buf.push([p[0],p[1],0]);if(Date.now()-last>110){last=Date.now();flush()}});
+ const up=()=>{if(dn){dn=false;flush()}};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ $('#sigClr').onclick=()=>{fit();g.clearRect(0,0,c.width,c.height);send('ev',{t:'sig-clr'})};
+ $('#sigOk').onclick=()=>{audio();chime();buzz([60,40,200]);send('ev',{t:'sig-done'});$('#sigWrap').querySelector('p').textContent='已退房。抬頭看 ✦';$('#sigOk').hidden=true;$('#sigClr').hidden=true}}
+ {let rl=0;$('#react').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=Date.now();if(n-rl<120)return;rl=n;audio();buzz(10);send('ev',{t:'react',r:b.dataset.r});b.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:300})})}
+ {const ph=$('#pHeart');let on=false,t=null;const start=e=>{e.preventDefault();if(on)return;on=true;audio();ph.classList.add('down');send('ev',{t:'heart',on:1});const bt=()=>buzz([40,120,30]);bt();t=setInterval(bt,750)};
+  const stop=()=>{if(!on)return;on=false;ph.classList.remove('down');clearInterval(t);send('ev',{t:'heart',on:0})};
+  ph.addEventListener('pointerdown',start);ph.addEventListener('pointerup',stop);ph.addEventListener('pointercancel',stop);ph.addEventListener('pointerleave',stop);ph.addEventListener('contextmenu',e=>e.preventDefault())}
+ {let tc=0,tt=0;const h=$('#p-welcome h2');h.addEventListener('click',()=>{const n=Date.now();tc=n-tt<600?tc+1:1;tt=n;if(tc===3){tc=0;buzz([30,30,30,30,120]);send('ev',{t:'egg'})}})}
  /* 電梯面板 */
  let elTarget=1,elBusy=false,elAck=false;
  function showElev(n){elTarget=n;elBusy=false;const f=FLOORS.find(x=>x.n===n);$('#elTitle').textContent=`前往 ${n}F`;$('#elTip').textContent=`${f.date==='TODAY'?today:f.date} ・ ${f.name}`;
@@ -1329,7 +1700,7 @@ else{$('#phone').hidden=false;
  const endL=()=>{if(!lp)return;lp=false;if(ldy<-120){releaseLantern()}
   else{pl.style.transition='transform .5s cubic-bezier(.2,1.4,.4,1)';pl.style.transform='none';$('#wishTip').textContent='再往上滑高一點'}ldy=0};
  pl.addEventListener('pointerup',endL);pl.addEventListener('pointercancel',endL);
- const sh=$('#shots');sh.innerHTML=[0,1,2,3].map(i=>`<label>第 ${i+1} 張<input type="file" accept="image/*" capture="user" data-k="${i}"></label>`).join('');
+ const sh=$('#shots');const PZ=['比一個 826','看著對方，不准笑','靠近一點，再近一點','今晚最開心的笑'];sh.innerHTML=[0,1,2,3].map(i=>`<label>第 ${i+1} 張<small>${PZ[i]}</small><input type="file" accept="image/*" capture="user" data-k="${i}"></label>`).join('');
  sh.onchange=async e=>{const inp=e.target,k=+inp.dataset.k,f=inp.files[0];if(!f)return;audio();shutter();buzz(30);
   const url=await shrink(f);imgs[k]=url;const lab=inp.parentElement;lab.classList.add('ok');lab.style.backgroundImage=`url("${url}")`;
   send('shot',{k,url});const n=imgs.filter(Boolean).length;
@@ -1338,7 +1709,18 @@ else{$('#phone').hidden=false;
  async function localStrip(){if(pcur==='end')return;const c=document.createElement('canvas');c.width=600;c.height=1800;const ims=await Promise.all(imgs.map(loadImg));await drawStrip(c,ims);showFinal(c.toDataURL('image/jpeg',.85))}
  function showFinal(url){clearTimeout(window._fb);if($('#finalImg').src===url)return;$('#finalImg').src=url;$('#finalImg').hidden=false;$('#endTip').textContent='長按拍貼就能存到相簿。謝謝你入住 Room 826。';$('#boothImg').src=url;$('#boothImg').hidden=false;$('#boothMsg').textContent='沖洗好了！長按可以存下來';setTimeout(()=>$('#toFw').hidden=false,3000);chime();buzz([80,60,80,60,200]);burst(innerWidth*devicePixelRatio/2,innerHeight*devicePixelRatio/3,150)}
  on('strip',d=>showFinal(d.url));
- $('#showpad').addEventListener('pointerup',e=>{audio();send('ev',{t:'spark',x:+(e.clientX/innerWidth).toFixed(3)});buzz(20);burst(e.clientX*devicePixelRatio,e.clientY*devicePixelRatio,30)});
+ {const sp=$('#showpad');let sx=0,sy=0,moved=0,lastW=0;
+ const pos=e=>{const b=sp.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))]};
+ sp.addEventListener('pointerdown',e=>{audio();sx=e.clientX;sy=e.clientY;moved=0;try{sp.setPointerCapture(e.pointerId)}catch(err){}});
+ sp.addEventListener('pointermove',e=>{if(!e.buttons&&e.pointerType==='mouse')return;moved+=Math.abs(e.movementX||0)+Math.abs(e.movementY||0);const n=Date.now();if(n-lastW<90)return;lastW=n;const [x,y]=pos(e);send('ev',{t:'wand',x:+x.toFixed(3),y:+(.08+y*.8).toFixed(3)});buzz(6)});
+ sp.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>18)return;const [x,y]=pos(e);send('ev',{t:'spark',x:+x.toFixed(3)});buzz(20);burst(e.clientX*devicePixelRatio,e.clientY*devicePixelRatio,30)})}
+ {const hb=$('#holdBtn'),ring=$('#holdRing');let hp=0,down=false,hT=null,sentAt=0,done=false;
+ const draw=()=>{ring.setAttribute('stroke-dashoffset',(339.3*(1-hp)).toFixed(1));$('#holdTxt').textContent=done?'✦':Math.round(hp*100)+'%'};
+ window._holdReset=()=>{hp=0;done=false;down=false;draw();$('#holdTxt').textContent='按住';$('#holdSub').textContent='按住不要放，把城堡點亮'};
+ const step=()=>{if(done)return;hp=Math.max(0,Math.min(1,hp+(down?.034:-.02)));draw();if(down)buzz(hp>.8?30:12);const n=Date.now();if(n-sentAt>140||hp>=1){sentAt=n;send('ev',{t:'hold',p:+hp.toFixed(3)})}
+  if(hp>=1){done=true;clearInterval(hT);hT=null;buzz([80,40,200]);$('#holdSub').textContent='抬頭 ✦';chime()}else if(!down&&hp<=0){clearInterval(hT);hT=null}};
+ hb.addEventListener('pointerdown',e=>{e.preventDefault();audio();down=true;hb.classList.add('down');if(!hT)hT=setInterval(step,100)});
+ const up=()=>{down=false;hb.classList.remove('down')};hb.addEventListener('pointerup',up);hb.addEventListener('pointercancel',up);hb.addEventListener('pointerleave',up);hb.addEventListener('contextmenu',e=>e.preventDefault())}
  let parN=0;$('#parpad').addEventListener('pointerup',e=>{audio();parN++;$('#parN').textContent=parN;send('ev',{t:'confetti',x:+(e.clientX/innerWidth).toFixed(3)});buzz(20);burst(e.clientX*devicePixelRatio,e.clientY*devicePixelRatio,30,[45,350,200])});
  let ringT=null;
  function ring(on){clearInterval(ringT);if(!on)return;const r=()=>{buzz([400,200,400]);[0,.25,.5,.75].forEach(t=>bell(t%0.5?1318:1046,t,.22,.16))};r();ringT=setInterval(r,1800)}
@@ -1348,9 +1730,13 @@ else{$('#phone').hidden=false;
  let callEnd=null,voiceOn=false;
  $('#callBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();if(b.classList.contains('acc'))answer();else{$('#callSt').textContent='……他還是會再打來的';setTimeout(()=>{$('#callSt').textContent='行動電話'},1500)}};
  on('sp',async d=>{if(d.kind==='reset'){location.reload();return}audio();
+  if(d.kind==='boom'){if(pcur==='fw'||pcur==='show'){buzz(d.big?[35,25,70]:18);if(pcur==='show'){$('#glow').animate([{filter:'brightness(2.6)'},{filter:'brightness(1)'}],{duration:700,easing:'ease-out'});return}const el=$('#fwpad');if(el&&/^hsl\([\d.]+,[\d.]+%,[\d.]+%\)$/.test(d.c))el.animate([{boxShadow:`0 0 120px 40px ${d.c}`,borderColor:d.c},{boxShadow:'0 0 0 0 transparent'}],{duration:700,easing:'ease-out'})}return}
   if(d.kind==='glow'){const g=$('#glow');if(g&&/^#[0-9a-f]{6}$/i.test(d.c))g.style.background=`radial-gradient(circle at 50% 40%,${d.c},#000 85%)`;buzz(15);return}
+  if(d.kind==='hold'){const on=!!d.on;$('#holdWrap').hidden=!on;$('#showpad').hidden=on;$('#showTip').innerHTML=on?'最後這一幕，交給你。':'你就是那道光。<br>手指在下面滑，大螢幕上的光會跟著你走；<br>點一下，城堡上空就多一朵煙火。';if(on){if(pcur!=='show')pgo('show');window._holdReset&&window._holdReset();buzz([40,60,40])}return}
   if(d.kind==='showon'){pgo('show');return}
   if(d.kind==='showoff'){const g=$('#glow');if(g)g.style.background='#000';return}
+  if(d.kind==='etick'){buzz(12);$('#elTip').textContent=`${d.k}F……`;return}
+  if(d.kind==='ding'){buzz([40,90,40]);$('#elTip').textContent=`叮，${d.n}F 到了`;return}
   if(d.kind==='elev'){if(d.on){elAck=true;elBusy=true;$('#elTip').textContent='電梯運行中……抬頭看'}return}
   if(d.kind==='voice'){voiceOn=!!d.on;if(!$('#call').classList.contains('on'))$('#chTip').textContent=d.on?'抬頭，我有話要說':'門開了。抬頭看 ✦';if(!d.on&&callEnd)callEnd();return}
   if(d.kind==='call'){$('#callTxt').textContent='';$('#callBtns').hidden=false;$('#callSt').textContent='行動電話';$('#call').classList.add('on');ring(true);return}
