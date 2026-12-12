@@ -1017,7 +1017,7 @@ if(!PHONE){$('#screen').hidden=false;
  $('#spDark').onclick=async()=>{audio();send('sp',{kind:'dark'});hideOverlay();$('#host').hidden=true;document.body.style.transition='filter 1.5s';document.body.style.filter='brightness(0)';stopBox();await sleep(3500);document.body.style.filter='';fireworks(12);musicBox()};
  $('#spWhisper').onclick=async()=>{audio();const t=$('#spText').value.trim();if(!t)return;send('sp',{kind:'whisper',text:t});$('#host').hidden=true;
   document.body.style.transition='filter 1.2s';document.body.style.filter='brightness(0)';await sleep(1800);document.body.style.filter='';overlay(t,'—— 來自 Room 826 的悄悄話');fireworks(8);chime()};
- $('#resetAll').onclick=async()=>{try{window.resetAll&&await window.resetAll()}catch(e){}drawCount=0;go('lobby')};
+ $('#resetAll').onclick=async()=>{const b=$('#resetAll');b.disabled=true;b.textContent='重來中……手機也會一起回到房卡畫面';go('lobby',{silent:true});try{window.resetAll&&await window.resetAll()}catch(e){}send('sp',{kind:'reset'});setTimeout(()=>send('sp',{kind:'reset'}),500);setTimeout(()=>location.reload(),1500)};
  /* 跳過：永遠能往下一幕走，避免卡住 */
  let doneStrip=false;
  async function skip(){audio();hideOverlay();document.body.style.filter='';hideFlip();if(cur==='draw'&&$('#flip').getAnimations){}
@@ -1180,7 +1180,7 @@ else{$('#phone').hidden=false;
   else{for(const line of LETTER){$('#callTxt').textContent=line;$('#callTxt').animate([{opacity:0},{opacity:1}],{duration:500});await sleep(2600)}}
   clearInterval(tk);$('#callSt').textContent='通話結束';await sleep(1500);$('#call').classList.remove('on')}
  $('#callBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();if(b.classList.contains('acc'))answer();else{$('#callSt').textContent='……他還是會再打來的';setTimeout(()=>{$('#callSt').textContent='行動電話'},1500)}};
- on('sp',async d=>{audio();
+ on('sp',async d=>{if(d.kind==='reset'){location.reload();return}audio();
   if(d.kind==='call'){$('#callTxt').textContent='';$('#callBtns').hidden=false;$('#callSt').textContent='行動電話';$('#call').classList.add('on');ring(true);return}
   if(d.kind==='glitch'){buzz([60,30,60,30,60,30,300]);document.body.style.filter='invert(1) hue-rotate(90deg)';$('#chTip').textContent='⚠ ERROR 826';await sleep(1800);document.body.style.filter='';$('#chTip').textContent='……騙你的，抬頭看';return}
   if(d.kind==='upgrade'){buzz([100,60,100]);chime();overlay('房卡已升級','Room 826 永久房卡 ∞ ・ 有效期限：沒有期限',{});setTimeout(hideOverlay,9000);return}
