@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Our ∞ Hotel</title>
 <meta name="claude:search" content="一間只開給兩個人的體驗式飯店：電腦接投影當大螢幕，手機掃房卡 QR 進房。依序是開門入住、回憶放映、抽卡儀式和四格拍貼機，手機的每個動作都會即時投到大螢幕上。畫面是夜空、煙火和拍貼機風格的手寫相框，也有音樂盒音效。像主題樂園飯店的入住體驗，也像沉浸式劇場。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -180,7 +180,15 @@ window.ROOM_ID = "room826";
 #constel circle{animation:starTw 2.4s ease-in-out infinite}#constel circle:nth-child(odd){animation-delay:1.2s}
 #constel circle.next{animation:starNext 1s ease-in-out infinite;opacity:1}
 #constel circle.on{animation:none;opacity:1}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;mix-blend-mode:screen}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#phone,#phone *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#phone input,#phone textarea{-webkit-user-select:text;user-select:text;font-size:max(16px,1em)}
+#fwpad,#showpad,#parpad,#pSig,#pFrost,#holdBtn,#starPad,#chOpts button{touch-action:none!important}
+#qRes{position:absolute;left:0;right:0;top:50%;transform:translateY(-55%);text-align:center;z-index:5;color:#fff}
+#qRes .l{display:block;font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;font-weight:700;font-size:clamp(22px,2.4vw,38px);letter-spacing:.3em;color:#f3e6c8}
+#qRes b{display:block;font-family:"Cormorant Garamond","Times New Roman",serif;font-weight:600;font-size:clamp(110px,14vw,220px);line-height:1.05;color:#fff;text-shadow:0 0 40px rgba(226,192,125,.8)}
+#qRes .bar{display:block;height:12px;width:min(620px,70vw);margin:1vh auto 0;border-radius:99px;background:rgba(251,244,230,.14);overflow:hidden}
+#qRes .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#e2c07d,#ff8fb8);transition:width 2.6s cubic-bezier(.2,.7,.2,1)}
+#qRes p{margin:3vh 0 0;font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;font-weight:600;font-size:clamp(22px,2.4vw,38px);color:var(--gold)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s;z-index:2;padding:4vh 4vw}
 .scene.on{opacity:1;visibility:visible}
 .bar{display:flex;align-items:center;gap:14px;width:min(70vw,900px);font-family:"Cormorant Garamond",serif;font-size:clamp(16px,2vw,28px)}
@@ -832,7 +840,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <button id="skip" aria-label="跳過，進到下一幕">跳過 ⏭</button>
 <button id="hostBtn" aria-label="控制台">☰</button>
 <div id="host" hidden>
-  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1212-2005</small>
+  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1212-2020</small>
   <h4>場景</h4><div class="row" id="sceneBtns"></div>
   <h4>模擬手機（測試用）</h4>
   <div class="row"><button data-sim="checkin">感應房卡</button><button data-sim="draw">抽一張卡</button><button data-sim="scratch">刮開一張</button><button data-sim="quiz">答一題/下一題</button><button data-sim="wish">放一盞天燈</button><button data-sim="fw">放煙火</button><button data-sim="elev">搭電梯到下一層</button><button data-sim="choice">隨機結局</button><button data-sim="shot">拍一張</button></div>
@@ -942,7 +950,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 </style>
 <div id="phone" hidden>
   <div class="pv" id="p-key">
-    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1212-2005</small></div>
+    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1212-2020</small></div>
     <p id="keyTip">房卡已讀取。請輸入房號，打開房門。</p>
     <p class="dots" id="pDots">_ _ _</p>
     <div class="pad" id="pad"></div>
@@ -1187,6 +1195,10 @@ const FX=(()=>{const c=$('#fx'),g=c.getContext('2d');let W2,H2,D,P=[],R=[],F=[],
   trail(xf,yf,h){const cl=col(h||'gold');for(let i=0;i<5;i++)pt(xf*W2,yf*H2,(Math.random()-.5)*2.4*D,(Math.random()-.5)*2.4*D,i%2?cl:HUES.white,{dc:.025+Math.random()*.02,dr:.94,gr:.03,s:1.5,tw:1});kick()},
   set onBoom(f){onBoom=f}}})();
 window.FX=FX;
+/* 擋掉 iOS 連點放大、雙指縮放 */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 {const st=new Date(2025,7,26),nw=new Date(),n=Math.floor((new Date(nw.getFullYear(),nw.getMonth(),nw.getDate())-st)/864e5)+1;for(const id of ['dayN1','dayN2']){const e=document.getElementById(id);if(e)e.textContent=n}}
 /* 舊的 burst() 改走新引擎：座標仍是 sky 畫布像素 */
 function burst(x,y,n=90,hues){const xf=(x??Math.random()*W)/W,yf=(y??(Math.random()*H*.5+H*.08))/H;FX.explode(xf,yf,n>=150?'big':n<=40?'small':pick2(['peony','ring','crackle','palm']),hues?hues[Math.random()*hues.length|0]:pick2(['gold','pink','blue','violet','green']))}
@@ -1313,18 +1325,23 @@ if(!PHONE){$('#screen').hidden=false;
   $('#scrHint').textContent=k<PHOTOS.length-1?'找回一張回憶 ✦ 等他刮下一張':`${PHOTOS.length} 張回憶都找回來了 ✦`;if(k===PHOTOS.length-1){fireworks(5);musicBox()}}
  /* 默契大考驗 */
  let qi=0,qPts=0,qLock=false;
- function qShow(i,reset){if(i>=QUIZ.length&&$('#qRound').textContent==='RESULT')return;if(reset){qPts=0;$('#qPts').textContent='0'}qi=i;qLock=false;if(i>=QUIZ.length)return qFinal();const [q,opts]=QUIZ[i];$('#qRound').textContent=`Q${i+1} / ${QUIZ.length}`;$('#qQ').textContent=q;
+ function qShow(i,reset){if(i>=QUIZ.length&&$('#qRound').textContent==='RESULT')return;if(i<QUIZ.length&&$('#qRes')){$('#qRes').remove();['#s-quiz h3','#qRound'].forEach(q=>$(q).style.visibility='')}if(reset){qPts=0;$('#qPts').textContent='0'}qi=i;qLock=false;if(i>=QUIZ.length)return qFinal();const [q,opts]=QUIZ[i];$('#qRound').textContent=`Q${i+1} / ${QUIZ.length}`;$('#qQ').textContent=q;
   $('#qOpts').innerHTML=opts.map((o,k)=>`<div data-k="${k}"><b>${'ABCD'[k]}</b><span></span></div>`).join('');$$('#qOpts div').forEach((d,k)=>d.querySelector('span').textContent=opts[k]);$('#qNote').textContent='在手機上選一個答案';sparkle()}
  async function qAnswer(i,a){if(i!==qi)qShow(i);if(qLock)return;qLock=true;const [,,ok,note]=QUIZ[i],ds=$$('#qOpts div');ds.forEach(x=>x.classList.remove('hov'));ds[a]&&ds[a].classList.add('pick');$('#qNote').textContent='……';
   for(let k=0;k<6;k++)setTimeout(()=>bell(300+k*60,0,.2,.06),k*220);await sleep(1600);
   ds.forEach((d,k)=>d.classList.add(k===ok?'right':'wrong'));
   if(i===QUIZ.length-1)setTimeout(()=>{if(cur==='quiz'&&qi===i)qShow(QUIZ.length)},5200);
   if(a===ok){qPts++;$('#qPts').textContent=qPts;chime();burst(W/2,H*.5,110);$('#qNote').textContent='答對了！'+note}else{bell(220,0,.6,.12);bell(196,.25,.8,.12);$('#qNote').textContent='答錯了～ '+note}}
- async function qFinal(){if(qFinal.busy)return;qFinal.busy=1;const pct=Math.round(qPts/QUIZ.length*100);$('#qRound').textContent='RESULT';$('#qOpts').innerHTML='';$('#qNote').textContent='';
-  const Q=$('#qQ');Q.innerHTML='<span style="display:block;font-size:.5em;letter-spacing:.3em;opacity:.7">我們的默契值</span><b id="qPct" style="font-size:2.4em;line-height:1.1;display:block;color:#fff;text-shadow:0 0 40px var(--gold)">0%</b><i id="qBar" style="display:block;height:10px;width:min(560px,70vw);margin:2vh auto 0;border-radius:99px;background:rgba(251,244,230,.12);overflow:hidden"><i style="display:block;height:100%;width:0;background:linear-gradient(90deg,#e2c07d,#ff8fb8);transition:width 2.6s cubic-bezier(.2,.7,.2,1)"></i></i>';
-  await sleep(600);$('#qBar i').style.width=pct+'%';const t0=performance.now();await new Promise(r=>{const st=()=>{const k=Math.min(1,(performance.now()-t0)/2600),e=1-(1-k)**3;$('#qPct').textContent=Math.round(pct*e)+'%';if(k<1)requestAnimationFrame(st);else r()};st()});
+ async function qFinal(){if(qFinal.busy)return;qFinal.busy=1;const pct=Math.round(qPts/QUIZ.length*100);$('#qRound').textContent='RESULT';$('#qOpts').innerHTML='';$('#qNote').textContent='';$('#qQ').textContent='';
+  let R=$('#qRes');if(!R){R=document.createElement('div');R.id='qRes';$('#s-quiz').append(R)}
+  R.innerHTML='<span class="l">我們的默契值</span><b id="qPct">0%</b><i class="bar"><i></i></i><p id="qResNote"></p>';R.style.opacity=1;
+  ['#s-quiz h3','#qRound'].forEach(q=>{const e=$(q);if(e)e.style.visibility='hidden'});{const e=$('#qScore');e.getAnimations().forEach(a=>a.finish());e.style.opacity=1}
+  R.animate([{opacity:0,transform:'translateY(20px) scale(.96)'},{opacity:1,transform:'none'}],{duration:900,easing:'cubic-bezier(.16,1,.3,1)'});
+  await sleep(700);R.querySelector('.bar i').style.width=pct+'%';const t0=Date.now();
+  await new Promise(r=>{const iv=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/2600),e=1-(1-k)**3;$('#qPct').textContent=Math.round(pct*e)+'%';if(k>=1){clearInterval(iv);r()}},40)});
+  $('#qPct').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:600,easing:'ease-out'});
   send('sp',{kind:'qres',pct,n:qPts});FX.rocket(.5,.3,pct>=70?'heart':'big','pink','gold');if(pct>=70)FX.barrage(8,180);
-  $('#qNote').textContent=pct===100?'滿分！你是 Room 826 的永久住客。':pct>=70?'很懂我嘛。錯的那幾題，等一下用一個擁抱補回來。':'答錯的每一題，罰你抱我十秒 ♡';$('#qNote').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:800});musicBox();qFinal.busy=0}
+  const N=$('#qResNote');N.textContent=pct===100?'滿分！你是 Room 826 的永久住客。':pct>=70?'很懂我嘛。錯的那幾題，等一下用一個擁抱補回來。':'答錯的每一題，罰你抱我十秒 ♡';N.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:800,fill:'both'});musicBox();qFinal.busy=0}
 
  /* 煙火秀 */
  let fwN=0;
