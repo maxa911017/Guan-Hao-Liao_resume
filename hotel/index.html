@@ -195,6 +195,39 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#phone,#phone 
 #bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.22),rgba(255,236,190,.06) 45%,transparent 70%);animation:bokehDrift var(--d) ease-in-out infinite alternate}
 @keyframes bokehDrift{from{transform:translate(0,0)}to{transform:translate(var(--mx),var(--my))}}
 #pamb{position:fixed;inset:-10%;z-index:0;pointer-events:none;transition:background 1.6s ease;background:radial-gradient(ellipse at 50% 30%,var(--pa,rgba(226,192,125,.22)),transparent 60%)}
+
+/* ===== 平安夜：雪 + 門外等候頁 ===== */
+#castle{transition:opacity 1.2s,height 1.6s cubic-bezier(.16,1,.3,1)}body:has(#s-lobby.on) #castle{height:48vh}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity 2s}
+#snow.on{opacity:1}
+.xmas{font-family:"Cormorant Garamond",serif;letter-spacing:.35em;color:#ffc9d6;font-size:clamp(14px,1.3vw,20px);margin:1.2vh 0 0;text-shadow:0 0 14px rgba(255,143,184,.5)}
+#p-wait{justify-content:flex-start;gap:16px;padding-top:4vh}
+#p-wait .brand{font-family:"Cormorant Garamond",serif;font-size:34px;margin:0;color:#fff}
+#p-wait .tag{letter-spacing:.3em;font-size:12px;color:#ffc9d6;margin:-8px 0 0}
+#wRing{position:relative;width:170px;height:170px;margin:6px auto}
+#wRing svg{position:absolute;inset:0;width:100%;height:100%}
+#wRing b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:500;color:#fff}
+#wRing small{position:absolute;left:0;right:0;bottom:38px;font-size:11px;letter-spacing:.3em;color:var(--gold)}
+#wSteps{list-style:none;margin:0;padding:0;width:100%;max-width:340px;text-align:left}
+#wSteps li{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:15px;opacity:.4;transition:opacity .6s;border-bottom:1px solid rgba(251,244,230,.08)}
+#wSteps li.doing{opacity:1}#wSteps li.done{opacity:.85}
+#wSteps li i{font-style:normal;width:18px;text-align:center;color:var(--gold)}
+#wSteps li.doing i{animation:spinS 1.2s linear infinite;display:inline-block}
+@keyframes spinS{to{transform:rotate(360deg)}}
+#wForm{width:100%;max-width:340px;text-align:left;padding:16px;border:1px solid rgba(226,192,125,.4);border-radius:16px;background:rgba(10,12,32,.55)}
+#wForm h3{margin:0 0 4px;font-size:18px;color:#fff}
+#wForm label{display:block;font-size:13px;color:var(--gold);margin:12px 0 6px;letter-spacing:.1em}
+#wForm input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid rgba(251,244,230,.25);background:rgba(251,244,230,.06);color:#fff;font-size:16px}
+#wMood{display:flex;flex-wrap:wrap;gap:8px}
+#wMood button{all:unset;padding:8px 14px;border-radius:99px;border:1px solid rgba(251,244,230,.3);font-size:14px;color:#fff}
+#wMood button.on{background:var(--gold);color:#1a1430;border-color:var(--gold)}
+#wDone{color:var(--gold);font-size:14px;text-align:center}
+#wKnock{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:radial-gradient(circle at 50% 45%,#3a2a18 0,#120f26 55%,#07071a 100%);padding:24px}
+#wKnock.on{display:flex;animation:pvIn 1s both}
+#wKnock h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;margin:0;color:#fff}
+#wKnock p{margin:0;opacity:.85;line-height:1.8}
+#wKnock .k{display:flex;gap:18px;margin-top:10px}#wKnock .k i{width:16px;height:16px;border-radius:50%;background:var(--gold);opacity:.25}
+#wKnock .k i.on{opacity:1;box-shadow:0 0 18px var(--gold)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s;z-index:2;padding:4vh 4vw}
 .scene.on{opacity:1;visibility:visible}
@@ -321,16 +354,17 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
  </g>
  <g><rect class="w" x="554.1" y="150.0" width="11.9" height="19.4" rx="5.9"/><rect class="w" x="383.9" y="280.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="383.9" y="340.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="383.9" y="400.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="312.9" y="370.0" width="10.1" height="16.6" rx="5.1"/><rect class="w" x="312.9" y="420.0" width="10.1" height="16.6" rx="5.1"/><rect class="w" x="234.0" y="250.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="300.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="360.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="420.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="171.6" y="420.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="436.0" y="330.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="718.8" y="300.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="718.8" y="360.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="718.8" y="420.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="806.3" y="390.0" width="11.4" height="18.7" rx="5.7"/><rect class="w" x="806.3" y="440.0" width="11.4" height="18.7" rx="5.7"/><rect class="w" x="879.6" y="340.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="879.6" y="400.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="936.0" y="440.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="672.0" y="342.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="495.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="525.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="585.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="615.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="523.5" y="236.0" width="9.0" height="18.0" rx="4.5"/><rect class="w" x="587.5" y="236.0" width="9.0" height="18.0" rx="4.5"/><rect class="w" x="553.0" y="250.0" width="14.0" height="26.0" rx="7.0"/></g>
 </svg>
-<canvas id="sky"></canvas><canvas id="fx"></canvas><div id="trans"><div class="veil"></div><div class="dots"></div><div class="streak"></div><div class="star">✦</div><p class="cap" id="transCap"></p></div><div id="ptrans"></div>
+<canvas id="sky"></canvas><canvas id="snow"></canvas><canvas id="fx"></canvas><div id="trans"><div class="veil"></div><div class="dots"></div><div class="streak"></div><div class="star">✦</div><p class="cap" id="transCap"></p></div><div id="ptrans"></div>
 
 <!-- ================= SCREEN ================= -->
 <div id="screen" hidden>
 
 <section class="scene" id="s-lobby" style="justify-content:flex-start;padding-top:9vh">
-  <p class="hello">Welcome home, Laurence</p>
+  <p class="hello">Welcome home, <span class="gName">Laurence</span></p>
   <h1 class="big serif">Our <span style="font-style:italic">∞</span> Hotel</h1>
   <div class="bar"><span>0:00</span><i><b></b></i><span>∞</span></div>
   <div class="ctrls" aria-hidden="true"><span>⏮</span><span>❚❚</span><span>⏭</span></div>
+  <p class="xmas">CHRISTMAS EVE ・ 平安夜入住</p>
   <p class="hint" id="lobbyHint">請用手機掃描你的房卡</p>
   <p id="codeDots" aria-live="polite"></p>
 </section>
@@ -354,7 +388,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <section class="scene" id="s-door">
   <div class="light"></div>
   <div class="doorway"><div class="leaf l"></div><div class="leaf r"></div><div class="plate serif">826</div></div>
-  <div class="welcome"><p>入住成功・歡迎回家</p><h2 class="serif">Room 826</h2><p>2025.08.26 那天開始的房間</p><p>今天，是我們的第 <b class="dayN" id="dayN1">—</b> 天</p></div>
+  <div class="welcome"><p>入住成功・歡迎回家</p><h2 class="serif">Room 826</h2><p>2025.08.26 那天開始的房間</p><p>今天，是我們的第 <b class="dayN" id="dayN1">—</b> 天</p><p id="gMood" class="xmas" hidden></p></div>
 </section>
 
 <style>
@@ -517,9 +551,9 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 
 <style>
 #s-booth{flex-direction:row;gap:5vw}
-.side{max-width:34vw;text-align:left}
-.side h3{font-size:clamp(34px,4.6vw,72px);margin:0;line-height:1.1;font-weight:400}
-.side p{font-size:clamp(18px,2.2vw,32px);margin:.6em 0 0}
+.side{max-width:40vw;min-width:28vw;text-align:left}
+.side h3{font-size:clamp(28px,3.4vw,56px);margin:0;line-height:1.25;font-weight:400;white-space:nowrap;letter-spacing:.04em}
+.side p{font-size:clamp(16px,1.7vw,26px);margin:.8em 0 0;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 #strip{height:88vh;width:auto;aspect-ratio:1/3;box-shadow:0 30px 80px rgba(0,0,0,.6);background:var(--paper);transition:transform 1.4s cubic-bezier(.2,1.2,.4,1)}
 #s-booth.done #strip{transform:scale(1.04) rotate(-2deg)}
 .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
@@ -847,9 +881,10 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <button id="skip" aria-label="跳過，進到下一幕">跳過 ⏭</button>
 <button id="hostBtn" aria-label="控制台">☰</button>
 <div id="host" hidden>
-  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1213-1020</small>
+  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1213-1130</small>
   <h4>場景</h4><div class="row" id="sceneBtns"></div>
   <h4>模擬手機（測試用）</h4>
+  <div class="row" style="align-items:center"><button data-sim="knock" style="background:#e2c07d;color:#1a1430">✦ 房間好了・請他敲門</button><span id="waitSt" style="font-size:12px;opacity:.8">門外等候頁：尚未連線</span></div>
   <div class="row"><button data-sim="checkin">感應房卡</button><button data-sim="draw">抽一張卡</button><button data-sim="scratch">刮開一張</button><button data-sim="quiz">答一題/下一題</button><button data-sim="wish">放一盞天燈</button><button data-sim="fw">放煙火</button><button data-sim="elev">搭電梯到下一層</button><button data-sim="choice">隨機結局</button><button data-sim="shot">拍一張</button></div>
   <h4>音樂</h4>
   <div class="row"><button id="bgmBtn">播放／暫停</button><label style="display:flex;align-items:center;gap:6px">音量 <input type="range" id="bgmVol" min="0" max="1" step="0.05" value="0.7"></label></div>
@@ -957,7 +992,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 </style>
 <div id="phone" hidden>
   <div class="pv" id="p-key">
-    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1213-1020</small></div>
+    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1213-1130</small></div>
     <p id="keyTip">房卡已讀取。請輸入房號，打開房門。</p>
     <p class="dots" id="pDots">_ _ _</p>
     <div class="pad" id="pad"></div>
@@ -967,6 +1002,19 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
     </div>
     <button class="tap" id="tapOpen" hidden>開門</button>
   </div>
+  <div class="pv" id="p-wait">
+    <p class="brand">Our <i>∞</i> Hotel</p><p class="tag">CHRISTMAS EVE ・ 平安夜</p>
+    <p style="margin:0;line-height:1.8">親愛的 <b class="gName">Laurence</b>，<br>您的房間正在準備中，請在門外稍候。</p>
+    <div id="wRing"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="76" fill="none" stroke="rgba(251,244,230,.15)" stroke-width="5"/><circle id="wArc" cx="85" cy="85" r="76" fill="none" stroke="#e2c07d" stroke-width="5" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="0" transform="rotate(-90 85 85)"/></svg><b id="wTime">5:00</b><small>預計完成</small></div>
+    <ul id="wSteps"><li><i>✧</i>點亮城堡的每一扇窗</li><li><i>✧</i>把星星一顆一顆掛上天空</li><li><i>✧</i>調好今晚的音樂</li><li><i>✧</i>把我們的回憶放進每一層樓</li><li><i>✧</i>在門口留一盞燈給你</li></ul>
+    <div id="wForm"><h3>線上入住登記</h3><p style="margin:0;font-size:13px;opacity:.7">等待的時候，先幫你辦好入住</p>
+      <label>怎麼稱呼您？</label><input id="wName" maxlength="12" value="Laurence">
+      <label>今晚的心情</label><div id="wMood"><button>期待</button><button>好奇</button><button>有點緊張</button><button>想快點見到你</button><button>好冷</button></div>
+      <label>入住前，許一個小願望</label><input id="wWish" maxlength="30" placeholder="寫一句就好">
+      <button class="btn" id="wSend" style="margin-top:16px;width:100%">完成線上入住</button></div>
+    <p id="wDone" hidden>入住資料已送到櫃檯 ✓<br>房間好了，我會請你敲門。</p>
+  </div>
+  <div id="wKnock"><p style="letter-spacing:.3em;color:var(--gold);font-size:12px">ROOM 826 IS READY</p><h2>房間準備好了</h2><p>請輕輕敲門三下。<br>你的房卡，馬上就到。</p><div class="k"><i></i><i></i><i></i></div></div>
   <div class="pv" id="p-welcome">
     <h2 class="serif">Room 826</h2>
     <p>歡迎回家。請抬頭看前方 ✦</p>
@@ -1060,7 +1108,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const PHONE=location.hash==='#room';
+const WAIT=location.hash==='#wait';const PHONE=location.hash==='#room'||WAIT;addEventListener('hashchange',()=>location.reload());
 const today=(()=>{const d=new Date();return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`})();
 
 /* ---------- 內容：想改字就改這裡 ---------- */
@@ -1202,6 +1250,14 @@ const FX=(()=>{const c=$('#fx'),g=c.getContext('2d');let W2,H2,D,P=[],R=[],F=[],
   trail(xf,yf,h){const cl=col(h||'gold');for(let i=0;i<5;i++)pt(xf*W2,yf*H2,(Math.random()-.5)*2.4*D,(Math.random()-.5)*2.4*D,i%2?cl:HUES.white,{dc:.025+Math.random()*.02,dr:.94,gr:.03,s:1.5,tw:1});kick()},
   set onBoom(f){onBoom=f}}})();
 window.FX=FX;
+/* 雪 */
+const SNOW=(()=>{const c=$('#snow'),g=c.getContext('2d');let F=[],on=false,W3,H3;const sz=()=>{const d=Math.min(devicePixelRatio||1,2);W3=c.width=innerWidth*d;H3=c.height=innerHeight*d};sz();addEventListener('resize',sz);
+ for(let i=0;i<(PHONE?70:140);i++)F.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.4,v:.0006+Math.random()*.0014,w:Math.random()*6.28,a:.35+Math.random()*.55});
+ function loop(){if(!on){g.clearRect(0,0,W3,H3);return}g.clearRect(0,0,W3,H3);const d=Math.min(devicePixelRatio||1,2);for(const f of F){f.y+=f.v;f.w+=.012;f.x+=Math.sin(f.w)*.0004;if(f.y>1.02){f.y=-.02;f.x=Math.random()}g.globalAlpha=f.a;g.fillStyle='#fff';g.beginPath();g.arc(f.x*W3,f.y*H3,f.r*d,0,7);g.fill()}g.globalAlpha=1;requestAnimationFrame(loop)}
+ return{set(v){if(v===on)return;on=v;c.classList.toggle('on',v);if(v)requestAnimationFrame(loop)}}})();
+let GUEST={};try{GUEST=JSON.parse(localStorage.getItem('h826guest')||'{}')}catch(e){}
+function applyGuest(){if(GUEST.name)document.querySelectorAll('.gName').forEach(e=>e.textContent=GUEST.name);const m=document.getElementById('gMood');if(m&&GUEST.mood){m.textContent=`你說今晚的心情是「${GUEST.mood}」`;m.hidden=false}}
+applyGuest();
 /* 前景光斑 */
 if(!PHONE){const B=$('#bokeh');B.innerHTML=Array.from({length:14},()=>{const z=40+Math.random()*180;return `<i style="width:${z.toFixed(0)}px;height:${z.toFixed(0)}px;left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--d:${(14+Math.random()*16).toFixed(1)}s;--mx:${((Math.random()-.5)*12).toFixed(1)}vw;--my:${((Math.random()-.5)*10).toFixed(1)}vh"></i>`}).join('');$('#pamb').remove()}else{$('#bokeh').remove()}
 /* 景深視差：遠的動得少、近的動得多 */
@@ -1571,7 +1627,9 @@ if(!PHONE){$('#screen').hidden=false;
   [...dots.children].forEach((d,i)=>A(d,[{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'scale(1)',offset:.3+((i%7)*.03)},{opacity:0,transform:'scale(.5) translateY(-20px)'}],{duration:D,delay:(i%9)*25}));
   setTimeout(()=>{if(typeof FX!=='undefined')for(let i=0;i<5;i++)FX.trail(.3+i*.1,.5,'gold')},D*.3);send('sp',{kind:'trans'})}
  const AMB={lobby:'rgba(226,192,125,.22)',door:'rgba(255,190,120,.26)',scratch:'rgba(120,170,255,.24)',quiz:'rgba(180,140,255,.24)',draw:'rgba(255,143,184,.26)',booth:'rgba(255,120,160,.24)',wish:'rgba(255,170,90,.28)',fw:'rgba(90,120,255,.26)',choice:'rgba(226,192,125,.26)',ending:'rgba(255,143,184,.28)',show:'rgba(180,140,255,.22)',parade:'rgba(255,200,120,.28)',end:'rgba(226,192,125,.26)'};
- const _go0=go;go=function(k,o={}){const ch=k!==cur;_go0(k,o);if(ch&&!o.fromElev&&!o.noTrans)transFx(k);if(ch)send('sp',{kind:'amb',c:AMB[k]||AMB.lobby})};
+ const _go0=go;go=function(k,o={}){const ch=k!==cur;_go0(k,o);if(ch&&!o.fromElev&&!o.noTrans)transFx(k);if(ch)send('sp',{kind:'amb',c:AMB[k]||AMB.lobby});SNOW.set(['lobby','door','end','parade'].includes(k));
+  if(ch&&k==='wish'&&GUEST.wish)setTimeout(()=>{if(cur!=='wish')return;const l=document.createElement('i');l.className='lan big';l.textContent=GUEST.wish;l.style.cssText='--dx:-4vw;animation-duration:22s;left:28%';document.body.append(l);setTimeout(()=>l.remove(),22500);const h=$('#wishHint'),o2=h.textContent;h.textContent='你在門外許的願，已經先飛上去了';setTimeout(()=>{if(cur==='wish'&&h.textContent.startsWith('你在門外'))h.textContent=o2},6000)},2600)};
+ SNOW.set(true);
  async function elevate(n){const f=FLOORS.find(x=>x.n===n);if(!f)return;const my=++elRun,E=$('#elev');elTo=n;send('sp',{kind:'elev',n,on:1});hideOverlay();
   $('#elInd').textContent=curFloor?curFloor+'F':'L';$('#elDate').textContent='';$('#elName').textContent='';$('#elSay').textContent='';E.classList.add('on');E.classList.remove('shut','moving');$('#elPeek').className='';void E.offsetWidth;
   await sleep(150);E.classList.add('shut');$('#elSay').textContent=`前往 ${n}F`;send('sp',{kind:'elev',n,on:1});await sleep(1500);if(my!==elRun)return;
@@ -1623,7 +1681,7 @@ if(!PHONE){$('#screen').hidden=false;
  async function addShot(url,k){if(got[k]===url)return;const im=await loadImg(url);if(!im)return;got[k]=url;shots[k]=im;const n=shots.filter(Boolean).length;
   const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');shutter();await drawStrip($('#strip'),shots);
   $('#boothP').textContent=n<4?`第 ${n} 張 ✓ 還剩 ${4-n} 張`:'沖洗中…';poseShow([0,1,2,3].find(i=>!shots[i])??4);
-  if(n===4&&!doneStrip){doneStrip=true;await sleep(2200);$('#boothT').textContent='這是今晚的我們';$('#boothP').textContent='已經傳到你的手機，長按就能存下來。';$('#s-booth').classList.add('done');fireworks(6);musicBox();
+  if(n===4&&!doneStrip){doneStrip=true;await sleep(2200);$('#boothT').textContent='這是今晚的我們';$('#boothP').textContent='已經傳到你的手機，長按就能存下來';$('#s-booth').classList.add('done');fireworks(6);musicBox();
    send('strip',{url:$('#strip').toDataURL('image/jpeg',.8)})}}
  on('shot',async d=>{if(cur!=='booth'){go('booth');await sleep(900)}addShot(d.url,d.k|0)});
  on('ev',d=>{if(d.t==='checkin'){$('#lobbyHint').classList.remove('said');go('door')}
@@ -1649,6 +1707,8 @@ if(!PHONE){$('#screen').hidden=false;
   else if(d.t==='sig-done'){if(cur==='end')sigDone()}
   else if(d.t==='star'){if(cur==='show')starLight()}
   else if(d.t==='tilt'){TILT.tx=Math.max(-1,Math.min(1,+d.x||0));TILT.ty=Math.max(-1,Math.min(1,+d.y||0));TILT.last=performance.now()}
+  else if(d.t==='precheck'){GUEST={name:String(d.name||'').slice(0,12)||'Laurence',mood:String(d.mood||'').slice(0,12),wish:String(d.wish||'').slice(0,30)};try{localStorage.setItem('h826guest',JSON.stringify(GUEST))}catch(e){}applyGuest();const st=$('#waitSt');if(st)st.textContent=`✓ ${GUEST.name} 已完成線上入住${GUEST.mood?'・心情：'+GUEST.mood:''}`}
+  else if(d.t==='wait-hi'){const st=$('#waitSt');if(st&&!GUEST.name)st.textContent='他已經在門外打開邀請函了'}
   else if(d.t==='wand'){wandMove(Math.max(0,Math.min(1,+d.x||0)),Math.max(0,Math.min(1,+d.y||0)))}
   else if(d.t==='hold'){if(holdOn&&cur==='show')setHold(+d.p||0)}
   else if(d.t==='spark'){if(cur==='show'&&window._shSpark)window._shSpark(+d.x||.5,.3+Math.random()*.3)}
@@ -1678,7 +1738,7 @@ if(!PHONE){$('#screen').hidden=false;
  $('#open').onclick=async()=>{setTimeout(musicBox,600);setTimeout(()=>{if(cur==='lobby')[N.G5,N.E5,N.C5].forEach((f,i)=>bell(f,i*.55,1.8,.16))},2200);audio();chime();$('#gate').remove();try{await document.documentElement.requestFullscreen()}catch(e){}};
  $('#hostBtn').onclick=()=>$('#host').hidden=!$('#host').hidden;
  sbtn.onclick=e=>{const b=e.target.closest('button');if(b){audio();hideOverlay();go(b.dataset.s)}};
- $('#host').addEventListener('click',async e=>{const s=e.target.closest('[data-sim]')?.dataset.sim;if(!s)return;audio();
+ $('#host').addEventListener('click',async e=>{const s=e.target.closest('[data-sim]')?.dataset.sim;if(!s)return;audio();if(s==='knock'){send('sp',{kind:'knock'});$('#waitSt').textContent='已通知他敲門 ✓';return}
   if(s==='checkin')go('door');if(s==='draw'){if(cur!=='draw'){go('draw');await sleep(500)}hideFlip();resetDraw();for(let p=0;p<=1.001;p+=.05){setPull(p);await sleep(90)}showCard(round>=3?-1:Math.random()*CARDS.length|0,curTier())}
   if(s==='scratch'){if(cur!=='scratch'){go('scratch');await sleep(600)}const k=Math.max(0,sk);for(let i=0;i<25;i++){scrPts(Array.from({length:6},()=>[Math.random(),Math.random()]));await sleep(60)}scrDone(k);await sleep(2500);if(k<PHOTOS.length-1)scrLoad(k+1)}
   if(s==='quiz'){if(cur!=='quiz'){go('quiz');await sleep(600)}if(qi>=QUIZ.length)return;if(qLock){qShow(qi+1);return}qAnswer(qi,Math.random()*4|0)}
@@ -1704,7 +1764,7 @@ if(!PHONE){$('#screen').hidden=false;
 else{$('#phone').hidden=false;
  let pcur='',drawn=0;const imgs=[];
  let pgo=function(k){if(k===pcur)return;pcur=k;$$('.pv').forEach(v=>v.classList.toggle('on',v.id==='p-'+k));$('#phone').scrollTo(0,0)}
- on('scene',d=>{const s=d.s;if(s==='choice'&&pcur==='choice'&&!d.sticky){chShow();return}if(!['key','welcome','scratch','quiz','draw','wish','booth','fw','choice','show','parade','end'].includes(s))return;if(pcur==='elev'&&s==='welcome')return;if(s==='key'&&pcur!=='key'&&!d.sticky)return;if(d.sticky&&s==='key')return;pgo(s)});
+ on('scene',d=>{if(WAIT)return;const s=d.s;if(s==='choice'&&pcur==='choice'&&!d.sticky){chShow();return}if(!['key','welcome','scratch','quiz','draw','wish','booth','fw','choice','show','parade','end'].includes(s))return;if(pcur==='elev'&&s==='welcome')return;if(s==='key'&&pcur!=='key'&&!d.sticky)return;if(d.sticky&&s==='key')return;pgo(s)});
  /* 房號密碼鎖 */
  let code='';const pad=$('#pad');pad.innerHTML=['1','2','3','4','5','6','7','8','9','⌫','0','✓'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
  const showDots=()=>$('#pDots').textContent=[0,1,2].map(i=>code[i]?'●':'_').join(' ');
@@ -1868,7 +1928,8 @@ else{$('#phone').hidden=false;
   setTimeout(()=>{if(!voiceOn&&$('#call').classList.contains('on'))callEnd&&callEnd()},4000)}
  let callEnd=null,voiceOn=false;
  $('#callBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();if(b.classList.contains('acc'))answer();else{$('#callSt').textContent='……他還是會再打來的';setTimeout(()=>{$('#callSt').textContent='行動電話'},1500)}};
- on('sp',async d=>{if(d.kind==='reset'){location.reload();return}audio();
+ on('sp',async d=>{if(d.kind==='reset'){location.reload();return}
+  if(WAIT){if(d.kind==='knock')waitKnock();return}audio();
   if(d.kind==='boom'){if(pcur==='fw'||pcur==='show'){buzz(d.big?[35,25,70]:18);if(pcur==='show'){$('#glow').animate([{filter:'brightness(2.6)'},{filter:'brightness(1)'}],{duration:700,easing:'ease-out'});return}const el=$('#fwpad');if(el&&/^hsl\([\d.]+,[\d.]+%,[\d.]+%\)$/.test(d.c))el.animate([{boxShadow:`0 0 120px 40px ${d.c}`,borderColor:d.c},{boxShadow:'0 0 0 0 transparent'}],{duration:700,easing:'ease-out'})}return}
   if(d.kind==='glow'){const g=$('#glow');if(g&&/^#[0-9a-f]{6}$/i.test(d.c))g.style.background=`radial-gradient(circle at 50% 40%,${d.c},#000 85%)`;buzz(15);return}
   if(d.kind==='hold'){const on=!!d.on;$('#holdWrap').hidden=!on;$('#showpad').hidden=on;$('#showTip').innerHTML=on?'最後這一幕，交給你。':'你就是那道光。<br>手指在下面滑，大螢幕上的光會跟著你走；<br>點一下，城堡上空就多一朵煙火。';if(on){if(pcur!=='show')pgo('show');window._holdReset&&window._holdReset();buzz([40,60,40])}return}
@@ -1892,8 +1953,13 @@ else{$('#phone').hidden=false;
   if(d.kind==='whisper'&&typeof d.text==='string'){buzz([100,80,100]);overlay(d.text.slice(0,200),'—— 抬頭看看前面',{});setTimeout(()=>{chime();fireworks(4)},800);setTimeout(hideOverlay,12000)}});
  $('#spOk').onclick=()=>{send('ev',{t:'service-ok'});hideOverlay();chime()};
  $('#spx').addEventListener('click',e=>{if(e.target.id!=='spOk'&&$('#spOk').hidden)hideOverlay()});
- pgo('key');
- on('ready',()=>send('ev',{t:'hello'}));
+ if(WAIT){pgo('wait');SNOW.set(true);waitInit();on('ready',()=>send('ev',{t:'wait-hi'}))}else{pgo('key');on('ready',()=>send('ev',{t:'hello'}))}
+ function waitInit(){const T0=Date.now(),D=300000,steps=$$('#wSteps li');
+  const tk=()=>{const left=Math.max(0,D-(Date.now()-T0)),m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);$('#wTime').textContent=left>0?`${m}:${String(sec).padStart(2,'0')}`:'就快好了';$('#wArc').setAttribute('stroke-dashoffset',(477.5*(1-left/D)).toFixed(1));
+   const k=Math.min(steps.length,Math.floor((Date.now()-T0)/(D/steps.length)));steps.forEach((li,i)=>{li.className=i<k?'done':i===k?'doing':'';li.querySelector('i').textContent=i<k?'✓':'✧'});if(left>0)setTimeout(tk,500)};tk();
+  let mood='';$('#wMood').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#wMood button').forEach(x=>x.classList.toggle('on',x===b));mood=b.textContent;buzz(10)});
+  $('#wSend').onclick=()=>{audio();const name=$('#wName').value.trim()||'Laurence',wish=$('#wWish').value.trim();GUEST={name,mood,wish};try{localStorage.setItem('h826guest',JSON.stringify(GUEST))}catch(e){}applyGuest();send('ev',{t:'precheck',name,mood,wish});buzz([30,40,30]);$('#wForm').hidden=true;$('#wDone').hidden=false;chime()}}
+ async function waitKnock(){const K=$('#wKnock');K.classList.add('on');$('#wTime').textContent='好了';for(let r=0;r<3;r++){const dots=$$('#wKnock .k i');for(let i=0;i<3;i++){dots[i].classList.add('on');buzz(70);await sleep(380)}await sleep(700);dots.forEach(x=>x.classList.remove('on'));await sleep(300)}$$('#wKnock .k i').forEach(x=>x.classList.add('on'))}
 }
 }
 </script>
