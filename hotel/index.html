@@ -222,6 +222,31 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#phone,#phone 
 #wMood button{all:unset;padding:8px 14px;border-radius:99px;border:1px solid rgba(251,244,230,.3);font-size:14px;color:#fff}
 #wMood button.on{background:var(--gold);color:#1a1430;border-color:var(--gold)}
 #wDone{color:var(--gold);font-size:14px;text-align:center}
+body.wait #castle,body.wait #bokeh{display:none!important}
+#p-wait{justify-content:flex-start!important;gap:10px!important;padding-top:3vh}
+.wBrand{font-family:"Cormorant Garamond",serif;font-size:30px;margin:0;color:#fff}.wBrand i{font-weight:400}
+#wChap{margin:1vh 0 0;font-family:'Cormorant Garamond',serif;letter-spacing:.4em;font-size:13px;color:var(--gold);min-height:1.2em}
+#wSky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#wSky path{fill:#fff6d8;filter:drop-shadow(0 0 8px #ffe39a)}
+#wFog{position:absolute;inset:-6% 0;width:100%;height:112%;pointer-events:none;opacity:1;transition:opacity 2.5s;-webkit-mask:radial-gradient(ellipse 60% 55% at 50% 50%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 60% 55% at 50% 50%,#000 55%,transparent 100%)}
+#wRingF{position:fixed;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;pointer-events:none;opacity:0;background:conic-gradient(#ffe39a calc(var(--p,0)*1turn),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(circle,transparent 40px,#000 41px);mask:radial-gradient(circle,transparent 40px,#000 41px);transition:opacity .2s;z-index:80;filter:drop-shadow(0 0 10px #ffd27a)}
+#wRingF.on{opacity:1}
+#wHint{margin:4px 0 0;font-size:14px;letter-spacing:.2em;color:#e9dcc0;min-height:1.4em;animation:breathe 2.2s ease-in-out infinite}
+#wDots{display:none;gap:16px;justify-content:center}#wDots.on{display:flex}#wDots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold)}#wDots i.on{background:var(--gold);box-shadow:0 0 14px var(--gold)}
+#wCastleBox{touch-action:none;-webkit-user-select:none;user-select:none}
+#wStory{min-height:120px;width:100%;max-width:360px;display:flex;flex-direction:column;justify-content:center;gap:6px;margin-top:2vh}
+#wStory p{margin:0;font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;line-height:1.6;color:#fff;text-shadow:0 0 18px rgba(226,192,125,.35);min-height:1.6em}
+#wStory p+p{font-weight:500;font-size:16px;color:#e9dcc0}
+#wCastleBox{position:relative;width:128vw;max-width:none;margin:auto 0 0;align-self:center;flex:none}body.wait #phone{overflow-x:hidden}
+#wCastle{width:100%;display:block;touch-action:manipulation}
+#wCastle g:first-child{fill:#140f3a;stroke:#d9b46a;stroke-width:1.6}
+#wCastle .w{fill:#2a2448;transition:fill .5s}
+#wCastle .w.lit{fill:#ffe39a;filter:drop-shadow(0 0 6px #ffd27a)}
+#wCastle.all g:first-child{stroke:#ffe39a;filter:drop-shadow(0 0 12px rgba(255,210,122,.6))}
+#wTapX{position:absolute;left:0;right:0;top:-4px;margin:0;text-align:center;font-size:13px;letter-spacing:.4em;color:var(--gold);animation:breathe 2s ease-in-out infinite}
+#wCount{margin:6px 0 2vh;font-family:"Cormorant Garamond",serif;font-size:20px;letter-spacing:.25em;color:var(--gold);min-height:1.4em}
+#castle .w.lit{fill:#fff3c4;filter:drop-shadow(0 0 7px #ffd27a);animation:none}
+#litLine{font-size:clamp(16px,1.6vw,24px);color:#ffe39a;margin:1vh 0 0;letter-spacing:.15em}
 #wKnock{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:radial-gradient(circle at 50% 45%,#3a2a18 0,#120f26 55%,#07071a 100%);padding:24px}
 #wKnock.on{display:flex;animation:pvIn 1s both}
 #wKnock h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;margin:0;color:#fff}
@@ -364,7 +389,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
   <h1 class="big serif">Our <span style="font-style:italic">∞</span> Hotel</h1>
   <div class="bar"><span>0:00</span><i><b></b></i><span>∞</span></div>
   <div class="ctrls" aria-hidden="true"><span>⏮</span><span>❚❚</span><span>⏭</span></div>
-  <p class="xmas">CHRISTMAS EVE ・ 平安夜入住</p>
+  <p class="xmas">CHRISTMAS EVE ・ 平安夜入住</p><p id="litLine" hidden></p>
   <p class="hint" id="lobbyHint">請用手機掃描你的房卡</p>
   <p id="codeDots" aria-live="polite"></p>
 </section>
@@ -881,10 +906,10 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <button id="skip" aria-label="跳過，進到下一幕">跳過 ⏭</button>
 <button id="hostBtn" aria-label="控制台">☰</button>
 <div id="host" hidden>
-  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1213-1130</small>
+  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1213-1300</small>
   <h4>場景</h4><div class="row" id="sceneBtns"></div>
   <h4>模擬手機（測試用）</h4>
-  <div class="row" style="align-items:center"><button data-sim="knock" style="background:#e2c07d;color:#1a1430">✦ 房間好了・請他敲門</button><span id="waitSt" style="font-size:12px;opacity:.8">門外等候頁：尚未連線</span></div>
+  <div class="row" style="align-items:center"><button data-sim="knock" style="background:#e2c07d;color:#1a1430">✦ 房間好了・請他敲門</button><span id="waitSt" style="font-size:12px;opacity:.8">門外等候頁：尚未連線</span><button data-sim="litclr" style="font-size:11px;opacity:.7">清除門外點燈</button></div>
   <div class="row"><button data-sim="checkin">感應房卡</button><button data-sim="draw">抽一張卡</button><button data-sim="scratch">刮開一張</button><button data-sim="quiz">答一題/下一題</button><button data-sim="wish">放一盞天燈</button><button data-sim="fw">放煙火</button><button data-sim="elev">搭電梯到下一層</button><button data-sim="choice">隨機結局</button><button data-sim="shot">拍一張</button></div>
   <h4>音樂</h4>
   <div class="row"><button id="bgmBtn">播放／暫停</button><label style="display:flex;align-items:center;gap:6px">音量 <input type="range" id="bgmVol" min="0" max="1" step="0.05" value="0.7"></label></div>
@@ -992,7 +1017,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 </style>
 <div id="phone" hidden>
   <div class="pv" id="p-key">
-    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1213-1130</small></div>
+    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1213-1300</small></div>
     <p id="keyTip">房卡已讀取。請輸入房號，打開房門。</p>
     <p class="dots" id="pDots">_ _ _</p>
     <div class="pad" id="pad"></div>
@@ -1003,16 +1028,12 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
     <button class="tap" id="tapOpen" hidden>開門</button>
   </div>
   <div class="pv" id="p-wait">
-    <p class="brand">Our <i>∞</i> Hotel</p><p class="tag">CHRISTMAS EVE ・ 平安夜</p>
-    <p style="margin:0;line-height:1.8">親愛的 <b class="gName">Laurence</b>，<br>您的房間正在準備中，請在門外稍候。</p>
-    <div id="wRing"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="76" fill="none" stroke="rgba(251,244,230,.15)" stroke-width="5"/><circle id="wArc" cx="85" cy="85" r="76" fill="none" stroke="#e2c07d" stroke-width="5" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="0" transform="rotate(-90 85 85)"/></svg><b id="wTime">5:00</b><small>預計完成</small></div>
-    <ul id="wSteps"><li><i>✧</i>點亮城堡的每一扇窗</li><li><i>✧</i>把星星一顆一顆掛上天空</li><li><i>✧</i>調好今晚的音樂</li><li><i>✧</i>把我們的回憶放進每一層樓</li><li><i>✧</i>在門口留一盞燈給你</li></ul>
-    <div id="wForm"><h3>線上入住登記</h3><p style="margin:0;font-size:13px;opacity:.7">等待的時候，先幫你辦好入住</p>
-      <label>怎麼稱呼您？</label><input id="wName" maxlength="12" value="Laurence">
-      <label>今晚的心情</label><div id="wMood"><button>期待</button><button>好奇</button><button>有點緊張</button><button>想快點見到你</button><button>好冷</button></div>
-      <label>入住前，許一個小願望</label><input id="wWish" maxlength="30" placeholder="寫一句就好">
-      <button class="btn" id="wSend" style="margin-top:16px;width:100%">完成線上入住</button></div>
-    <p id="wDone" hidden>入住資料已送到櫃檯 ✓<br>房間好了，我會請你敲門。</p>
+    <p class="wBrand">Our <i>∞</i> Hotel</p><p class="tag">CHRISTMAS EVE ・ 平安夜</p>
+    <p id="wChap"></p>
+    <div id="wStory"><p id="wL1"></p><p id="wL2"></p></div>
+    <div id="wCastleBox"><svg id="wSky" viewBox="0 0 1100 600" preserveAspectRatio="xMidYMax meet"></svg><svg id="wCastle" viewBox="0 0 1100 600" preserveAspectRatio="xMidYMax meet"></svg><canvas id="wFog"></canvas><div id="wRingF"></div></div>
+    <p id="wHint"></p><div id="wDots"><i></i><i></i><i></i></div><button class="btn" id="wMic" hidden>開始呵氣</button>
+    <p id="wCount"></p>
   </div>
   <div id="wKnock"><p style="letter-spacing:.3em;color:var(--gold);font-size:12px">ROOM 826 IS READY</p><h2>房間準備好了</h2><p>請輕輕敲門三下。<br>你的房卡，馬上就到。</p><div class="k"><i></i><i></i><i></i></div></div>
   <div class="pv" id="p-welcome">
@@ -1255,7 +1276,7 @@ const SNOW=(()=>{const c=$('#snow'),g=c.getContext('2d');let F=[],on=false,W3,H3
  for(let i=0;i<(PHONE?70:140);i++)F.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.4,v:.0006+Math.random()*.0014,w:Math.random()*6.28,a:.35+Math.random()*.55});
  function loop(){if(!on){g.clearRect(0,0,W3,H3);return}g.clearRect(0,0,W3,H3);const d=Math.min(devicePixelRatio||1,2);for(const f of F){f.y+=f.v;f.w+=.012;f.x+=Math.sin(f.w)*.0004;if(f.y>1.02){f.y=-.02;f.x=Math.random()}g.globalAlpha=f.a;g.fillStyle='#fff';g.beginPath();g.arc(f.x*W3,f.y*H3,f.r*d,0,7);g.fill()}g.globalAlpha=1;requestAnimationFrame(loop)}
  return{set(v){if(v===on)return;on=v;c.classList.toggle('on',v);if(v)requestAnimationFrame(loop)}}})();
-let GUEST={};try{GUEST=JSON.parse(localStorage.getItem('h826guest')||'{}')}catch(e){}
+let GUEST={};try{localStorage.removeItem('h826guest')}catch(e){}
 function applyGuest(){if(GUEST.name)document.querySelectorAll('.gName').forEach(e=>e.textContent=GUEST.name);const m=document.getElementById('gMood');if(m&&GUEST.mood){m.textContent=`你說今晚的心情是「${GUEST.mood}」`;m.hidden=false}}
 applyGuest();
 /* 前景光斑 */
@@ -1627,9 +1648,12 @@ if(!PHONE){$('#screen').hidden=false;
   [...dots.children].forEach((d,i)=>A(d,[{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'scale(1)',offset:.3+((i%7)*.03)},{opacity:0,transform:'scale(.5) translateY(-20px)'}],{duration:D,delay:(i%9)*25}));
   setTimeout(()=>{if(typeof FX!=='undefined')for(let i=0;i<5;i++)FX.trail(.3+i*.1,.5,'gold')},D*.3);send('sp',{kind:'trans'})}
  const AMB={lobby:'rgba(226,192,125,.22)',door:'rgba(255,190,120,.26)',scratch:'rgba(120,170,255,.24)',quiz:'rgba(180,140,255,.24)',draw:'rgba(255,143,184,.26)',booth:'rgba(255,120,160,.24)',wish:'rgba(255,170,90,.28)',fw:'rgba(90,120,255,.26)',choice:'rgba(226,192,125,.26)',ending:'rgba(255,143,184,.28)',show:'rgba(180,140,255,.22)',parade:'rgba(255,200,120,.28)',end:'rgba(226,192,125,.26)'};
- const _go0=go;go=function(k,o={}){const ch=k!==cur;_go0(k,o);if(ch&&!o.fromElev&&!o.noTrans)transFx(k);if(ch)send('sp',{kind:'amb',c:AMB[k]||AMB.lobby});SNOW.set(['lobby','door','end','parade'].includes(k));
-  if(ch&&k==='wish'&&GUEST.wish)setTimeout(()=>{if(cur!=='wish')return;const l=document.createElement('i');l.className='lan big';l.textContent=GUEST.wish;l.style.cssText='--dx:-4vw;animation-duration:22s;left:28%';document.body.append(l);setTimeout(()=>l.remove(),22500);const h=$('#wishHint'),o2=h.textContent;h.textContent='你在門外許的願，已經先飛上去了';setTimeout(()=>{if(cur==='wish'&&h.textContent.startsWith('你在門外'))h.textContent=o2},6000)},2600)};
+ const _go0=go;go=function(k,o={}){const ch=k!==cur;_go0(k,o);if(ch&&!o.fromElev&&!o.noTrans)transFx(k);if(ch)send('sp',{kind:'amb',c:AMB[k]||AMB.lobby});SNOW.set(['lobby','door','end','parade'].includes(k));};
  SNOW.set(true);
+ let litN=0;try{litN=+localStorage.getItem('h826lit')||0}catch(e){}
+ function litOrder(svg){return [...svg.querySelectorAll('.w')].map((e,i)=>[e,+e.getAttribute('y'),+e.getAttribute('x'),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(a=>a[0])}
+ function paintLit(fresh){const W=litOrder($('#castle'));W.forEach((e,i)=>{const on=i<litN;if(on&&!e.classList.contains('lit')&&fresh)e.animate([{opacity:.2},{opacity:1}],{duration:900});e.classList.toggle('lit',on)});const st=$('#waitSt');if(st&&litN)st.textContent=`他在門外點亮了 ${litN} / ${W.length} 扇窗`+(litN>=W.length?' ✓ 全亮了':'');const L=$('#litLine');if(L){L.textContent=litN?(litN>=W.length?'你在門外點亮的城堡，一直亮著等你':`你在門外點亮的 ${litN} 扇窗，都還亮著`):'';L.hidden=!litN}}
+ paintLit(false);
  async function elevate(n){const f=FLOORS.find(x=>x.n===n);if(!f)return;const my=++elRun,E=$('#elev');elTo=n;send('sp',{kind:'elev',n,on:1});hideOverlay();
   $('#elInd').textContent=curFloor?curFloor+'F':'L';$('#elDate').textContent='';$('#elName').textContent='';$('#elSay').textContent='';E.classList.add('on');E.classList.remove('shut','moving');$('#elPeek').className='';void E.offsetWidth;
   await sleep(150);E.classList.add('shut');$('#elSay').textContent=`前往 ${n}F`;send('sp',{kind:'elev',n,on:1});await sleep(1500);if(my!==elRun)return;
@@ -1707,8 +1731,9 @@ if(!PHONE){$('#screen').hidden=false;
   else if(d.t==='sig-done'){if(cur==='end')sigDone()}
   else if(d.t==='star'){if(cur==='show')starLight()}
   else if(d.t==='tilt'){TILT.tx=Math.max(-1,Math.min(1,+d.x||0));TILT.ty=Math.max(-1,Math.min(1,+d.y||0));TILT.last=performance.now()}
-  else if(d.t==='precheck'){GUEST={name:String(d.name||'').slice(0,12)||'Laurence',mood:String(d.mood||'').slice(0,12),wish:String(d.wish||'').slice(0,30)};try{localStorage.setItem('h826guest',JSON.stringify(GUEST))}catch(e){}applyGuest();const st=$('#waitSt');if(st)st.textContent=`✓ ${GUEST.name} 已完成線上入住${GUEST.mood?'・心情：'+GUEST.mood:''}`}
-  else if(d.t==='wait-hi'){const st=$('#waitSt');if(st&&!GUEST.name)st.textContent='他已經在門外打開邀請函了'}
+  else if(d.t==='wait-hi'){const st=$('#waitSt');if(st)st.textContent='他已經在門外打開邀請函了'}
+  else if(d.t==='wstage'){const st=$('#waitSt');const NM=['序章','第一章・點燈','第二章・掛星星','第三章・起霧的窗','第四章・敲敲窗','終章・最後一盞','✓ 全部完成，城堡亮了'];if(st)st.textContent=`門外進度：${NM[Math.min(6,d.k|0)]||''}`}
+  else if(d.t==='wlit'){const n=Math.max(0,Math.min(40,d.n|0));if(n>litN){litN=n;try{localStorage.setItem('h826lit',n)}catch(e){}paintLit(true)}}
   else if(d.t==='wand'){wandMove(Math.max(0,Math.min(1,+d.x||0)),Math.max(0,Math.min(1,+d.y||0)))}
   else if(d.t==='hold'){if(holdOn&&cur==='show')setHold(+d.p||0)}
   else if(d.t==='spark'){if(cur==='show'&&window._shSpark)window._shSpark(+d.x||.5,.3+Math.random()*.3)}
@@ -1738,7 +1763,7 @@ if(!PHONE){$('#screen').hidden=false;
  $('#open').onclick=async()=>{setTimeout(musicBox,600);setTimeout(()=>{if(cur==='lobby')[N.G5,N.E5,N.C5].forEach((f,i)=>bell(f,i*.55,1.8,.16))},2200);audio();chime();$('#gate').remove();try{await document.documentElement.requestFullscreen()}catch(e){}};
  $('#hostBtn').onclick=()=>$('#host').hidden=!$('#host').hidden;
  sbtn.onclick=e=>{const b=e.target.closest('button');if(b){audio();hideOverlay();go(b.dataset.s)}};
- $('#host').addEventListener('click',async e=>{const s=e.target.closest('[data-sim]')?.dataset.sim;if(!s)return;audio();if(s==='knock'){send('sp',{kind:'knock'});$('#waitSt').textContent='已通知他敲門 ✓';return}
+ $('#host').addEventListener('click',async e=>{const s=e.target.closest('[data-sim]')?.dataset.sim;if(!s)return;audio();if(s==='knock'){send('sp',{kind:'knock'});$('#waitSt').textContent='已通知他敲門 ✓';return}if(s==='litclr'){litN=0;try{localStorage.removeItem('h826lit')}catch(e){}paintLit(false);send('sp',{kind:'wclr'});$('#waitSt').textContent='已清除門外點燈';return}
   if(s==='checkin')go('door');if(s==='draw'){if(cur!=='draw'){go('draw');await sleep(500)}hideFlip();resetDraw();for(let p=0;p<=1.001;p+=.05){setPull(p);await sleep(90)}showCard(round>=3?-1:Math.random()*CARDS.length|0,curTier())}
   if(s==='scratch'){if(cur!=='scratch'){go('scratch');await sleep(600)}const k=Math.max(0,sk);for(let i=0;i<25;i++){scrPts(Array.from({length:6},()=>[Math.random(),Math.random()]));await sleep(60)}scrDone(k);await sleep(2500);if(k<PHOTOS.length-1)scrLoad(k+1)}
   if(s==='quiz'){if(cur!=='quiz'){go('quiz');await sleep(600)}if(qi>=QUIZ.length)return;if(qLock){qShow(qi+1);return}qAnswer(qi,Math.random()*4|0)}
@@ -1928,8 +1953,8 @@ else{$('#phone').hidden=false;
   setTimeout(()=>{if(!voiceOn&&$('#call').classList.contains('on'))callEnd&&callEnd()},4000)}
  let callEnd=null,voiceOn=false;
  $('#callBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();if(b.classList.contains('acc'))answer();else{$('#callSt').textContent='……他還是會再打來的';setTimeout(()=>{$('#callSt').textContent='行動電話'},1500)}};
- on('sp',async d=>{if(d.kind==='reset'){location.reload();return}
-  if(WAIT){if(d.kind==='knock')waitKnock();return}audio();
+ on('sp',async d=>{if(WAIT){if(d.kind==='knock')waitKnock();if(d.kind==='wclr'){try{localStorage.removeItem('h826wait')}catch(e){}location.reload()}return}
+  if(d.kind==='reset'){location.reload();return}audio();
   if(d.kind==='boom'){if(pcur==='fw'||pcur==='show'){buzz(d.big?[35,25,70]:18);if(pcur==='show'){$('#glow').animate([{filter:'brightness(2.6)'},{filter:'brightness(1)'}],{duration:700,easing:'ease-out'});return}const el=$('#fwpad');if(el&&/^hsl\([\d.]+,[\d.]+%,[\d.]+%\)$/.test(d.c))el.animate([{boxShadow:`0 0 120px 40px ${d.c}`,borderColor:d.c},{boxShadow:'0 0 0 0 transparent'}],{duration:700,easing:'ease-out'})}return}
   if(d.kind==='glow'){const g=$('#glow');if(g&&/^#[0-9a-f]{6}$/i.test(d.c))g.style.background=`radial-gradient(circle at 50% 40%,${d.c},#000 85%)`;buzz(15);return}
   if(d.kind==='hold'){const on=!!d.on;$('#holdWrap').hidden=!on;$('#showpad').hidden=on;$('#showTip').innerHTML=on?'最後這一幕，交給你。':'你就是那道光。<br>手指在下面滑，大螢幕上的光會跟著你走；<br>點一下，城堡上空就多一朵煙火。';if(on){if(pcur!=='show')pgo('show');window._holdReset&&window._holdReset();buzz([40,60,40])}return}
@@ -1953,12 +1978,68 @@ else{$('#phone').hidden=false;
   if(d.kind==='whisper'&&typeof d.text==='string'){buzz([100,80,100]);overlay(d.text.slice(0,200),'—— 抬頭看看前面',{});setTimeout(()=>{chime();fireworks(4)},800);setTimeout(hideOverlay,12000)}});
  $('#spOk').onclick=()=>{send('ev',{t:'service-ok'});hideOverlay();chime()};
  $('#spx').addEventListener('click',e=>{if(e.target.id!=='spOk'&&$('#spOk').hidden)hideOverlay()});
- if(WAIT){pgo('wait');SNOW.set(true);waitInit();on('ready',()=>send('ev',{t:'wait-hi'}))}else{pgo('key');on('ready',()=>send('ev',{t:'hello'}))}
- function waitInit(){const T0=Date.now(),D=300000,steps=$$('#wSteps li');
-  const tk=()=>{const left=Math.max(0,D-(Date.now()-T0)),m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);$('#wTime').textContent=left>0?`${m}:${String(sec).padStart(2,'0')}`:'就快好了';$('#wArc').setAttribute('stroke-dashoffset',(477.5*(1-left/D)).toFixed(1));
-   const k=Math.min(steps.length,Math.floor((Date.now()-T0)/(D/steps.length)));steps.forEach((li,i)=>{li.className=i<k?'done':i===k?'doing':'';li.querySelector('i').textContent=i<k?'✓':'✧'});if(left>0)setTimeout(tk,500)};tk();
-  let mood='';$('#wMood').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#wMood button').forEach(x=>x.classList.toggle('on',x===b));mood=b.textContent;buzz(10)});
-  $('#wSend').onclick=()=>{audio();const name=$('#wName').value.trim()||'Laurence',wish=$('#wWish').value.trim();GUEST={name,mood,wish};try{localStorage.setItem('h826guest',JSON.stringify(GUEST))}catch(e){}applyGuest();send('ev',{t:'precheck',name,mood,wish});buzz([30,40,30]);$('#wForm').hidden=true;$('#wDone').hidden=false;chime()}}
+ if(WAIT){document.body.classList.add('wait');pgo('wait');SNOW.set(true);waitInit();on('ready',()=>send('ev',{t:'wait-hi'}))}else{pgo('key');on('ready',()=>send('ev',{t:'hello'}))}
+ async function waitInit(){let st={};try{st=JSON.parse(localStorage.getItem('h826wait')||'{}')}catch(e){}const save=()=>{try{localStorage.setItem('h826wait',JSON.stringify(st))}catch(e){}};
+  const C=$('#wCastle'),SK=$('#wSky'),BOX=$('#wCastleBox'),FOG=$('#wFog'),RING=$('#wRingF'),H=$('#wHint'),L1=$('#wL1'),L2=$('#wL2'),CH=$('#wChap');
+  C.innerHTML=$('#castle').innerHTML;const W=litOrder2(C);let n=0;const N=W.length;
+  const GROUPS=[[0,2],[2,4],[4,6],[6,8],[8,10],[10,12],[12,14],[14,16]];
+  const lightTo=(k,anim=true)=>{for(let i=n;i<k&&i<N;i++){W[i].classList.add('lit');if(anim)W[i].animate([{opacity:.1,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:900,easing:'cubic-bezier(.2,1.4,.4,1)'})}n=Math.max(n,Math.min(k,N));st.n=n;save();$('#wCount').textContent=`${n} / ${N}`;send('ev',{t:'wlit',n})};
+  const spark=(el,c='gold')=>{try{const b=C.getBoundingClientRect(),x=+el.getAttribute('x'),y=+el.getAttribute('y');for(let i=0;i<3;i++)FX.trail((b.left+x/1100*b.width)/innerWidth,(b.top+y/600*b.height)/innerHeight,c)}catch(e){}};
+  const type=async(el,t,ms=65)=>{el.textContent='';for(const ch of t){el.textContent+=ch;await sleep(ms)}};
+  const say=async(a,b='',p=900)=>{L2.textContent='';await type(L1,a);if(b){await sleep(250);await type(L2,b,50)}await sleep(p)};
+  const chap=t=>{CH.textContent=t;CH.animate([{opacity:0,letterSpacing:'.8em'},{opacity:1,letterSpacing:'.4em'}],{duration:1400,easing:'ease-out'})};
+  const stage=k=>{st.stage=k;save();send('ev',{t:'wstage',k})};
+  /* 按住：在手指位置畫一圈慢慢填滿 */
+  const holdOnce=(ms)=>new Promise(res=>{let t0=0,raf=0,on=false;const dn=e=>{e.preventDefault();audio();on=true;t0=performance.now();RING.style.left=e.clientX+'px';RING.style.top=e.clientY+'px';RING.classList.add('on');let lb=0;
+     const f=()=>{if(!on)return;const p=Math.min(1,(performance.now()-t0)/ms);RING.style.setProperty('--p',p.toFixed(3));if(performance.now()-lb>180){lb=performance.now();buzz(Math.round(6+p*20))}if(p>=1){on=false;RING.classList.remove('on');BOX.removeEventListener('pointerdown',dn);removeEventListener('pointerup',up);res(e)}else raf=requestAnimationFrame(f)};f()};
+   const up=()=>{if(!on)return;on=false;cancelAnimationFrame(raf);RING.classList.remove('on');RING.style.setProperty('--p',0)};BOX.addEventListener('pointerdown',dn);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+  /* 往上滑 */
+  const swipeUp=()=>new Promise(res=>{let y0=null,x0=0;const dn=e=>{audio();y0=e.clientY;x0=e.clientX};const up=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(dy<-50){BOX.removeEventListener('pointerdown',dn);removeEventListener('pointerup',up);res(x0)}};BOX.addEventListener('pointerdown',dn);addEventListener('pointerup',up)});
+  const STARS=[[150,150],[930,120],[300,60],[800,230],[560,-20]];
+  const addStar=(i,anim)=>{const [x,y]=STARS[i],r=i===4?34:24;const c=document.createElementNS('http://www.w3.org/2000/svg','path');c.setAttribute('d',`M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z`);SK.append(c);if(anim){c.animate([{transform:`translate(0px,${600-y}px) scale(.3)`,opacity:.2},{transform:'none',opacity:1}],{duration:1200,easing:'cubic-bezier(.16,1,.3,1)'})}c.animate([{opacity:1},{opacity:.45},{opacity:1}],{duration:2400+i*300,iterations:Infinity,delay:1200})};
+  const restoreStars=k=>{for(let i=0;i<k;i++)addStar(i,false)};
+  /* 霧 */
+  const fg=FOG.getContext('2d');const fogSz=()=>{FOG.width=FOG.offsetWidth*2;FOG.height=FOG.offsetHeight*2};
+  const fogPaint=a=>{fogSz();fg.clearRect(0,0,FOG.width,FOG.height);fg.fillStyle=`rgba(225,232,245,${a})`;fg.fillRect(0,0,FOG.width,FOG.height);for(let i=0;i<120*a;i++){fg.fillStyle=`rgba(255,255,255,${Math.random()*.12*a})`;fg.beginPath();fg.arc(Math.random()*FOG.width,Math.random()*FOG.height,4+Math.random()*30,0,7);fg.fill()}};
+  const fogWrite=async(text)=>{const o=document.createElement('canvas');o.width=FOG.width;o.height=FOG.height;const q=o.getContext('2d');q.fillStyle='#000';q.font=`900 ${Math.round(Math.min(FOG.height*.2,innerWidth*2*.8/6.4))}px "Noto Serif TC",serif`;q.textAlign='center';q.textBaseline='middle';q.fillText(text,o.width/2,o.height*.45);
+   const g2=document.createElement('canvas');g2.width=o.width;g2.height=o.height;const q2=g2.getContext('2d');q2.drawImage(o,0,0);q2.globalCompositeOperation='source-in';const gr=q2.createLinearGradient(0,0,0,o.height);gr.addColorStop(0,'#fff3c4');gr.addColorStop(1,'#ffb36b');q2.fillStyle=gr;q2.fillRect(0,0,o.width,o.height);
+   const steps=60;for(let i=1;i<=steps;i++){const cw=o.width*i/steps;fg.save();fg.beginPath();fg.rect(0,0,cw,o.height);fg.clip();fg.globalCompositeOperation='destination-out';fg.drawImage(o,0,0);fg.globalCompositeOperation='source-over';fg.shadowColor='#ffd27a';fg.shadowBlur=28;fg.drawImage(g2,0,0);fg.restore();if(i%6===0)buzz(8);await sleep(45)}};
+  const breathe=()=>new Promise(async res=>{let f=0,done=false,mic=null;const tick=()=>{fogPaint(.08+f*.72)};tick();
+   const fin=()=>{if(done)return;done=true;clearInterval(fb);if(mic)mic.getTracks().forEach(t=>t.stop());$('#wMic').hidden=true;res()};
+   let pressing=false;const pd=()=>{pressing=true},pu=()=>{pressing=false};BOX.addEventListener('pointerdown',pd);addEventListener('pointerup',pu);
+   const fb=setInterval(()=>{if(pressing){f=Math.min(1,f+.02);tick();buzz(5)}if(f>=1){BOX.removeEventListener('pointerdown',pd);fin()}},100);
+   const M=$('#wMic');M.hidden=false;M.onclick=async()=>{audio();M.hidden=true;try{mic=await navigator.mediaDevices.getUserMedia({audio:true});const an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(mic).connect(an);const buf=new Uint8Array(512);
+     H.textContent='對著手機，呵——';const lp=()=>{if(done)return;an.getByteTimeDomainData(buf);let sm=0;for(const v of buf)sm+=((v-128)/128)**2;const v=Math.min(1,Math.sqrt(sm/512)*5);if(v>.3){f=Math.min(1,f+v*.02);tick();if(Math.random()<.3)buzz(6)}if(f>=1){fin();return}requestAnimationFrame(lp)};lp()}catch(e){H.textContent='（也可以用手指按住螢幕，慢慢起霧）'}}});
+  /* 敲三下 */
+  const knock3=()=>new Promise(res=>{const D=$('#wDots');D.classList.add('on');const dots=[...D.children];let k=0,last=0;dots.forEach(d=>d.classList.remove('on'));
+   const dn=e=>{audio();const t=Date.now();if(k&&t-last>1500){k=0;dots.forEach(d=>d.classList.remove('on'))}last=t;dots[k].classList.add('on');buzz(40);k++;BOX.animate([{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'none'}],{duration:160});if(k>=3){BOX.removeEventListener('pointerdown',dn);setTimeout(()=>{D.classList.remove('on');res()},500)}};BOX.addEventListener('pointerdown',dn)});
+  const AMBI=['聽說今晚會下雪。','櫃檯正在幫你暖房間。','城堡裡，有人在偷偷準備什麼。','再等我一下下就好。','你點亮的每一盞，裡面都看得到。'];
+  const ambient=()=>{let i=0;H.textContent='';const iv=setInterval(()=>{if(document.querySelector('#wKnock.on')){clearInterval(iv);return}L2.animate([{opacity:1},{opacity:0}],{duration:600}).onfinish=()=>{L2.textContent=AMBI[i++%AMBI.length];L2.animate([{opacity:0},{opacity:1}],{duration:800})};if(Math.random()<.5)try{FX.rocket(.2+Math.random()*.6,.15+Math.random()*.15,'small',['gold','pink','blue'][i%3])}catch(e){}},9000)};
+  /* 恢復進度 */
+  const S=st.stage||0;if(st.n)lightTo(st.n,false);if(S>=2)restoreStars(5);C.classList.toggle('all',n>=N);
+  if(S>=6){CH.textContent='ROOM 826 IS AWAKE';L1.textContent='城堡亮了。';L2.textContent='它會一直亮著，等你進門。';ambient();on('ready',()=>send('ev',{t:'wlit',n}));return}
+  on('ready',()=>{if(n)send('ev',{t:'wlit',n})});
+  /* 序章 */
+  if(S<1){await sleep(700);chap('PROLOGUE');await say('平安夜，Room 826 正在為你甦醒。','',1400);await say('櫃檯正在做最後的準備。','請在門外，等我一下。',1800);await say('在那之前——','可以幫我，把這座城堡叫醒嗎？',1400);stage(1)}
+  /* 第一章：點燈 */
+  if(S<2){chap('I ・ 點燈');const LINES=['這一盞，是 2025.08.26。','這一盞，是第 100 天。','這一盞，是 520。','這一盞，是一週年。','這一盞，是今天。','這一盞，是明天。','這一盞，是很多很多個以後。','一樓，亮了。'];
+   await say('城堡的燈，要慢慢點。','用手指按住城堡，等光圈滿了再放開。',300);
+   const startG=Math.max(0,GROUPS.findIndex(g=>g[1]>n));for(let g=startG<0?8:startG;g<8;g++){H.textContent='按住城堡 ・ 慢慢來';const e=await holdOnce(1600);H.textContent='';lightTo(GROUPS[g][1]);spark(W[GROUPS[g][1]-1]);buzz([30,40,60]);L2.textContent='';await type(L1,LINES[g],75);await sleep(1600)}
+   stage(2)}
+  /* 第二章：掛星星 */
+  if(S<3){chap('II ・ 掛星星');await say('城堡亮了，可是天空還太暗。','從城堡往上滑，把星星掛上去。',300);const SL=['一顆。','兩顆，像我們。','三顆。','四顆，快好了。','最後一顆，掛最高。'];
+   for(let i=0;i<5;i++){H.textContent='往上滑 ↑';await swipeUp();H.textContent='';addStar(i,true);buzz([20,30,20]);try{FX.trail(.5,.3,'gold')}catch(e){}L2.textContent='';await type(L1,SL[i],80);await sleep(1300)}stage(3)}
+  /* 第三章：起霧的窗 */
+  if(S<4){chap('III ・ 起霧的窗');await say('外面很冷吧。','對著手機，輕輕呵一口氣。',300);H.textContent='按下「開始呵氣」，或用手指按住螢幕';await breathe();H.textContent='';
+   await say('窗戶起霧了……','',600);await sleep(500);await fogWrite('我在裡面等你');buzz([40,60,40]);await sleep(2600);FOG.style.opacity=0;lightTo(22);for(let i=16;i<22;i++)spark(W[i],'pink');await sleep(2600);fg.clearRect(0,0,FOG.width,FOG.height);FOG.style.opacity=1;stage(4)}
+  /* 第四章：敲窗 */
+  if(S<5){chap('IV ・ 敲敲窗');await say('告訴城堡，你到了。','在城堡上，輕敲三下。',300);H.textContent='叩、叩、叩';await knock3();H.textContent='';
+   await sleep(400);for(const t of [0,1,2]){buzz(60);C.animate([{filter:'brightness(1.6)'},{filter:'none'}],{duration:300});await sleep(420)}lightTo(27);for(let i=22;i<27;i++)spark(W[i]);await say('城堡聽到了，','也敲了三下回應你。',1400);stage(5)}
+  /* 終章：最高的那一盞 */
+  chap('V ・ 最後一盞');await say('最後一盞，在最高的塔上。','按住，不要放，數到三。',300);H.textContent='按住 ・ 3 秒';await holdOnce(3000);H.textContent='';
+  lightTo(N);C.classList.add('all');buzz([80,60,80,60,300]);try{FX.explode(.5,.35,'heart','pink');FX.barrage(5,200)}catch(e){}chime();
+  CH.textContent='ROOM 826 IS AWAKE';await say('城堡亮了。','它會一直亮著，等你進門。',2500);stage(6);ambient()}
+ function litOrder2(svg){return [...svg.querySelectorAll('.w')].map((e,i)=>[e,+e.getAttribute('y'),+e.getAttribute('x')]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(a=>a[0])}
  async function waitKnock(){const K=$('#wKnock');K.classList.add('on');$('#wTime').textContent='好了';for(let r=0;r<3;r++){const dots=$$('#wKnock .k i');for(let i=0;i<3;i++){dots[i].classList.add('on');buzz(70);await sleep(380)}await sleep(700);dots.forEach(x=>x.classList.remove('on'));await sleep(300)}$$('#wKnock .k i').forEach(x=>x.classList.add('on'))}
 }
 }
