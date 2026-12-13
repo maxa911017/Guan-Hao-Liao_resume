@@ -225,18 +225,18 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#phone,#phone 
 body.wait #castle,body.wait #bokeh{display:none!important}
 #p-wait{justify-content:flex-start!important;gap:10px!important;padding-top:3vh}
 .wBrand{font-family:"Cormorant Garamond",serif;font-size:30px;margin:0;color:#fff}.wBrand i{font-weight:400}
-#wChap{margin:1vh 0 0;font-family:'Cormorant Garamond',serif;letter-spacing:.4em;font-size:13px;color:var(--gold);min-height:1.2em}
+#wChap{margin:1vh 0 0;font-family:'Cormorant Garamond',serif;letter-spacing:.4em;font-size:16px;color:var(--gold);min-height:1.2em}
 #wSky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #wSky path{fill:#fff6d8;filter:drop-shadow(0 0 8px #ffe39a)}
 #wFog{position:absolute;inset:-6% 0;width:100%;height:112%;pointer-events:none;opacity:1;transition:opacity 2.5s;-webkit-mask:radial-gradient(ellipse 60% 55% at 50% 50%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 60% 55% at 50% 50%,#000 55%,transparent 100%)}
 #wRingF{position:fixed;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;pointer-events:none;opacity:0;background:conic-gradient(#ffe39a calc(var(--p,0)*1turn),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(circle,transparent 40px,#000 41px);mask:radial-gradient(circle,transparent 40px,#000 41px);transition:opacity .2s;z-index:80;filter:drop-shadow(0 0 10px #ffd27a)}
 #wRingF.on{opacity:1}
-#wHint{margin:4px 0 0;font-size:14px;letter-spacing:.2em;color:#e9dcc0;min-height:1.4em;animation:breathe 2.2s ease-in-out infinite}
+#wHint{margin:6px 0 0;font-size:17px;font-weight:700;letter-spacing:.2em;color:#e9dcc0;min-height:1.4em;animation:breathe 2.2s ease-in-out infinite}
 #wDots{display:none;gap:16px;justify-content:center}#wDots.on{display:flex}#wDots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold)}#wDots i.on{background:var(--gold);box-shadow:0 0 14px var(--gold)}
 #wCastleBox{touch-action:none;-webkit-user-select:none;user-select:none}
-#wStory{min-height:120px;width:100%;max-width:360px;display:flex;flex-direction:column;justify-content:center;gap:6px;margin-top:2vh}
-#wStory p{margin:0;font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;line-height:1.6;color:#fff;text-shadow:0 0 18px rgba(226,192,125,.35);min-height:1.6em}
-#wStory p+p{font-weight:500;font-size:16px;color:#e9dcc0}
+#wStory{min-height:150px;width:100%;max-width:360px;display:flex;flex-direction:column;justify-content:center;gap:6px;margin-top:2vh}
+#wStory p{margin:0;font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;line-height:1.6;color:#fff;text-shadow:0 0 18px rgba(226,192,125,.35);min-height:1.6em}
+#wStory p+p{font-weight:700;font-size:19px;color:#e9dcc0}
 #wCastleBox{position:relative;width:128vw;max-width:none;margin:auto 0 0;align-self:center;flex:none}body.wait #phone{overflow-x:hidden}
 #wCastle{width:100%;display:block;touch-action:manipulation}
 #wCastle g:first-child{fill:#140f3a;stroke:#d9b46a;stroke-width:1.6}
@@ -244,7 +244,7 @@ body.wait #castle,body.wait #bokeh{display:none!important}
 #wCastle .w.lit{fill:#ffe39a;filter:drop-shadow(0 0 6px #ffd27a)}
 #wCastle.all g:first-child{stroke:#ffe39a;filter:drop-shadow(0 0 12px rgba(255,210,122,.6))}
 #wTapX{position:absolute;left:0;right:0;top:-4px;margin:0;text-align:center;font-size:13px;letter-spacing:.4em;color:var(--gold);animation:breathe 2s ease-in-out infinite}
-#wCount{margin:6px 0 2vh;font-family:"Cormorant Garamond",serif;font-size:20px;letter-spacing:.25em;color:var(--gold);min-height:1.4em}
+#wCount{margin:6px 0 2vh;font-family:"Cormorant Garamond",serif;font-size:28px;letter-spacing:.25em;color:var(--gold);min-height:1.4em}
 #castle .w.lit{fill:#fff3c4;filter:drop-shadow(0 0 7px #ffd27a);animation:none}
 #litLine{font-size:clamp(16px,1.6vw,24px);color:#ffe39a;margin:1vh 0 0;letter-spacing:.15em}
 #wStart{position:fixed;inset:0;z-index:75;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:radial-gradient(circle at 50% 42%,#1d1846 0,#0b0d24 60%,#05060f 100%);padding:24px;transition:opacity 1.6s}
@@ -253,12 +253,53 @@ body.wait #wStart{display:flex}#wStart.go{opacity:0;pointer-events:none}
 #wStart .ring b{font-family:"Cormorant Garamond",serif;font-size:56px;color:#ffe39a;font-weight:500}
 #wStart p{margin:0;line-height:1.8;color:#f3e6c8}#wStart .tag{letter-spacing:.3em;font-size:12px;color:#ffc9d6}#wStart small{opacity:.7;letter-spacing:.2em}
 #wCastle .w.lit{filter:drop-shadow(0 0 calc(6px + var(--bt,0) * 14px) #ffd27a) brightness(calc(1 + var(--bt,0) * .5))}
+#wCastle .w{transform-box:fill-box;transform-origin:center}
+.wBloom{position:fixed;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;pointer-events:none;z-index:79;background:radial-gradient(circle,rgba(255,250,225,1) 0,rgba(255,214,130,.75) 22%,rgba(255,170,80,.25) 48%,transparent 70%);mix-blend-mode:screen}
+.wRay{position:fixed;width:3px;margin-left:-1.5px;pointer-events:none;z-index:78;background:linear-gradient(to top,rgba(255,227,154,.9),transparent);transform-origin:bottom}
+.wFly{position:fixed;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;pointer-events:none;z-index:80;background:radial-gradient(circle,#fff 0,#ffe39a 40%,transparent 72%);box-shadow:0 0 22px 8px rgba(255,214,130,.7)}
+#wCount.pop{animation:cntPop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes cntPop{40%{transform:scale(1.5);color:#fff;text-shadow:0 0 20px #ffd27a}}
+#wStory p{transition:opacity .4s}
 #wKnock{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:radial-gradient(circle at 50% 45%,#3a2a18 0,#120f26 55%,#07071a 100%);padding:24px}
 #wKnock.on{display:flex;animation:pvIn 1s both}
 #wKnock h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;margin:0;color:#fff}
 #wKnock p{margin:0;opacity:.85;line-height:1.8}
 #wKnock .k{display:flex;gap:18px;margin-top:10px}#wKnock .k i{width:16px;height:16px;border-radius:50%;background:var(--gold);opacity:.25}
 #wKnock .k i.on{opacity:1;box-shadow:0 0 18px var(--gold)}
+
+/* ===== 門票掉落 ===== */
+#tkWrap{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;flex-direction:column;perspective:1400px;background:none;opacity:0;transition:opacity 1.2s}
+#tkDim{position:fixed;inset:0;z-index:28;pointer-events:none;opacity:0;transition:opacity 1.2s;background:radial-gradient(ellipse at 50% 45%,rgba(20,16,52,.6),rgba(3,4,12,.94) 70%)}body:has(#tkWrap.on) #tkDim{opacity:1}
+#tkWrap.on{display:flex;opacity:1}body:has(#tkWrap.on) #fx{z-index:29}
+#tkPre{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(26px,3vw,48px);color:#fff;margin:0 0 4vh;text-shadow:0 0 24px rgba(226,192,125,.6);opacity:0}
+#tkPost{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,3.6vw,60px);color:#fff;margin:5vh 0 0;text-align:center;text-shadow:0 0 30px rgba(255,143,184,.7);opacity:0;line-height:1.5}
+#tkPost small{display:block;font-size:.5em;letter-spacing:.4em;color:var(--gold);margin-top:1vh}
+.tk{--tw:min(980px,82vw);position:relative;width:var(--tw);aspect-ratio:2.5/1;display:flex;border-radius:22px;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(226,192,125,.35));transform-style:preserve-3d;will-change:transform}
+.tkMain,.tkStub{position:relative;background:radial-gradient(ellipse 120% 140% at 20% 110%,#3a2a3a 0,#1a1540 45%,#0b0d24 85%);overflow:hidden}
+.tkMain{flex:1;border-radius:22px 0 0 22px;padding:calc(var(--tw)*.045) calc(var(--tw)*.055);color:#fff6e6;box-shadow:inset 0 0 0 3px #d9b46a,inset 0 0 0 10px #0b0d24,inset 0 0 0 11.5px rgba(217,180,106,.6)}
+.tkStub{width:28%;border-radius:0 22px 22px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px #d9b46a,inset 0 0 0 10px #0b0d24,inset 0 0 0 11.5px rgba(217,180,106,.6);border-left:3px dashed rgba(226,192,125,.75)}
+.tkStub::before,.tkStub::after{content:"";position:absolute;left:-17px;width:32px;height:32px;border-radius:50%;background:#05060f}
+.tkStub::before{top:-16px}.tkStub::after{bottom:-16px}
+.tk p{margin:0}
+.tkA{font-family:"Cormorant Garamond",serif;letter-spacing:.35em;font-size:calc(var(--tw)*.019);color:#ffc9d6}
+.tkT{font-family:"Noto Serif TC",serif;font-weight:900;font-size:calc(var(--tw)*.075);line-height:1.2;margin-top:.4em!important;background:linear-gradient(100deg,#b98a3e,#f6e2a4 25%,#c99a4a 45%,#fff3cf 60%,#b8873a 80%,#f0d48d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(226,192,125,.45))}
+.tkS{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;font-size:calc(var(--tw)*.024);color:#e2c07d;margin-top:.2em!important}
+.tkG{font-family:"Cormorant Garamond",serif;letter-spacing:.2em;font-size:calc(var(--tw)*.022);color:#bba98a;margin-top:1.1em!important}
+.tkG b{font-weight:600;color:#fff;letter-spacing:.06em;font-size:1.2em}
+.tkM{font-family:"Noto Serif TC",serif;font-weight:700;font-size:calc(var(--tw)*.021);line-height:1.8;color:#f3e6c8;margin-top:.9em!important}
+.tkR{font-family:"Cormorant Garamond",serif;letter-spacing:.4em;font-size:calc(var(--tw)*.02);color:#e2c07d}
+.tkN{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:calc(var(--tw)*.085);line-height:1;background:linear-gradient(100deg,#b98a3e,#f6e2a4 30%,#c99a4a 55%,#fff3cf 75%,#b8873a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tkNo,.tkV{font-family:"Cormorant Garamond",serif;letter-spacing:.25em;font-size:calc(var(--tw)*.016);color:#bba98a;margin-top:.5em!important}
+.tkMain::after,.tkStub::after{pointer-events:none}
+.tkShine{position:absolute;inset:0;border-radius:22px;overflow:hidden;pointer-events:none}
+.tkShine::before{content:"";position:absolute;top:-20%;bottom:-20%;width:22%;left:-30%;background:linear-gradient(90deg,transparent,rgba(255,250,225,.35),transparent);transform:skewX(-20deg);animation:tkShine 3.6s ease-in-out infinite 1s}
+@keyframes tkShine{0%{left:-30%}60%,100%{left:130%}}
+/* 手機版 */
+#pTk{position:fixed;inset:0;z-index:72;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;background:radial-gradient(circle at 50% 45%,#1d1846 0,#0b0d24 60%,#05060f 100%);text-align:center}
+#pTk.on{display:flex;animation:pvIn .9s both}
+#pTk .tk{--tw:min(92vw,420px)}
+#pTk h3{margin:0;font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;color:#fff}
+#pTk p.h{margin:0;color:var(--gold);letter-spacing:.2em;font-size:16px;font-weight:700;animation:breathe 2s ease-in-out infinite}
+#pTk .tkStub{touch-action:none;cursor:grab}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s;z-index:2;padding:4vh 4vw}
 .scene.on{opacity:1;visibility:visible}
@@ -385,7 +426,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
  </g>
  <g><rect class="w" x="554.1" y="150.0" width="11.9" height="19.4" rx="5.9"/><rect class="w" x="383.9" y="280.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="383.9" y="340.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="383.9" y="400.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="312.9" y="370.0" width="10.1" height="16.6" rx="5.1"/><rect class="w" x="312.9" y="420.0" width="10.1" height="16.6" rx="5.1"/><rect class="w" x="234.0" y="250.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="300.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="360.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="420.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="171.6" y="420.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="436.0" y="330.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="718.8" y="300.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="718.8" y="360.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="718.8" y="420.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="806.3" y="390.0" width="11.4" height="18.7" rx="5.7"/><rect class="w" x="806.3" y="440.0" width="11.4" height="18.7" rx="5.7"/><rect class="w" x="879.6" y="340.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="879.6" y="400.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="936.0" y="440.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="672.0" y="342.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="495.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="525.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="585.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="615.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="523.5" y="236.0" width="9.0" height="18.0" rx="4.5"/><rect class="w" x="587.5" y="236.0" width="9.0" height="18.0" rx="4.5"/><rect class="w" x="553.0" y="250.0" width="14.0" height="26.0" rx="7.0"/></g>
 </svg>
-<canvas id="sky"></canvas><canvas id="snow"></canvas><canvas id="fx"></canvas><div id="trans"><div class="veil"></div><div class="dots"></div><div class="streak"></div><div class="star">✦</div><p class="cap" id="transCap"></p></div><div id="ptrans"></div>
+<canvas id="sky"></canvas><div id="tkDim"></div><div id="tkWrap"><p id="tkPre">還有一件事……</p><div class="tk" id="TK"><div class="tkShine"></div><div class="tkMain"><p class="tkA">ADMISSION TICKET ・ 入場券</p><p class="tkT">東京分館</p><p class="tkS">TOKYO ・ 1-DAY PASS</p><p class="tkG">ADMIT ONE ・ <b>Laurence</b></p><p class="tkM">這次你先去，把你喜歡的都記下來。<br>下一次，換你當我的導遊。</p></div><div class="tkStub" id="TKS"><p class="tkR">ROOM</p><p class="tkN">826</p><p class="tkNo">NO. 0826</p><p class="tkV">VALID ∞</p></div></div><p id="tkPost"></p></div><canvas id="snow"></canvas><canvas id="fx"></canvas><div id="trans"><div class="veil"></div><div class="dots"></div><div class="streak"></div><div class="star">✦</div><p class="cap" id="transCap"></p></div><div id="ptrans"></div>
 
 <!-- ================= SCREEN ================= -->
 <div id="screen" hidden>
@@ -912,7 +953,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <button id="skip" aria-label="跳過，進到下一幕">跳過 ⏭</button>
 <button id="hostBtn" aria-label="控制台">☰</button>
 <div id="host" hidden>
-  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1213-1430</small>
+  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1213-1610</small>
   <h4>場景</h4><div class="row" id="sceneBtns"></div>
   <h4>模擬手機（測試用）</h4>
   <div class="row" style="align-items:center"><button data-sim="knock" style="background:#e2c07d;color:#1a1430">✦ 房間好了・請他敲門</button><span id="waitSt" style="font-size:12px;opacity:.8">門外等候頁：尚未連線</span><button data-sim="litclr" style="font-size:11px;opacity:.7">清除門外點燈</button></div>
@@ -1023,7 +1064,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 </style>
 <div id="phone" hidden>
   <div class="pv" id="p-key">
-    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1213-1430</small></div>
+    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1213-1610</small></div>
     <p id="keyTip">房卡已讀取。請輸入房號，打開房門。</p>
     <p class="dots" id="pDots">_ _ _</p>
     <div class="pad" id="pad"></div>
@@ -1041,6 +1082,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
     <p id="wHint"></p><div id="wDots"><i></i><i></i><i></i></div><button class="btn" id="wMic" hidden>開始呵氣</button>
     <p id="wCount"></p>
   </div>
+  <div id="pTk"><h3>你的票，到了</h3><div class="tk" id="pTK"><div class="tkMain"><p class="tkA">ADMISSION TICKET ・ 入場券</p><p class="tkT">東京分館</p><p class="tkS">TOKYO ・ 1-DAY PASS</p><p class="tkG">ADMIT ONE ・ <b>Laurence</b></p><p class="tkM">這次你先去，把你喜歡的都記下來。<br>下一次，換你當我的導遊。</p></div><div class="tkStub" id="pTKS"><p class="tkR">ROOM</p><p class="tkN">826</p><p class="tkNo">NO. 0826</p><p class="tkV">VALID ∞</p></div></div><p class="h" id="pTkH">把票根往右撕下來 →</p></div>
   <div id="wStart"><p class="wBrand" style="font-size:40px">Our <i>∞</i> Hotel</p><p class="tag">CHRISTMAS EVE ・ 平安夜</p><div class="ring"><b>826</b></div><p>請打開聲音<br><small>戴上耳機，會更好</small></p><button class="btn" id="wGo">輕觸，進入</button></div>
   <div id="wKnock"><p style="letter-spacing:.3em;color:var(--gold);font-size:12px">ROOM 826 IS READY</p><h2>房間準備好了</h2><p>請輕輕敲門三下。<br>你的房卡，馬上就到。</p><div class="k"><i></i><i></i><i></i></div></div>
   <div class="pv" id="p-welcome">
@@ -1466,8 +1508,20 @@ if(!PHONE){$('#screen').hidden=false;
   if(p<=0){d.classList.remove('touch');d.style.transform='';return}d.classList.add('touch');d.style.transition='transform .15s linear';d.style.transform=`perspective(900px) rotateY(${(-p*32).toFixed(1)}deg)`;if(Math.random()<.4)FX.trail(.5,.5,'gold')}
  let sigLast=null;function sigDraw(pts){const c=$('#sigC'),g=c.getContext('2d');if(c.width!==c.offsetWidth*2){c.width=c.offsetWidth*2;c.height=c.offsetHeight*2}g.strokeStyle='#ffe39a';g.lineWidth=5;g.lineCap='round';g.lineJoin='round';g.shadowColor='#ffd27a';g.shadowBlur=12;
   for(const [x,y,n] of pts){const X=x*c.width,Y=y*c.height;if(n||!sigLast){sigLast=[X,Y];continue}g.beginPath();g.moveTo(sigLast[0],sigLast[1]);g.lineTo(X,Y);g.stroke();sigLast=[X,Y]}$('#sigHint').textContent='他正在簽名……'}
- function sigReset(){const c=$('#sigC');c.getContext('2d').clearRect(0,0,c.width,c.height);sigLast=null;$('#stamp').classList.remove('on');$('#sigHint').textContent='請在手機上簽下你的名字'}
- async function sigDone(){if($('#stamp').classList.contains('on'))return;$('#sigHint').textContent='簽好了。我們，一起走下去。';$('#stamp').classList.add('on');{const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}FX.barrage(10,160);setTimeout(()=>FX.rocket(.5,.3,'text:∞','pink','gold'),1800);setTimeout(()=>FX.curtain(11),3400);musicBox()}
+ function sigReset(){ticketReset();const c=$('#sigC');c.getContext('2d').clearRect(0,0,c.width,c.height);sigLast=null;$('#stamp').classList.remove('on');$('#sigHint').textContent='請在手機上簽下你的名字'}
+ let tkState=0;
+ async function ticketShow(){if(tkState||cur!=='end')return;tkState=1;const Wp=$('#tkWrap'),T=$('#TK'),P=$('#tkPre'),Q=$('#tkPost');Q.innerHTML='';$('#TKS').style.cssText='';T.style.cssText='';Wp.classList.add('on');
+  P.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:1000,fill:'forwards'});await sleep(1800);if(cur!=='end')return;
+  T.animate([{transform:'translateY(-125vh) rotateZ(-28deg) rotateX(50deg) rotateY(-20deg)',opacity:1},{transform:'translateY(-70vh) rotateZ(14deg) rotateX(-20deg) rotateY(25deg)',offset:.3},{transform:'translateY(-32vh) rotateZ(-9deg) rotateX(15deg) rotateY(-12deg)',offset:.55},{transform:'translateY(-8vh) rotateZ(5deg) rotateX(-6deg) rotateY(6deg)',offset:.75},{transform:'translateY(1.5vh) rotateZ(-1.5deg)',offset:.9},{transform:'none'}],{duration:3600,easing:'cubic-bezier(.33,.0,.25,1)',fill:'both'});
+  setTimeout(()=>{FX.explode(.5,.5,'ring','gold','pink');for(let i=0;i<10;i++)setTimeout(()=>FX.trail(.3+Math.random()*.4,.42+Math.random()*.16,pick2(['gold','pink','white'])),i*70)},3300);
+  await sleep(3700);if(cur!=='end')return;T.animate([{transform:'translateY(0)'},{transform:'translateY(-10px) rotateZ(.6deg)'},{transform:'translateY(0)'}],{duration:4200,iterations:Infinity,easing:'ease-in-out',delay:200});
+  send('sp',{kind:'ticket'});P.animate([{opacity:1},{opacity:0}],{duration:800,fill:'forwards'});
+  const t0=Date.now();await new Promise(r=>{const iv=setInterval(()=>{if(tkState===2||cur!=='end'||Date.now()-t0>30000){clearInterval(iv);r()}},200)});if(cur!=='end')return;ticketTear()}
+ async function ticketTear(){if(tkState===3)return;tkState=3;const S=$('#TKS'),Q=$('#tkPost');S.animate([{transform:'none'},{transform:'translate(30px,-10px) rotate(4deg)',offset:.15},{transform:'translate(46vw,40vh) rotate(48deg)',opacity:0}],{duration:1600,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
+  {const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}FX.barrage(14,150);setTimeout(()=>FX.rocket(.5,.3,'heart','pink'),900);setTimeout(()=>FX.curtain(13),1800);
+  await sleep(1500);Q.innerHTML='這一張，是真的。<small>轉過頭看看</small>';Q.animate([{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}],{duration:1400,fill:'forwards',easing:'cubic-bezier(.16,1,.3,1)'});musicBox()}
+ function ticketReset(){tkState=0;$('#tkWrap').classList.remove('on');$('#TK').getAnimations().forEach(a=>a.cancel());$('#TKS').getAnimations().forEach(a=>a.cancel());$('#tkPre').getAnimations().forEach(a=>a.cancel());$('#tkPost').getAnimations().forEach(a=>a.cancel());$('#tkPost').innerHTML=''}
+ async function sigDone(){if($('#stamp').classList.contains('on'))return;setTimeout(ticketShow,5200);$('#sigHint').textContent='簽好了。我們，一起走下去。';$('#stamp').classList.add('on');{const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}FX.barrage(10,160);setTimeout(()=>FX.rocket(.5,.3,'text:∞','pink','gold'),1800);setTimeout(()=>FX.curtain(11),3400);musicBox()}
 
  let hbT=null,bpm=0;function heartOn(on){const H=$('#heartBig');clearInterval(hbT);if(!H)return;if(!on){H.classList.remove('on');return}if(cur!=='door'&&cur!=='lobby')return;H.classList.add('on');bpm=72;
   const beat=()=>{bpm=Math.min(118,bpm+2+Math.random()*3);$('#bpm').textContent=Math.round(bpm)+' BPM';H.querySelector('b').animate([{transform:'scale(1)'},{transform:'scale(1.22)',offset:.15},{transform:'scale(1)',offset:.3},{transform:'scale(1.12)',offset:.45},{transform:'scale(1)'}],{duration:60000/bpm*1.6,easing:'ease-out'})};beat();hbT=setInterval(beat,750)}
@@ -1625,7 +1679,7 @@ if(!PHONE){$('#screen').hidden=false;
   hideFlip();hideOverlay();applyBg(k);if(!floorOf(k)){$('#floorTag').classList.remove('on')}else{curFloor=floorOf(k);const f=FLOORS.find(x=>x.n===curFloor);if(f){$('#floorTag').textContent=`${f.n}F ・ ${f.date==='TODAY'?today:f.date} ・ ${f.name}`;$('#floorTag').classList.add('on')}}{const sc=$('#s-'+k);if(sc&&!matchMedia('(prefers-reduced-motion:reduce)').matches)[...sc.children].filter(c=>c.tagName!=='STYLE').forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(26px)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'none'}],{duration:1400,delay:300+i*180,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}))}$('#castle').classList.toggle('dim',!['lobby','door','end'].includes(k));lanterns(k==='wish');if(k==='draw')resetDraw();else toneSet(0);
   if(k!=='reel'){reelRun++;stopBox()}
   if(k==='lobby')$('#s-door').classList.remove('open');
-  if(k==='door')openDoor();if(k==='scratch')scrLoad(0);if(k==='quiz')qShow(0,true);if(k==='fw'){fwN=0;$('#fwCount').textContent='0';$('#fwMsg').textContent='放到 30 顆，有東西會解鎖';countdown()}if(k!=='fw')cdRun++;if(k!=='show')$('#castle').style.opacity='';if(k==='parade')parade();else paradeRun++;if(k==='show')lightShow();else showRun++;if(k==='lobby')$('#codeDots').textContent='';if(k!=='lobby'){annRun++;$('#ann').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}}if(k==='choice')doorsShow();if(k!=='ending')endRun++;if(k==='reel')reel();if(k==='booth')booth();if(k==='end'){fireworks(10);musicBox();sigReset()}if(k!=='door'&&k!=='lobby')heartOn(false);
+  if(k==='door')openDoor();if(k==='scratch')scrLoad(0);if(k==='quiz')qShow(0,true);if(k==='fw'){fwN=0;$('#fwCount').textContent='0';$('#fwMsg').textContent='放到 30 顆，有東西會解鎖';countdown()}if(k!=='fw')cdRun++;if(k!=='show')$('#castle').style.opacity='';if(k==='parade')parade();else paradeRun++;if(k==='show')lightShow();else showRun++;if(k==='lobby')$('#codeDots').textContent='';if(k!=='lobby'){annRun++;$('#ann').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}}if(k==='choice')doorsShow();if(k!=='ending')endRun++;if(k==='reel')reel();if(k==='booth')booth();if(k==='end'){fireworks(10);musicBox();sigReset()}else if(typeof ticketReset==='function')ticketReset();if(k!=='door'&&k!=='lobby')heartOn(false);
   if(!silent)send('scene',{s:toPhone[k]})}
  async function openDoor(){const d=$('#s-door');d.classList.remove('open');await sleep(700);chime();d.classList.add('open');await sleep(1800);fireworks(5);await sleep(7000)}
  async function reel(){const my=++reelRun,b=$('#board');b.innerHTML='';$('#itin').classList.remove('on');musicBox();
@@ -1658,7 +1712,7 @@ if(!PHONE){$('#screen').hidden=false;
  const _go0=go;go=function(k,o={}){const ch=k!==cur;_go0(k,o);if(ch&&!o.fromElev&&!o.noTrans)transFx(k);if(ch)send('sp',{kind:'amb',c:AMB[k]||AMB.lobby});SNOW.set(['lobby','door','end','parade'].includes(k));};
  SNOW.set(true);
  let litN=0;try{litN=+localStorage.getItem('h826lit')||0}catch(e){}
- function litOrder(svg){return [...svg.querySelectorAll('.w')].map((e,i)=>[e,+e.getAttribute('y'),+e.getAttribute('x'),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(a=>a[0])}
+ function litOrder(svg){return [...svg.querySelectorAll('.w')].map((e,i)=>[e,+e.getAttribute('y'),+e.getAttribute('x'),i]).sort((a,b)=>(Math.round(b[1]/40)-Math.round(a[1]/40))||(Math.abs(a[2]-550)-Math.abs(b[2]-550))).map(a=>a[0])}
  function paintLit(fresh){const W=litOrder($('#castle'));W.forEach((e,i)=>{const on=i<litN;if(on&&!e.classList.contains('lit')&&fresh)e.animate([{opacity:.2},{opacity:1}],{duration:900});e.classList.toggle('lit',on)});const st=$('#waitSt');if(st&&litN)st.textContent=`他在門外點亮了 ${litN} / ${W.length} 扇窗`+(litN>=W.length?' ✓ 全亮了':'');const L=$('#litLine');if(L){L.textContent=litN?(litN>=W.length?'你在門外點亮的城堡，一直亮著等你':`你在門外點亮的 ${litN} 扇窗，都還亮著`):'';L.hidden=!litN}}
  paintLit(false);
  async function elevate(n){const f=FLOORS.find(x=>x.n===n);if(!f)return;const my=++elRun,E=$('#elev');elTo=n;send('sp',{kind:'elev',n,on:1});hideOverlay();
@@ -1736,6 +1790,7 @@ if(!PHONE){$('#screen').hidden=false;
   else if(d.t==='sig'){if(cur==='end'&&Array.isArray(d.pts))sigDraw(d.pts.slice(0,120))}
   else if(d.t==='sig-clr'){if(cur==='end')sigReset()}
   else if(d.t==='sig-done'){if(cur==='end')sigDone()}
+  else if(d.t==='tear'){if(cur==='end'&&tkState===1){tkState=2}}
   else if(d.t==='star'){if(cur==='show')starLight()}
   else if(d.t==='tilt'){TILT.tx=Math.max(-1,Math.min(1,+d.x||0));TILT.ty=Math.max(-1,Math.min(1,+d.y||0));TILT.last=performance.now()}
   else if(d.t==='wait-hi'){const st=$('#waitSt');if(st)st.textContent='他已經在門外打開邀請函了'}
@@ -1872,7 +1927,7 @@ else{$('#phone').hidden=false;
  $('#chOpts').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||$('#chOpts').dataset.lock)return;e.preventDefault();audio();hb=b;hp=0;$('#chTip').textContent='繼續按著，門正在打開……';clearInterval(hT);hT=setInterval(tick,100)});
  const rel=()=>{if(!hb)return;const b=hb;hb=null;clearInterval(hT);hT=null;b.style.setProperty('--p',0);send('ev',{t:'door-h',e:b.dataset.e,p:0});if(!$('#chOpts').dataset.lock)$('#chTip').textContent='按住一扇門，把它推開'};
  $('#chOpts').addEventListener('pointerup',rel);$('#chOpts').addEventListener('pointercancel',rel);$('#chOpts').addEventListener('pointerleave',rel);$('#chOpts').addEventListener('contextmenu',e=>e.preventDefault())}
- const _pgo=pgo;pgo=function(k){const first=k!==pcur;_pgo(k);if(first&&k==='scratch')pLoad(0);if(first&&k==='quiz')pqShow(0);if(first&&k==='choice')chShow();if(first&&k==='end'){const c=$('#pSig');c.getContext('2d').clearRect(0,0,c.width,c.height);$('#sigOk').hidden=false;$('#sigClr').hidden=false;$('#sigWrap').querySelector('p').innerHTML='最後一件事。<br>如果你願意，跟我一起走下去，<br>就在這裡簽下你的名字。'}};
+ const _pgo=pgo;pgo=function(k){const first=k!==pcur;_pgo(k);if(k!=='end'){const T=$('#pTk');T&&T.classList.remove('on')}if(first&&k==='scratch')pLoad(0);if(first&&k==='quiz')pqShow(0);if(first&&k==='choice')chShow();if(first&&k==='end'){const c=$('#pSig');c.getContext('2d').clearRect(0,0,c.width,c.height);$('#sigOk').hidden=false;$('#sigClr').hidden=false;$('#sigWrap').querySelector('p').innerHTML='最後一件事。<br>如果你願意，跟我一起走下去，<br>就在這裡簽下你的名字。'}};
  $('#tapOpen').onclick=()=>{audio();askTilt();chime();buzz([60,40,120]);burst(innerWidth*devicePixelRatio/2,innerHeight*devicePixelRatio/2,120);send('ev',{t:'checkin'});setTimeout(()=>{if(pcur==='key')pgo('welcome')},900)};
  $$('[data-go]').forEach(b=>b.onclick=()=>pgo(b.dataset.go));
  {const c=$('#pSig'),g=c.getContext('2d');let dn=false,buf=[],last=0;
@@ -1971,6 +2026,10 @@ else{$('#phone').hidden=false;
   if(d.kind==='qres'){if(pcur==='quiz'){$('#pqQ').textContent=`我們的默契值：${d.pct}%`;$('#pqNote').textContent=`7 題答對 ${d.n} 題`;buzz(d.pct>=70?[40,40,40,40,200]:[200])}return}
   if(d.kind==='amb'){if(/^rgba\([\d., ]+\)$/.test(d.c))$('#pamb').style.setProperty('--pa',d.c);return}
   if(d.kind==='trans'){const P=$('#ptrans');P.animate([{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:1100,easing:'ease-in-out'});return}
+  if(d.kind==='ticket'){const P=$('#pTk');P.classList.add('on');$('#pTKS').style.cssText='';$('#pTkH').textContent='把票根往右撕下來 →';buzz([40,60,40]);
+   const S=$('#pTKS');let x0=null,done=false;const dn=e=>{audio();x0=e.clientX;try{S.setPointerCapture(e.pointerId)}catch(err){}};
+   const mv=e=>{if(x0==null||done)return;const dx=Math.max(0,e.clientX-x0);S.style.transform=`translateX(${dx*.6}px) rotate(${dx*.05}deg)`;if(dx%20<4)buzz(8);if(dx>90){done=true;S.animate([{transform:S.style.transform},{transform:'translate(70vw,30vh) rotate(40deg)',opacity:0}],{duration:900,easing:'ease-in',fill:'forwards'});buzz([60,40,200]);send('ev',{t:'tear'});$('#pTkH').textContent='抬頭 ✦';$('#pTk h3').textContent='這一張，是真的。'}};
+   const up=()=>{if(!done){x0=null;S.style.transform=''}};S.onpointerdown=dn;S.onpointermove=mv;S.onpointerup=up;S.onpointercancel=up;return}
   if(d.kind==='etick'){buzz(12);$('#elTip').textContent=`${d.k}F……`;return}
   if(d.kind==='ding'){buzz([40,90,40]);$('#elTip').textContent=`叮，${d.n}F 到了`;return}
   if(d.kind==='elev'){if(d.on){elAck=true;elBusy=true;$('#elTip').textContent='電梯運行中……抬頭看'}return}
@@ -1998,7 +2057,16 @@ else{$('#phone').hidden=false;
   const C=$('#wCastle'),SK=$('#wSky'),BOX=$('#wCastleBox'),FOG=$('#wFog'),RING=$('#wRingF'),H=$('#wHint'),L1=$('#wL1'),L2=$('#wL2'),CH=$('#wChap');
   C.innerHTML=$('#castle').innerHTML;const W=litOrder2(C);let n=0;const N=W.length;
   const GROUPS=[[0,2],[2,4],[4,6],[6,8],[8,10],[10,12],[12,14],[14,16]];
-  const lightTo=(k,anim=true)=>{for(let i=n;i<k&&i<N;i++){W[i].classList.add('lit');if(anim)W[i].animate([{opacity:.1,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:900,easing:'cubic-bezier(.2,1.4,.4,1)'})}n=Math.max(n,Math.min(k,N));st.n=n;save();$('#wCount').textContent=`${n} / ${N}`;send('ev',{t:'wlit',n})};
+  const bloom=(el,big)=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const b=document.createElement('i');b.className='wBloom';b.style.left=cx+'px';b.style.top=cy+'px';document.body.append(b);b.animate([{transform:'scale(.1)',opacity:1},{transform:`scale(${big?3.2:1.8})`,opacity:.9,offset:.35},{transform:`scale(${big?4.5:2.6})`,opacity:0}],{duration:big?1600:1100,easing:'ease-out'}).onfinish=()=>b.remove();
+   const ry=document.createElement('i');ry.className='wRay';ry.style.left=cx+'px';ry.style.top=(cy-220)+'px';ry.style.height='220px';document.body.append(ry);ry.animate([{transform:'scaleY(0)',opacity:1},{transform:'scaleY(1)',opacity:.9,offset:.4},{transform:'scaleY(1.2)',opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>ry.remove();
+   try{FX.explode(cx/innerWidth,cy/innerHeight,'small','gold')}catch(e){}};
+  const fly=(x,y,el)=>new Promise(res=>{const r=el.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2,mx=(x+tx)/2+(Math.random()-.5)*120,my=Math.min(y,ty)-140;const f=document.createElement('i');f.className='wFly';f.style.left='0';f.style.top='0';document.body.append(f);
+   const a=f.animate([{transform:`translate(${x}px,${y}px) scale(1.4)`},{transform:`translate(${mx}px,${my}px) scale(1)`,offset:.5},{transform:`translate(${tx}px,${ty}px) scale(.6)`}],{duration:850,easing:'cubic-bezier(.4,0,.2,1)'});
+   let k=0;const tr=setInterval(()=>{const m=getComputedStyle(f).transform.match(/matrix\(([^)]+)\)/);if(m){const v=m[1].split(',').map(Number);try{FX.trail(v[4]/innerWidth,v[5]/innerHeight,'gold')}catch(e){}}if(++k>12)clearInterval(tr)},60);
+   a.onfinish=()=>{f.remove();res()}});
+  const lightTo=(k,anim=true)=>{let j=0;for(let i=n;i<k&&i<N;i++){const w=W[i];w.classList.add('lit');if(anim){const d=j*140;setTimeout(()=>{w.animate([{opacity:.1,transform:'scale(.3)'},{opacity:1,transform:'scale(2.2)',offset:.35},{opacity:1,transform:'none'}],{duration:1000,easing:'cubic-bezier(.2,1.4,.4,1)'});bloom(w,k>=N);buzz(25)},d)}j++}
+   if(anim){C.animate([{filter:'brightness(1)'},{filter:'brightness(1.7) drop-shadow(0 0 18px rgba(255,210,122,.8))'},{filter:'brightness(1)'}],{duration:1200,delay:j*70});const ct=$('#wCount');setTimeout(()=>{ct.classList.remove('pop');void ct.offsetWidth;ct.classList.add('pop')},j*140)}
+   n=Math.max(n,Math.min(k,N));st.n=n;save();$('#wCount').textContent=`${n} / ${N}`;send('ev',{t:'wlit',n})};
   const spark=(el,c='gold')=>{try{const b=C.getBoundingClientRect(),x=+el.getAttribute('x'),y=+el.getAttribute('y');for(let i=0;i<3;i++)FX.trail((b.left+x/1100*b.width)/innerWidth,(b.top+y/600*b.height)/innerHeight,c)}catch(e){}};
   const type=async(el,t,ms=65)=>{el.textContent='';for(const ch of t){el.textContent+=ch;await sleep(ms)}};
   const say=async(a,b='',p=900)=>{L2.textContent='';await type(L1,a);if(b){await sleep(250);await type(L2,b,50)}await sleep(p)};
@@ -2039,11 +2107,11 @@ else{$('#phone').hidden=false;
   /* 第一章：點燈 */
   if(S<2){chap('I ・ 點燈');const LINES=['這一盞，是 2025.08.26。','這一盞，是第 100 天。','這一盞，是 520。','這一盞，是一週年。','這一盞，是今天。','這一盞，是明天。','這一盞，是很多很多個以後。','一樓，亮了。'];
    await say('城堡的燈，要慢慢點。','用手指按住城堡，等光圈滿了再放開。',300);
-   const startG=Math.max(0,GROUPS.findIndex(g=>g[1]>n));for(let g=startG<0?8:startG;g<8;g++){H.textContent='按住城堡 ・ 慢慢來';const e=await holdOnce(1600);H.textContent='';lightTo(GROUPS[g][1]);spark(W[GROUPS[g][1]-1]);buzz([30,40,60]);L2.textContent='';await type(L1,LINES[g],75);await sleep(1600)}
+   const startG=Math.max(0,GROUPS.findIndex(g=>g[1]>n));for(let g=startG<0?8:startG;g<8;g++){H.textContent='按住城堡 ・ 慢慢來';const e=await holdOnce(1600);H.textContent='';await fly(e.clientX,e.clientY,W[GROUPS[g][0]]);lightTo(GROUPS[g][1]);buzz([30,40,60]);L2.textContent='';await type(L1,LINES[g],75);await sleep(1600)}
    stage(2)}
   /* 第二章：掛星星 */
   if(S<3){chap('II ・ 掛星星');await say('城堡亮了，可是天空還太暗。','從城堡往上滑，把星星掛上去。',300);const SL=['一顆。','兩顆，像我們。','三顆。','四顆，快好了。','最後一顆，掛最高。'];
-   for(let i=0;i<5;i++){H.textContent='往上滑 ↑';await swipeUp();H.textContent='';addStar(i,true);buzz([20,30,20]);try{FX.trail(.5,.3,'gold')}catch(e){}L2.textContent='';await type(L1,SL[i],80);await sleep(1300)}stage(3)}
+   for(let i=0;i<5;i++){H.textContent='往上滑 ↑';await swipeUp();H.textContent='';addStar(i,true);setTimeout(()=>{const sEl=SK.lastElementChild;if(sEl)bloom(sEl,false)},1000);buzz([20,30,20]);try{FX.trail(.5,.3,'gold')}catch(e){}L2.textContent='';await type(L1,SL[i],80);await sleep(1300)}stage(3)}
   /* 第三章：起霧的窗 */
   if(S<4){chap('III ・ 起霧的窗');await say('外面很冷吧。','對著手機，輕輕呵一口氣。',300);H.textContent='按下「開始呵氣」，或用手指按住螢幕';await breathe();H.textContent='';
    await say('窗戶起霧了……','',600);wDuck(.18,1200);await sleep(500);await fogWrite('我在裡面等你');buzz([40,60,40]);await sleep(1400);wDuck(WM.base,4000);await sleep(1200);FOG.style.opacity=0;lightTo(22);for(let i=16;i<22;i++)spark(W[i],'pink');await sleep(2600);fg.clearRect(0,0,FOG.width,FOG.height);FOG.style.opacity=1;stage(4)}
@@ -2054,7 +2122,7 @@ else{$('#phone').hidden=false;
   chap('V ・ 最後一盞');await say('最後一盞，在最高的塔上。','按住，不要放，數到三。',300);H.textContent='按住 ・ 3 秒';await holdOnce(3000);H.textContent='';
   lightTo(N);C.classList.add('all');wDuck(1,1500);setTimeout(()=>wDuck(WM.base,6000),5000);buzz([80,60,80,60,300]);try{FX.explode(.5,.35,'heart','pink');FX.barrage(5,200)}catch(e){}chime();
   CH.textContent='ROOM 826 IS AWAKE';await say('城堡亮了。','它會一直亮著，等你進門。',2500);stage(6);ambient()}
- function litOrder2(svg){return [...svg.querySelectorAll('.w')].map((e,i)=>[e,+e.getAttribute('y'),+e.getAttribute('x')]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(a=>a[0])}
+ function litOrder2(svg){return [...svg.querySelectorAll('.w')].map((e,i)=>[e,+e.getAttribute('y'),+e.getAttribute('x')]).sort((a,b)=>(Math.round(b[1]/40)-Math.round(a[1]/40))||(Math.abs(a[2]-550)-Math.abs(b[2]-550))).map(a=>a[0])}
  async function waitKnock(){const K=$('#wKnock');K.classList.add('on');wDuck(0,3500);$('#wTime').textContent='好了';for(let r=0;r<3;r++){const dots=$$('#wKnock .k i');for(let i=0;i<3;i++){dots[i].classList.add('on');buzz(70);await sleep(380)}await sleep(700);dots.forEach(x=>x.classList.remove('on'));await sleep(300)}$$('#wKnock .k i').forEach(x=>x.classList.add('on'))}
 }
 }
