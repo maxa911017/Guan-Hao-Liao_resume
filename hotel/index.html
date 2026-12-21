@@ -360,6 +360,7 @@ body.camMode #screen,body.camMode #phone{display:none!important}
 #mirIn::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 35%,transparent 70%,rgba(255,255,255,.07));pointer-events:none}
 #mirWait{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(16px,1.6vw,24px) "Noto Serif TC",serif;color:rgba(255,246,230,.75);letter-spacing:.2em;animation:camPulse 1.6s infinite alternate}
 #mirWait[hidden]{display:none}
+#mirVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}#mirVid.flip{transform:scaleX(-1)}#mirIn.rtc:not(.frz) #mirVid{display:block}
 #giftW #gBar{display:none}
 #giftW #gSub{margin-top:2.5vh}
 #mirW.m2 #mirS{background:rgba(251,241,226,.85);padding:.3em 1.2em;border-radius:99px}
@@ -373,6 +374,25 @@ body.camMode #screen,body.camMode #phone{display:none!important}
 #mirRes .pola figcaption{padding:1.4vh 0 2vh;text-align:center;font:900 clamp(13px,1.4vw,22px) "Noto Serif TC",serif;color:#3a2a18;letter-spacing:.1em}
 #mirRes .pola.c{width:min(46vh,34vw);box-shadow:0 0 0 5px #ff8fb8,0 24px 50px rgba(80,40,10,.4)}
 #pGph{display:block;width:72%;margin:14px auto 4px;border:8px solid #fff;border-bottom-width:24px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:rotate(-2deg)}
+#camClose{background:none;border:1px solid rgba(255,246,230,.4);color:#fff6e6;border-radius:99px;padding:4px 10px;font:700 12px "Noto Serif TC",serif}
+#pHid{position:absolute;right:calc(env(safe-area-inset-right) + 10px);bottom:calc(env(safe-area-inset-bottom) + 10px);width:44px;height:44px;border:0;background:none;color:rgba(255,246,230,.16);font-size:14px;display:none;-webkit-touch-callout:none;user-select:none;z-index:3}
+#pTk.gifting #pHid{display:block}
+#pHidS{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:4;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:rgba(20,14,30,.92);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#pHidS[hidden]{display:none}#pHidS p{margin:0;color:#e2c07d;font-size:12px;letter-spacing:.3em}
+#pTk.fin{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 13vh);gap:12px;background:linear-gradient(180deg,#05060f 0%,#141043 55%,#2a1d4e 100%)!important;overflow:hidden}
+#pTk.fin h3{position:relative;z-index:2;font-size:30px;color:#fff6e6;line-height:1.35;text-shadow:0 0 24px rgba(255,210,122,.45)}
+#pTk.fin h3 .mc{display:block;font:600 italic 34px "Cormorant Garamond",serif;letter-spacing:.06em;color:#f3dc9f}
+#pTk.fin #pTkH{position:relative;z-index:2;color:rgba(255,246,230,.6)!important;font-size:13px;letter-spacing:.15em}
+#pFin{position:absolute;inset:0;pointer-events:none}
+#pFin .st i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6e6;box-shadow:0 0 6px #fff;animation:pTw 2.6s ease-in-out infinite alternate}
+@keyframes pTw{from{opacity:.15}to{opacity:1}}
+#pCastle{position:absolute;left:50%;bottom:7vh;width:165vw;transform:translateX(-50%);pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pCastle g:first-child{fill:#140f3a;stroke:#d9b46a;stroke-width:1.8}
+#pCastle .w{fill:#2a2448;transition:fill .6s,filter .6s}
+#pCastle .w.lit{fill:#ffe39a;filter:drop-shadow(0 0 6px #ffd27a)}
+#pCastle.all g:first-child{stroke:#ffe39a;filter:drop-shadow(0 0 12px rgba(255,210,122,.6));transition:filter 1.2s}
+#pFin .sig{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 2.2vh);margin:0;text-align:center;font:600 13px "Cormorant Garamond",serif;letter-spacing:.3em;color:rgba(243,220,159,.75)}
+.pSpark{position:fixed;width:6px;height:6px;border-radius:50%;background:#ffe39a;box-shadow:0 0 8px #ffd27a;z-index:9999;pointer-events:none}
 #giftW{position:fixed;inset:0;z-index:34;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3vh;pointer-events:none;opacity:0}
 #giftW.on{display:flex}
 #gCap{margin:0;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,3.6vw,60px);color:#3a2a18;letter-spacing:.15em;text-shadow:0 0 24px rgba(255,255,255,.8)}
@@ -522,7 +542,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
  </g>
  <g><rect class="w" x="554.1" y="150.0" width="11.9" height="19.4" rx="5.9"/><rect class="w" x="383.9" y="280.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="383.9" y="340.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="383.9" y="400.0" width="16.3" height="26.6" rx="8.1"/><rect class="w" x="312.9" y="370.0" width="10.1" height="16.6" rx="5.1"/><rect class="w" x="312.9" y="420.0" width="10.1" height="16.6" rx="5.1"/><rect class="w" x="234.0" y="250.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="300.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="360.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="234.0" y="420.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="171.6" y="420.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="436.0" y="330.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="718.8" y="300.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="718.8" y="360.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="718.8" y="420.0" width="18.5" height="30.2" rx="9.2"/><rect class="w" x="806.3" y="390.0" width="11.4" height="18.7" rx="5.7"/><rect class="w" x="806.3" y="440.0" width="11.4" height="18.7" rx="5.7"/><rect class="w" x="879.6" y="340.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="879.6" y="400.0" width="8.8" height="14.4" rx="4.4"/><rect class="w" x="936.0" y="440.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="672.0" y="342.0" width="8.0" height="14.0" rx="4.0"/><rect class="w" x="495.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="525.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="585.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="615.0" y="330.0" width="10.0" height="20.0" rx="5.0"/><rect class="w" x="523.5" y="236.0" width="9.0" height="18.0" rx="4.5"/><rect class="w" x="587.5" y="236.0" width="9.0" height="18.0" rx="4.5"/><rect class="w" x="553.0" y="250.0" width="14.0" height="26.0" rx="7.0"/></g>
 </svg>
-<canvas id="sky"></canvas><div id="tkDim"></div><div id="tkWrap"><p id="tkPre">還有一封信……</p><div class="env" id="TK"><div class="envBack"></div><div class="envFront"><p class="envTo">To ・ <b>Laurence</b></p><p class="envFrom">ROOM 826 ・ FRONT DESK</p></div><div class="envFlap"></div><div class="seal" id="TKS"><b>826</b></div></div><div id="letterGlow"></div><div id="letter"><div id="letterIn"></div></div><p id="tkSub"></p><p id="tkCount"></p><div id="spot"></div><div id="doodle"></div><div id="gPola"><img alt=""><p>吃甜筒的你，比甜筒還甜</p></div><div id="mirW"><p id="mirT"></p><div id="mirF"><div id="mirIn"><img id="mirLive" alt=""><div id="mirWait">攝影師就位中…</div><div id="mirCd"></div></div></div><p id="mirS"></p></div><div id="mirRes"></div><div id="giftW"><p id="gCap"></p><div id="gBox"><div class="gIn"><b>826</b></div><div id="gLid"></div><canvas id="gPaper"></canvas><div id="gRay"></div></div><p id="gSub"></p><div id="gBar"><i></i></div></div><p id="tkMerry">Merry Christmas，寶貝<small>2026.12.24 ・ Room 826 ・ ∞</small></p><p id="tkPost"></p></div><canvas id="snow"></canvas><canvas id="fx"></canvas><div id="trans"><div class="veil"></div><div class="dots"></div><div class="streak"></div><div class="star">✦</div><p class="cap" id="transCap"></p></div><div id="ptrans"></div>
+<canvas id="sky"></canvas><div id="tkDim"></div><div id="tkWrap"><p id="tkPre">還有一封信……</p><div class="env" id="TK"><div class="envBack"></div><div class="envFront"><p class="envTo">To ・ <b>Laurence</b></p><p class="envFrom">ROOM 826 ・ FRONT DESK</p></div><div class="envFlap"></div><div class="seal" id="TKS"><b>826</b></div></div><div id="letterGlow"></div><div id="letter"><div id="letterIn"></div></div><p id="tkSub"></p><p id="tkCount"></p><div id="spot"></div><div id="doodle"></div><div id="gPola"><img alt=""><p>吃甜筒的你，比甜筒還甜</p></div><div id="mirW"><p id="mirT"></p><div id="mirF"><div id="mirIn"><img id="mirLive" alt=""><video id="mirVid" autoplay muted playsinline></video><div id="mirWait">攝影師就位中…</div><div id="mirCd"></div></div></div><p id="mirS"></p></div><div id="mirRes"></div><div id="giftW"><p id="gCap"></p><div id="gBox"><div class="gIn"><b>826</b></div><div id="gLid"></div><canvas id="gPaper"></canvas><div id="gRay"></div></div><p id="gSub"></p><div id="gBar"><i></i></div></div><p id="tkMerry">Merry Christmas，寶貝<small>2026.12.24 ・ Room 826 ・ ∞</small></p><p id="tkPost"></p></div><canvas id="snow"></canvas><canvas id="fx"></canvas><div id="trans"><div class="veil"></div><div class="dots"></div><div class="streak"></div><div class="star">✦</div><p class="cap" id="transCap"></p></div><div id="ptrans"></div>
 
 <!-- ================= SCREEN ================= -->
 <div id="screen" hidden>
@@ -1049,7 +1069,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <button id="skip" aria-label="跳過，進到下一幕">跳過 ⏭</button>
 <button id="hostBtn" aria-label="控制台">☰</button>
 <div id="host" hidden>
-  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1221-0130</small>
+  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1221-0810</small>
   <h4>場景</h4><div class="row" id="sceneBtns"></div>
   <h4>模擬手機（測試用）</h4>
   <div class="row" style="align-items:center"><button data-sim="knock" style="background:#e2c07d;color:#1a1430">✦ 房間好了・請他敲門</button><span id="waitSt" style="font-size:12px;opacity:.8">門外等候頁：尚未連線</span><button data-sim="litclr" style="font-size:11px;opacity:.7">清除門外點燈</button></div>
@@ -1158,10 +1178,10 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 .fwpad b{font-family:"Cormorant Garamond",serif;font-size:90px;font-weight:400;line-height:1}
 #finalImg{width:min(70vw,300px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 </style>
-<div id="camUI" hidden><div id="camTop"><span>ROOM 826 · 攝影師</span><span id="camConn"></span></div><h2 id="camH">等待中</h2><p id="camSt"></p><div id="camVF"><video id="camV" playsinline muted autoplay></video><img id="camRev" alt="" hidden><span id="camLive">● LIVE 大螢幕</span><div id="camCd" hidden></div><button id="camOn" class="camB">開啟相機</button></div><button id="camBtn" class="camB" hidden>他拆好了，打開！</button><div id="camRow"><button id="camFlip" class="camB ghost">切換鏡頭</button><button id="camShut" aria-label="快門" hidden></button><button id="camSkip" class="camB ghost" hidden>不拍了</button></div><div id="camRevW" hidden><button id="camRetake" class="camB ghost">再拍一次</button><button id="camKeep" class="camB">就這張 ✓</button></div></div>
+<div id="camUI" hidden><div id="camTop"><span>ROOM 826 · 攝影師</span><span id="camConn"></span><button id="camClose" hidden>✕ 返回</button></div><h2 id="camH">等待中</h2><p id="camSt"></p><div id="camVF"><video id="camV" playsinline muted autoplay></video><img id="camRev" alt="" hidden><span id="camLive">● LIVE 大螢幕</span><div id="camCd" hidden></div><button id="camOn" class="camB">開啟相機</button></div><button id="camBtn" class="camB" hidden>他拆好了，打開！</button><div id="camRow"><button id="camFlip" class="camB ghost">切換鏡頭</button><button id="camShut" aria-label="快門" hidden></button><button id="camSkip" class="camB ghost" hidden>不拍了</button></div><div id="camRevW" hidden><button id="camRetake" class="camB ghost">再拍一次</button><button id="camKeep" class="camB">就這張 ✓</button></div></div>
 <div id="phone" hidden>
   <div class="pv" id="p-key">
-    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1221-0130</small></div>
+    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1221-0810</small></div>
     <p id="keyTip">房卡已讀取。請輸入房號，打開房門。</p>
     <p class="dots" id="pDots">_ _ _</p>
     <div class="pad" id="pad"></div>
@@ -1179,7 +1199,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
     <p id="wHint"></p><div id="wDots"><i></i><i></i><i></i></div><button class="btn" id="wMic" hidden>開始呵氣</button>
     <p id="wCount"></p>
   </div>
-  <div id="pTk"><h3>有一封信，寄給你</h3><div class="env" id="pTK"><div class="envBack"></div><div class="envFront"><p class="envTo">To ・ <b>Laurence</b></p><p class="envFrom">ROOM 826 ・ FRONT DESK</p></div><div class="envFlap"></div><div class="seal" id="pTKS"><b>826</b></div></div><p class="h" id="pTkH">把封蠟往右撕開 →</p></div>
+  <div id="pTk"><h3>有一封信，寄給你</h3><div class="env" id="pTK"><div class="envBack"></div><div class="envFront"><p class="envTo">To ・ <b>Laurence</b></p><p class="envFrom">ROOM 826 ・ FRONT DESK</p></div><div class="envFlap"></div><div class="seal" id="pTKS"><b>826</b></div></div><p class="h" id="pTkH">把封蠟往右撕開 →</p><button id="pHid" aria-label="備用">✦</button><div id="pHidS" hidden><p>備用按鈕</p><button class="camB" id="pHidOpen">禮物拆好了，打開</button><button class="camB" id="pHidCam">開啟拍照</button><button class="camB ghost" id="pHidX">關閉</button></div></div>
   <div id="wStart"><p class="wBrand" style="font-size:40px">Our <i>∞</i> Hotel</p><p class="tag">CHRISTMAS EVE ・ 平安夜</p><div class="ring"><b>826</b></div><p>請打開聲音<br><small>戴上耳機，會更好</small></p><button class="btn" id="wGo">輕觸，進入</button></div>
   <div id="wKnock"><p style="letter-spacing:.3em;color:var(--gold);font-size:12px">ROOM 826 IS READY</p><h2>房間準備好了</h2><p>請輕輕敲門三下。<br>你的房卡，馬上就到。</p><div class="k"><i></i><i></i><i></i></div></div>
   <div class="pv" id="p-welcome">
@@ -1670,8 +1690,23 @@ if(!PHONE){$('#screen').hidden=false;
  let giftRes=null;function giftWait(n){return new Promise(r=>{giftRes=r;const t0=Date.now();const iv=setInterval(()=>{if(!giftRes||cur!=='end'||Date.now()-t0>180000){clearInterval(iv);const f=giftRes;giftRes=null;f&&f()}},300)})}
  let GW=null;const gwait=(names,ms)=>new Promise(res=>{let done=false,t=0;const f=v=>{if(done)return;done=true;if(GW&&GW.f===f)GW=null;clearTimeout(t);res(v)};GW={names,f};t=setTimeout(()=>f('timeout'),ms)});
  function gpoke(name,d){if(GW&&GW.names.includes(name))GW.f({name,...(d||{})})}
+ const RTCCFG={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};let spc=null,sid=null,sq=[];
+ function scrClose(){if(spc){try{spc.close()}catch(e){}}spc=null;const v=$('#mirVid');v.srcObject=null;$('#mirIn').classList.remove('rtc')}
+ $('#mirVid').addEventListener('playing',()=>{const v=$('#mirVid');if(!v.videoWidth||!sid)return;$('#mirIn').classList.add('rtc');$('#mirWait').hidden=true;send('rtc',{k:'ok',id:sid})});
+ on('rtc',async d=>{if(PHONE||!window.RTCPeerConnection)return;try{
+  if(d.k==='offer'){scrClose();sid=d.id;const my=d.id;const pc=spc=new RTCPeerConnection(RTCCFG);
+   pc.onicecandidate=e=>{if(e.candidate&&sid===my)send('rtc',{k:'ice',id:my,from:'scr',c:e.candidate.toJSON()})};
+   pc.ontrack=e=>{const v=$('#mirVid');v.srcObject=e.streams[0]||new MediaStream([e.track]);v.play().catch(()=>{})};
+   pc.onconnectionstatechange=()=>{const st=pc.connectionState;if(sid===my&&(st==='failed'||st==='disconnected')){send('rtc',{k:'lost',id:my});if(spc===pc)scrClose()}};
+   $('#mirVid').classList.toggle('flip',d.facing==='user');
+   await pc.setRemoteDescription({type:'offer',sdp:d.sdp});for(const c of sq.splice(0))if(c.id===my)pc.addIceCandidate(c.c).catch(()=>{});
+   const a=await pc.createAnswer();await pc.setLocalDescription(a);send('rtc',{k:'answer',id:my,sdp:pc.localDescription.sdp})}
+  else if(d.k==='ice'&&d.from==='cam'){if(spc&&d.id===sid&&spc.remoteDescription)spc.addIceCandidate(d.c).catch(()=>{});else{sq.push(d);if(sq.length>60)sq.shift()}}
+  else if(d.k==='bye'&&d.id===sid){scrClose();sid=null}
+  else if(d.k==='facing'&&d.id===sid){$('#mirVid').classList.toggle('flip',d.facing==='user')}}catch(e){scrClose()}});
+ function vidGrab(){const v=$('#mirVid');if(!$('#mirIn').classList.contains('rtc')||!v.videoWidth)return null;const w=900,h=1200,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),r=Math.max(w/v.videoWidth,h/v.videoHeight),sw=w/r,sh=h/r;if(v.classList.contains('flip')){x.translate(w,0);x.scale(-1,1)}x.drawImage(v,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,0,0,w,h);return c.toDataURL('image/jpeg',.85)}
  let MIRIMG=null;on('cam',d=>{if(MIRIMG&&d.url){MIRIMG.src=d.url;$('#mirWait').hidden=true}});on('snap',d=>{if(d.url)gpoke('snap',d)});
- addEventListener('keydown',e=>{if(PHONE)return;const k=e.key.toLowerCase();if(k==='g')gpoke('gopen');if(k==='n')gpoke('gskip');if(k==='s'&&MIRIMG&&MIRIMG.getAttribute('src'))gpoke('snap',{url:MIRIMG.src})});
+ addEventListener('keydown',e=>{if(PHONE)return;const k=e.key.toLowerCase();if(k==='g')gpoke('gopen');if(k==='n')gpoke('gskip');if(k==='s'&&MIRIMG){const u=vidGrab()||MIRIMG.getAttribute('src');if(u)gpoke('snap',{url:u})}});
  const GCAP={1:['這是給你的禮物','拆開它，慢慢來。'],2:['還有一份','一樣，拆開它。']};
  const todayS=()=>{const t=new Date();return `${t.getFullYear()}.${String(t.getMonth()+1).padStart(2,'0')}.${String(t.getDate()).padStart(2,'0')}`};
  function gFlash(){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
@@ -1702,17 +1737,17 @@ if(!PHONE){$('#screen').hidden=false;
  function mirCount(){const C=$('#mirCd');[3,2,1].forEach((k,i)=>setTimeout(()=>{if(!MIRIMG)return;C.textContent=k;C.animate([{opacity:0,transform:'scale(1.6)'},{opacity:1,transform:'scale(1)',offset:.25},{opacity:0,transform:'scale(.8)'}],{duration:1000,easing:'ease-out'})},i*1000))}
  async function mirror(n){const M=$('#mirW'),L=$('#mirLive');M.className='on m'+n;
   $('#mirT').textContent=n===1?'Room 826 · 冬季限定':'Room 826 · 塗鴉特別版';$('#mirS').textContent=n===1?'穿上它，讓我看看。':'把它舉起來，靠近一點。';
-  L.removeAttribute('src');L.classList.remove('frozen');$('#mirWait').hidden=false;MIRIMG=L;send('camclr',{});
+  L.removeAttribute('src');L.classList.remove('frozen');$('#mirIn').classList.remove('frz');$('#mirWait').hidden=!$('#mirIn').classList.contains('rtc')?false:true;MIRIMG=L;send('camclr',{});
   M.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:1400,fill:'forwards',easing:'cubic-bezier(.16,1,.3,1)'});
   send('sp',{kind:'cam',st:'live',n});send('sp',{kind:'mirror',n});let photo=null;
   while(cur==='end'){const r=await gwait(['gcd','gskip','snap'],300000);
    if(r==='timeout'||r.name==='gskip')break;
    if(r.name==='gcd'){mirCount();continue}
-   if(r.name==='snap'){photo=r.url;MIRIMG=null;L.src=photo;L.classList.add('frozen');$('#mirWait').hidden=true;gFlash();send('sp',{kind:'cam',st:'review',n});
+   if(r.name==='snap'){photo=r.url;MIRIMG=null;L.src=photo;L.classList.add('frozen');$('#mirIn').classList.add('frz');$('#mirWait').hidden=true;gFlash();send('sp',{kind:'cam',st:'review',n});
     const k=await gwait(['gkeep','gretake','gskip'],45000);
     if(k==='timeout'||k.name!=='gretake')break;
-    photo=null;L.classList.remove('frozen');MIRIMG=L;send('sp',{kind:'cam',st:'live',n})}}
-  MIRIMG=null;send('sp',{kind:'cam',st:'done',n});
+    photo=null;L.classList.remove('frozen');$('#mirIn').classList.remove('frz');MIRIMG=L;send('sp',{kind:'cam',st:'live',n})}}
+  MIRIMG=null;send('sp',{kind:'cam',st:'done',n});$('#mirIn').classList.remove('frz');
   M.animate([{opacity:1},{opacity:0}],{duration:900,fill:'forwards'});await sleep(900);M.className='';M.getAnimations().forEach(a=>a.cancel());return photo}
  async function mirrorResult(n,photo){const R=$('#mirRes');
   if(n===1)R.innerHTML=photo?`<figure class="pola a"><img src="${EXTRA[3][0]}" alt=""><figcaption>那時候的你</figcaption></figure><figure class="pola b"><img src="${photo}" alt=""><figcaption>今天的你 · ${todayS()}</figcaption></figure>`:`<figure class="pola a"><img src="${EXTRA[3][0]}" alt=""><figcaption>${EXTRA[3][2]}</figcaption></figure>`;
@@ -2020,6 +2055,7 @@ if(!PHONE){$('#screen').hidden=false;
   else if(d.t==='wstage'){const st=$('#waitSt');const NM=['序章','第一章・點燈','第二章・掛星星','第三章・起霧的窗','第四章・敲敲窗','終章・最後一盞','✓ 全部完成，城堡亮了'];if(st)st.textContent=`門外進度：${NM[Math.min(6,d.k|0)]||''}`}
   else if(d.t==='wlit'){const n=Math.max(0,Math.min(40,d.n|0));if(n>litN){litN=n;try{localStorage.setItem('h826lit',n)}catch(e){}paintLit(true)}}
   else if(['gopen','gcd','gkeep','gretake','gskip'].includes(d.t))gpoke(d.t,d)
+  else if(d.t==='pfw'&&cur==='end'){const x=+d.x||.5;FX.rocket(x,.14+Math.random()*.22,pick2(['heart','big','ring','peony','palm']),pick2(['gold','pink','white']),pick2(['gold','pink','blue']))}
   else if(d.t==='wand'){wandMove(Math.max(0,Math.min(1,+d.x||0)),Math.max(0,Math.min(1,+d.y||0)))}
   else if(d.t==='hold'){if(holdOn&&cur==='show')setHold(+d.p||0)}
   else if(d.t==='spark'){if(cur==='show'&&window._shSpark)window._shSpark(+d.x||.5,.3+Math.random()*.3)}
@@ -2239,7 +2275,7 @@ else{$('#phone').hidden=false;
   setTimeout(()=>{if(!voiceOn&&$('#call').classList.contains('on'))callEnd&&callEnd()},4000)}
  let callEnd=null,voiceOn=false;
  $('#callBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();if(b.classList.contains('acc'))answer();else{$('#callSt').textContent='……他還是會再打來的';setTimeout(()=>{$('#callSt').textContent='行動電話'},1500)}};
- on('sp',async d=>{if(CAM){window.camSp&&camSp(d);return}if(WAIT){if(d.kind==='knock')waitKnock();if(d.kind==='wclr'){try{localStorage.removeItem('h826wait')}catch(e){}location.reload()}return}
+ on('sp',async d=>{if(d.kind==='cam')window._gst=d;if(CAM){window.camSp&&camSp(d);return}if(window.camActive&&window.camSp)camSp(d);if(WAIT){if(d.kind==='knock')waitKnock();if(d.kind==='wclr'){try{localStorage.removeItem('h826wait')}catch(e){}location.reload()}return}
   if(d.kind==='reset'){location.reload();return}audio();
   if(d.kind==='boom'){if(pcur==='fw'||pcur==='show'){buzz(d.big?[35,25,70]:18);if(pcur==='show'){$('#glow').animate([{filter:'brightness(2.6)'},{filter:'brightness(1)'}],{duration:700,easing:'ease-out'});return}const el=$('#fwpad');if(el&&/^hsl\([\d.]+,[\d.]+%,[\d.]+%\)$/.test(d.c))el.animate([{boxShadow:`0 0 120px 40px ${d.c}`,borderColor:d.c},{boxShadow:'0 0 0 0 transparent'}],{duration:700,easing:'ease-out'})}return}
   if(d.kind==='glow'){const g=$('#glow');if(g&&/^#[0-9a-f]{6}$/i.test(d.c))g.style.background=`radial-gradient(circle at 50% 40%,${d.c},#000 85%)`;buzz(15);return}
@@ -2250,17 +2286,17 @@ else{$('#phone').hidden=false;
   if(d.kind==='qres'){if(pcur==='quiz'){$('#pqQ').textContent=`我們的默契值：${d.pct}%`;$('#pqNote').textContent=`7 題答對 ${d.n} 題`;buzz(d.pct>=70?[40,40,40,40,200]:[200])}return}
   if(d.kind==='amb'){if(/^rgba\([\d., ]+\)$/.test(d.c))$('#pamb').style.setProperty('--pa',d.c);return}
   if(d.kind==='trans'){const P=$('#ptrans');P.animate([{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:1100,easing:'ease-in-out'});return}
-  if(d.kind==='ticket'){const P=$('#pTk');P.classList.add('on');P.style.background='';{const e=P.querySelector('.env');if(e)e.style.display=''}$('#pTk h3').style.color='';$('#pTk h3').textContent='有一封信，寄給你';$('#pTKS').style.cssText='';$('#pTkH').textContent='把封蠟往右撕開 →';$('#pTK').classList.remove('open');buzz([40,60,40]);
+  if(d.kind==='ticket'){const P=$('#pTk');P.classList.add('on');P.classList.remove('fin','gifting');{const c=$('#pFin');if(c)c.remove()}P.style.background='';{const e=P.querySelector('.env');if(e)e.style.display=''}$('#pTk h3').style.color='';$('#pTk h3').textContent='有一封信，寄給你';$('#pTKS').style.cssText='';$('#pTkH').textContent='把封蠟往右撕開 →';$('#pTK').classList.remove('open');buzz([40,60,40]);
    const S=$('#pTKS');let x0=null,done=false;const dn=e=>{audio();x0=e.clientX;try{S.setPointerCapture(e.pointerId)}catch(err){}};
    const mv=e=>{if(x0==null||done)return;const dx=Math.max(0,e.clientX-x0);S.style.transform=`translateX(${dx*.6}px) rotate(${dx*.05}deg)`;if(dx%20<4)buzz(8);if(dx>90){done=true;S.animate([{transform:S.style.transform},{transform:'translate(70vw,30vh) rotate(40deg)',opacity:0}],{duration:900,easing:'ease-in',fill:'forwards'});buzz([60,40,200]);send('ev',{t:'tear'});$('#pTkH').textContent='抬頭，信打開了 ✦';$('#pTK').classList.add('open')}};
    const up=()=>{if(!done){x0=null;S.style.transform=''}};S.onpointerdown=dn;S.onpointermove=mv;S.onpointerup=up;S.onpointercancel=up;return}
   if(d.kind==='eyes'){if(pcur==='end'){const P=$('#pTk');P.classList.add('on');P.style.background='#000';P.querySelector('.env')&&(P.querySelector('.env').style.display='none');$('#pTk h3').textContent='閉上眼睛';$('#pTkH').textContent='慢慢數到十';let k=0;const iv=setInterval(()=>{buzz(15);if(++k>=10)clearInterval(iv)},1000)}return}
   if(d.kind==='open'){if(pcur==='end'){const P=$('#pTk');P.style.background='radial-gradient(circle,#fff6e0,#f3c28f)';$('#pTk h3').textContent='睜開眼睛，轉過頭';$('#pTk h3').style.color='#3a2a18';$('#pTkH').textContent='';buzz([300,120,300])}return}
-  if(d.kind==='gift'){if(pcur==='end'){const P=$('#pTk');P.classList.add('on');$('#pTk h3').textContent=d.n===1?'拆開你的禮物':'還有一份';$('#pTk h3').style.color='#3a2a18';$('#pTkH').textContent='慢慢拆，大螢幕在等你 ✦';const B=$('#pGiftBtn');if(B)B.hidden=true;buzz([40,60,40])}return}
+  if(d.kind==='gift'){if(pcur==='end'){const P=$('#pTk');P.classList.add('on');$('#pTk h3').textContent=d.n===1?'拆開你的禮物':'還有一份';$('#pTk h3').style.color='#3a2a18';$('#pTkH').textContent='慢慢拆，大螢幕在等你 ✦';P.classList.add('gifting');const B=$('#pGiftBtn');if(B)B.hidden=true;buzz([40,60,40])}return}
   if(d.kind==='gprog'){if(pcur==='end'&&d.p>=1){$('#pTkH').textContent='打開了 ✦ 抬頭看';buzz([60,40,200])}return}
   if(d.kind==='mirror'){if(pcur==='end'){$('#pTk h3').textContent='看大螢幕';$('#pTkH').textContent=d.n===1?'穿上它，擺個姿勢 ✦':'把平板舉起來 ✦';buzz(40)}return}
   if(d.kind==='gphoto'){if(pcur==='end'&&/^data:image\/jpeg;base64,/.test(d.url||'')){let I=$('#pGph');if(!I){I=document.createElement('img');I.id='pGph';I.alt='';$('#pTk').append(I)}I.src=d.url;$('#pTkH').textContent='長按照片，可以存起來 ✦';buzz(30)}return}
-  if(d.kind==='final'){if(pcur==='end'){const P=$('#pTk');P.style.background='radial-gradient(circle at 50% 40%,#1d1846,#0b0d24 60%,#05060f)';$('#pTk h3').style.color='#fff6e6';$('#pTk h3').textContent='Merry Christmas ✦';const B=$('#pGiftBtn');if(B)B.hidden=true}return}
+  if(d.kind==='final'){if(pcur==='end')pFinal();return}
   if(d.kind==='tree'){if(pcur==='end'){$('#pTk h3').textContent='看看枕頭下面 ✦';buzz([40,60,40])}return}
   if(d.kind==='turn'){if(pcur==='end'){$('#pTk').classList.add('on');$('#pTk h3').textContent='轉過頭看看';$('#pTkH').textContent='';buzz([60,80,60,80,300])}return}
   if(d.kind==='etick'){buzz(12);$('#elTip').textContent=`${d.k}F……`;return}
@@ -2277,23 +2313,57 @@ else{$('#phone').hidden=false;
   if(d.kind==='whisper'&&typeof d.text==='string'){buzz([100,80,100]);overlay(d.text.slice(0,200),'—— 抬頭看看前面',{});setTimeout(()=>{chime();fireworks(4)},800);setTimeout(hideOverlay,12000)}});
  $('#spOk').onclick=()=>{send('ev',{t:'service-ok'});hideOverlay();chime()};
  $('#spx').addEventListener('click',e=>{if(e.target.id!=='spOk'&&$('#spOk').hidden)hideOverlay()});
-function camInit(){document.body.classList.add('camMode');const U=$('#camUI');U.hidden=false;$('#phone').hidden=true;
+function pFinal(){const P=$('#pTk');P.classList.add('on','fin');P.classList.remove('gifting');P.style.background='';$('#pHidS').hidden=true;const B=$('#pGiftBtn');if(B)B.hidden=true;const G=$('#pGph');if(G)G.remove();
+ const h=$('#pTk h3');h.style.color='';h.innerHTML='<span class="mc">Merry Christmas</span>寶貝';$('#pTkH').textContent='點一下城堡，送一朵煙火到大螢幕';
+ let F=$('#pFin');if(F)F.remove();F=document.createElement('div');F.id='pFin';
+ F.innerHTML=`<div class="st">${Array.from({length:46},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*62).toFixed(1)}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join('')}</div><svg id="pCastle" viewBox="0 0 1100 600" preserveAspectRatio="xMidYMax meet">${$('#castle').innerHTML}</svg><p class="sig">${todayP()} · Room 826 · 退房時間 ∞</p>`;
+ P.prepend(F);try{SNOW.set(true)}catch(e){}
+ const C=$('#pCastle');const W=[...C.querySelectorAll('.w')].map(e=>[e,+e.getAttribute('y'),+e.getAttribute('x')]).sort((a,b)=>(Math.round(b[1]/40)-Math.round(a[1]/40))||(Math.abs(a[2]-550)-Math.abs(b[2]-550))).map(a=>a[0]);
+ W.forEach((w,i)=>setTimeout(()=>{w.classList.add('lit');if(i%5===0)buzz(6)},900+i*80));setTimeout(()=>{C.classList.add('all');buzz([40,60,120])},900+W.length*80+300);
+ C.onpointerdown=e=>{const r=C.getBoundingClientRect();send('ev',{t:'pfw',x:Math.max(.08,Math.min(.92,(e.clientX-r.left)/r.width))});buzz(25);audio&&audio();
+  for(let k=0;k<14;k++){const s=document.createElement('i');s.className='pSpark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);const a=Math.random()*6.283,d=40+Math.random()*70;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(.2)`,opacity:0}],{duration:700+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}}
+function todayP(){const t=new Date();return `${t.getFullYear()}.${String(t.getMonth()+1).padStart(2,'0')}.${String(t.getDate()).padStart(2,'0')}`}
+{let lt=0;const hb=$('#pHid');const openS=()=>{$('#pHidS').hidden=false;buzz([30,40,30])};
+ hb.addEventListener('pointerdown',()=>{lt=setTimeout(openS,1000)});['pointerup','pointercancel','pointerleave'].forEach(ev=>hb.addEventListener(ev,()=>clearTimeout(lt)));hb.addEventListener('contextmenu',e=>e.preventDefault());
+ $('#pHidOpen').onclick=()=>{send('ev',{t:'gopen'});buzz(30);$('#pHidS').hidden=true};
+ $('#pHidCam').onclick=()=>{$('#pHidS').hidden=true;camInit({overlay:1})};
+ $('#pHidX').onclick=()=>{$('#pHidS').hidden=true}}
+function camInit(opt={}){if(window._camUp){window._camUp(opt);return}
+ document.body.classList.add('camMode');const U=$('#camUI');U.hidden=false;$('#phone').hidden=true;
  const V=$('#camV'),ST=$('#camSt'),H=$('#camH'),BTN=$('#camBtn'),SH=$('#camShut'),RV=$('#camRev'),CD=$('#camCd');
- let stream=null,facing='environment',st='idle',n=0,busy=false;
+ let stream=null,facing=opt.overlay?'user':'environment',st='idle',n=0,busy=false;window.camActive=true;
  async function start(){try{stream&&stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:1280}},audio:false});V.srcObject=stream;await V.play().catch(()=>{});$('#camOn').hidden=true;U.classList.toggle('user',facing==='user');render()}catch(e){ST.textContent='相機打不開：請用 Safari 或 Chrome 開，並允許相機權限'}}
- $('#camOn').onclick=start;$('#camFlip').onclick=()=>{facing=facing==='environment'?'user':'environment';start()};
+ $('#camOn').onclick=start;$('#camFlip').onclick=async()=>{facing=facing==='environment'?'user':'environment';await start();if(pc&&stream){const tr=stream.getVideoTracks()[0];const se=pc.getSenders()[0];if(se&&tr)se.replaceTrack(tr).catch(()=>{});send('rtc',{k:'facing',id:rid,facing})}};
  function grab(w,q){const vw=V.videoWidth,vh=V.videoHeight;if(!vw)return null;const h=Math.round(w*4/3),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),r=Math.max(w/vw,h/vh),sw=w/r,sh=h/r;if(facing==='user'){x.translate(w,0);x.scale(-1,1)}x.drawImage(V,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,w,h);return c.toDataURL('image/jpeg',q)}
- setInterval(()=>{if(st!=='live'||busy)return;const u=grab(300,.55);if(u)send('cam',{url:u})},MODE==='room'?1100:400);
+ const RCFG={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};let pc=null,rid=null,rtcOK=false,rtcT=0;const rq=[];
+ function badge(){$('#camLive').textContent=rtcOK?'● LIVE 大螢幕 · 流暢':'● LIVE 大螢幕'}
+ function rtcStop(){if(pc){try{pc.close()}catch(e){}}if(rid)send('rtc',{k:'bye',id:rid});pc=null;rid=null;rtcOK=false;badge()}
+ function rtcStart(){if(!window.RTCPeerConnection||!stream||MODE==='room')return;if(pc&&(rtcOK||Date.now()-rtcT<8000))return;rtcStop();const my=rid=ME+'-'+Date.now();rtcT=Date.now();
+  try{const p=pc=new RTCPeerConnection(RCFG);stream.getVideoTracks().forEach(t=>p.addTrack(t,stream));
+   p.onicecandidate=e=>{if(e.candidate&&rid===my)send('rtc',{k:'ice',id:my,from:'cam',c:e.candidate.toJSON()})};
+   p.onconnectionstatechange=()=>{const cs=p.connectionState;if(rid===my&&(cs==='failed'||cs==='disconnected')){rtcOK=false;badge()}};
+   p.createOffer().then(o=>p.setLocalDescription(o)).then(()=>{if(rid===my)send('rtc',{k:'offer',id:my,sdp:p.localDescription.sdp,facing})}).catch(()=>rtcStop());
+   setTimeout(()=>{if(rid===my&&!rtcOK)rtcStop()},8000)}catch(e){pc=null;rid=null}}
+ on('rtc',d=>{if(!pc||d.id!==rid)return;
+  if(d.k==='answer'){pc.setRemoteDescription({type:'answer',sdp:d.sdp}).then(()=>{for(const c of rq.splice(0))pc.addIceCandidate(c).catch(()=>{})}).catch(()=>rtcStop())}
+  else if(d.k==='ice'&&d.from==='scr'){if(pc.remoteDescription)pc.addIceCandidate(d.c).catch(()=>{});else rq.push(d.c)}
+  else if(d.k==='ok'){rtcOK=true;badge();buzz(20)}
+  else if(d.k==='lost'){rtcStop()}});
+ setInterval(()=>{if(st==='live'&&stream&&!pc&&!busy)rtcStart()},3000);
+ setInterval(()=>{if(st!=='live'||busy||rtcOK)return;const u=grab(300,.55);if(u)send('cam',{url:u})},MODE==='room'?1100:400);
  const T=()=>({idle:['等待中','到了拆禮物的時候，這裡會亮起來。\n先按「開啟相機」測試一下。'],wait:[n===1?'第一份：外套':'第二份：平板殼','他拆好、把禮物拿出來的那一刻，\n按下面的按鈕。'],opening:['打開中…','等一下大螢幕會變成試衣鏡'],live:['大螢幕正在直播','對準他，按快門（會倒數 3 秒）'],review:['這張可以嗎？','大螢幕上也停在這張'],sent:['✓ 已送到大螢幕','']}[st]);
- function render(){U.dataset.st=st;const t=T();H.textContent=t[0];ST.innerText=t[1];BTN.hidden=st!=='wait';SH.hidden=st!=='live';$('#camSkip').hidden=st!=='live';$('#camFlip').hidden=st==='review';$('#camRevW').hidden=st!=='review';RV.hidden=st!=='review';V.style.visibility=st==='review'?'hidden':'visible'}
+ function render(){U.dataset.st=st;if(st==='live')rtcStart();const t=T();H.textContent=t[0];ST.innerText=t[1];BTN.hidden=st!=='wait';SH.hidden=st!=='live';$('#camSkip').hidden=st!=='live';$('#camFlip').hidden=st==='review';$('#camRevW').hidden=st!=='review';RV.hidden=st!=='review';V.style.visibility=st==='review'?'hidden':'visible'}
  BTN.onclick=()=>{if(st!=='wait')return;buzz(40);send('ev',{t:'gopen'});st='opening';render()};
  SH.onclick=async()=>{if(st!=='live'||busy||!V.videoWidth)return;busy=true;buzz(20);send('ev',{t:'gcd'});for(const k of [3,2,1]){CD.textContent=k;CD.hidden=false;CD.animate([{opacity:0,transform:'scale(1.5)'},{opacity:1,transform:'scale(1)',offset:.25},{opacity:.2,transform:'scale(.85)'}],{duration:1000});await sleep(1000)}CD.hidden=true;
   const u=grab(900,.82);busy=false;if(!u)return;RV.src=u;st='review';render();buzz([30,40,30]);send('snap',{url:u})};
  $('#camKeep').onclick=()=>{send('ev',{t:'gkeep'});st='sent';render()};
  $('#camRetake').onclick=()=>{send('ev',{t:'gretake'});st='live';render()};
  $('#camSkip').onclick=()=>{send('ev',{t:'gskip'});st='sent';render()};
- window.camSp=d=>{if(d.kind!=='cam')return;n=d.n||n;if(d.st==='review')return;st=d.st==='done'?(st==='sent'?'sent':'idle'):d.st;render();if(d.st==='done')setTimeout(()=>{if(st==='sent'){st='idle';render()}},6000)};
- on('ready',()=>{$('#camConn').textContent=MODE==='firebase'?'已連線':MODE});render()}
+ window.camSp=d=>{if(d.kind!=='cam')return;n=d.n||n;if(d.st==='done')rtcStop();if(d.st==='review')return;st=d.st==='done'?(st==='sent'?'sent':'idle'):d.st;render();if(d.st==='done')setTimeout(()=>{if(st==='sent'){st='idle';render()}},6000)};
+ function fromG(){const g=window._gst;if(g&&g.kind==='cam'){n=g.n||n;st=g.st==='done'?'idle':g.st==='review'?'live':g.st}}
+ $('#camClose').hidden=!opt.overlay;$('#camClose').onclick=()=>{rtcStop();stream&&stream.getTracks().forEach(t=>t.stop());stream=null;V.srcObject=null;$('#camOn').hidden=false;U.hidden=true;document.body.classList.remove('camMode');$('#phone').hidden=false;window.camActive=false};
+ window._camUp=o=>{document.body.classList.add('camMode');U.hidden=false;$('#phone').hidden=true;window.camActive=true;$('#camClose').hidden=!o.overlay;if(o.overlay){facing='user';fromG();start()}render()};
+ on('ready',()=>{$('#camConn').textContent=MODE==='firebase'?'已連線':MODE});if(opt.overlay){fromG();start()}render()}
  if(CAM){camInit()}else if(WAIT){document.body.classList.add('wait');pgo('wait');SNOW.set(true);waitInit();on('ready',()=>send('ev',{t:'wait-hi'}))}else{pgo('key');on('ready',()=>send('ev',{t:'hello'}))}
  const WM={el:null,g:null,an:null,base:.7};window.__WM=WM;
  function wDuck(v,ms=1200){if(!WM.g||!ac)return;const t=ac.currentTime;WM.g.gain.cancelScheduledValues(t);WM.g.gain.setValueAtTime(WM.g.gain.value,t);WM.g.gain.linearRampToValueAtTime(v,t+ms/1000)}
