@@ -1070,7 +1070,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <button id="skip" aria-label="跳過，進到下一幕">跳過 ⏭</button>
 <button id="hostBtn" aria-label="控制台">☰</button>
 <div id="host" hidden>
-  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1221-2140</small>
+  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1221-2150</small>
   <h4>場景</h4><div class="row" id="sceneBtns"></div>
   <h4>模擬手機（測試用）</h4>
   <div class="row" style="align-items:center"><button data-sim="knock" style="background:#e2c07d;color:#1a1430">✦ 房間好了・請他敲門</button><span id="waitSt" style="font-size:12px;opacity:.8">門外等候頁：尚未連線</span><button data-sim="litclr" style="font-size:11px;opacity:.7">清除門外點燈</button></div>
@@ -1182,7 +1182,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <div id="camUI" hidden><div id="camTop"><span>ROOM 826 · 攝影師</span><span id="camConn"></span><button id="camClose" hidden>✕ 返回</button></div><h2 id="camH">等待中</h2><p id="camSt"></p><p id="camRtc"></p><div id="camVF"><video id="camV" playsinline muted autoplay></video><img id="camRev" alt="" hidden><span id="camLive">● LIVE 大螢幕</span><div id="camCd" hidden></div><button id="camOn" class="camB">開啟相機</button></div><button id="camBtn" class="camB" hidden>他拆好了，打開！</button><div id="camRow"><button id="camFlip" class="camB ghost">切換鏡頭</button><button id="camShut" aria-label="快門" hidden></button><button id="camSkip" class="camB ghost" hidden>不拍了</button></div><div id="camRevW" hidden><button id="camRetake" class="camB ghost">再拍一次</button><button id="camKeep" class="camB">就這張 ✓</button></div></div>
 <div id="phone" hidden>
   <div class="pv" id="p-key">
-    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1221-2140</small></div>
+    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1221-2150</small></div>
     <p id="keyTip">房卡已讀取。請輸入房號，打開房門。</p>
     <p class="dots" id="pDots">_ _ _</p>
     <div class="pad" id="pad"></div>
@@ -1706,10 +1706,11 @@ if(!PHONE){$('#screen').hidden=false;
   else if(d.k==='ice'&&d.from==='cam'){if(spc&&d.id===sid&&spc.remoteDescription)spc.addIceCandidate(d.c).catch(()=>{});else{sq.push(d);if(sq.length>60)sq.shift()}}
   else if(d.k==='bye'&&d.id===sid){scrClose();sid=null}
   else if(d.k==='facing'&&d.id===sid){$('#mirVid').classList.toggle('flip',d.facing==='user')}}catch(e){scrClose()}});
+ {let lt=-1,still=0;setInterval(()=>{const v=$('#mirVid');if(!$('#mirIn').classList.contains('rtc')||$('#mirIn').classList.contains('frz')){still=0;lt=-1;return}if(v.currentTime===lt){if(++still>=3){if(sid)send('rtc',{k:'lost',id:sid});scrClose();sid=null;still=0}}else{still=0;lt=v.currentTime}},1000)}
  function vidGrab(){const v=$('#mirVid');if(!$('#mirIn').classList.contains('rtc')||!v.videoWidth)return null;const w=900,h=1200,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),r=Math.max(w/v.videoWidth,h/v.videoHeight),sw=w/r,sh=h/r;if(v.classList.contains('flip')){x.translate(w,0);x.scale(-1,1)}x.drawImage(v,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,0,0,w,h);return c.toDataURL('image/jpeg',.85)}
  let MIRIMG=null;on('cam',d=>{if(MIRIMG&&d.url){MIRIMG.src=d.url;$('#mirWait').hidden=true}});on('snap',d=>{if(d.url)gpoke('snap',d)});
  addEventListener('keydown',e=>{if(PHONE)return;const k=e.key.toLowerCase();if(k==='g')gpoke('gopen');if(k==='n')gpoke('gskip');if(k==='s'&&MIRIMG){const u=vidGrab()||MIRIMG.getAttribute('src');if(u)gpoke('snap',{url:u})}});
- const GCAP={1:['這是給你的禮物','拆開它，慢慢來。'],2:['還有一份','一樣，拆開它。']};
+ const GCAP={1:['這是給你的禮物','慢慢拆開它'],2:['還有一份','拆開第二份驚喜']};
  const todayS=()=>{const t=new Date();return `${t.getFullYear()}.${String(t.getMonth()+1).padStart(2,'0')}.${String(t.getDate()).padStart(2,'0')}`};
  function gFlash(){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
  function paperC(g,bw,bh){const K='#4a3418';const gr=g.createRadialGradient(bw/2,bh/2,bw*.1,bw/2,bh/2,bh*.75);gr.addColorStop(0,'#ead2a4');gr.addColorStop(1,'#c9a26b');g.fillStyle=gr;g.fillRect(0,0,bw,bh);
@@ -1755,7 +1756,7 @@ if(!PHONE){$('#screen').hidden=false;
   const photo=await mirror(n);if(cur!=='end')return;await mirrorResult(n,photo)}
  function mirCount(){const C=$('#mirCd');[3,2,1].forEach((k,i)=>setTimeout(()=>{if(!MIRIMG)return;C.textContent=k;C.animate([{opacity:0,transform:'scale(1.6)'},{opacity:1,transform:'scale(1)',offset:.25},{opacity:0,transform:'scale(.8)'}],{duration:1000,easing:'ease-out'})},i*1000))}
  async function mirror(n){const M=$('#mirW'),L=$('#mirLive');M.className='on m'+n;
-  $('#mirT').textContent=n===1?'Room 826 · 冬季限定':'Room 826 · 塗鴉特別版';$('#mirS').textContent=n===1?'穿上它，讓我看看。':'把它舉起來，靠近一點。';
+  $('#mirT').textContent=n===1?'Room 826 房內鏡子':'Room 826 房內鏡子';$('#mirS').textContent=n===1?'穿上這件衣服':'一起拍張照吧';
   L.removeAttribute('src');L.classList.remove('frozen');$('#mirIn').classList.remove('frz');$('#mirWait').hidden=!$('#mirIn').classList.contains('rtc')?false:true;MIRIMG=L;send('camclr',{});
   M.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:1400,fill:'forwards',easing:'cubic-bezier(.16,1,.3,1)'});
   sendCam({kind:'cam',st:'live',n});send('sp',{kind:'mirror',n});let photo=null;
@@ -1769,7 +1770,7 @@ if(!PHONE){$('#screen').hidden=false;
   MIRIMG=null;sendCam({kind:'cam',st:'done',n});$('#mirIn').classList.remove('frz');
   M.animate([{opacity:1},{opacity:0}],{duration:900,fill:'forwards'});await sleep(900);M.className='';M.getAnimations().forEach(a=>a.cancel());return photo}
  async function mirrorResult(n,photo){const R=$('#mirRes');
-  if(n===1)R.innerHTML=photo?`<figure class="pola a"><img src="${EXTRA[3][0]}" alt=""><figcaption>那時候的你</figcaption></figure><figure class="pola b"><img src="${photo}" alt=""><figcaption>今天的你 · ${todayS()}</figcaption></figure>`:`<figure class="pola a"><img src="${EXTRA[3][0]}" alt=""><figcaption>${EXTRA[3][2]}</figcaption></figure>`;
+  if(n===1)R.innerHTML=photo?`<figure class="pola a"><img src="${EXTRA[3][0]}" alt=""><figcaption>2026.12.20 晚上一起吃麥當勞的你</figcaption></figure><figure class="pola b"><img src="${photo}" alt=""><figcaption>今天的你 · ${todayS()}</figcaption></figure>`:`<figure class="pola a"><img src="${EXTRA[3][0]}" alt=""><figcaption>${EXTRA[3][2]}</figcaption></figure>`;
   else{if(!photo)return;R.innerHTML=`<figure class="pola c"><img src="${photo}" alt=""><figcaption>826 ∞ · ${todayS()}</figcaption></figure>`}
   R.className='on r'+n;[...R.children].forEach((f,i)=>{const rot=f.classList.contains('a')?-5:f.classList.contains('b')?4:-2;f.animate([{opacity:0,transform:`translateY(40vh) rotate(${rot*4}deg) scale(.7)`},{opacity:1,transform:`translateY(-2vh) rotate(${rot}deg) scale(1.03)`,offset:.7},{opacity:1,transform:`rotate(${rot}deg)`}],{duration:1500,delay:i*700,easing:'cubic-bezier(.2,1,.3,1)',fill:'both'})});
   if(photo&&MODE!=='room')send('sp',{kind:'gphoto',url:photo});
@@ -2352,8 +2353,8 @@ function camInit(opt={}){if(window._camUp){window._camUp(opt);return}
  document.body.classList.add('camMode');const U=$('#camUI');U.hidden=false;$('#phone').hidden=true;
  const V=$('#camV'),ST=$('#camSt'),H=$('#camH'),BTN=$('#camBtn'),SH=$('#camShut'),RV=$('#camRev'),CD=$('#camCd');
  let stream=null,facing=opt.overlay?'user':'environment',st='idle',n=0,busy=false;window.camActive=true;
- async function start(){try{stream&&stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:1280}},audio:false});V.srcObject=stream;await V.play().catch(()=>{});$('#camOn').hidden=true;U.classList.toggle('user',facing==='user');render()}catch(e){ST.textContent='相機打不開：請用 Safari 或 Chrome 開，並允許相機權限'}}
- $('#camOn').onclick=start;$('#camFlip').onclick=async()=>{facing=facing==='environment'?'user':'environment';await start();if(pc&&stream){const tr=stream.getVideoTracks()[0];const se=pc.getSenders()[0];if(se&&tr)se.replaceTrack(tr).catch(()=>{});send('rtc',{k:'facing',id:rid,facing})}};
+ async function start(){try{stream&&stream.getTracks().forEach(t=>t.stop());try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:1280}},audio:false})}catch(e1){stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false})}V.srcObject=stream;await V.play().catch(()=>{});$('#camOn').hidden=true;U.classList.toggle('user',facing==='user');render()}catch(e){ST.textContent='相機打不開：請用 Safari 或 Chrome 開，並允許相機權限'}}
+ $('#camOn').onclick=start;let flipping=false;$('#camFlip').onclick=async()=>{if(flipping)return;flipping=true;rtcStop();facing=facing==='environment'?'user':'environment';await start();flipping=false;if(st==='live')setTimeout(rtcStart,300)};
  function grab(w,q){const vw=V.videoWidth,vh=V.videoHeight;if(!vw)return null;const h=Math.round(w*4/3),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),r=Math.max(w/vw,h/vh),sw=w/r,sh=h/r;if(facing==='user'){x.translate(w,0);x.scale(-1,1)}x.drawImage(V,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,w,h);return c.toDataURL('image/jpeg',q)}
  const RCFG={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};let pc=null,rid=null,rtcOK=false,rtcT=0;const rq=[];
  function badge(){$('#camLive').textContent=rtcOK?'● LIVE 大螢幕 · 流暢':'● LIVE 大螢幕';const D=$('#camRtc');if(D)D.textContent=!window.RTCPeerConnection?'這支手機不支援直接連線，用照片模式':rtcOK?'畫面傳送：直接連線 ✓ 流暢':pc?'畫面傳送：直接連線中…（先用照片模式）':'畫面傳送：照片模式（會一格一格）'}
