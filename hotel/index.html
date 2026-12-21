@@ -337,6 +337,7 @@ body.camMode #screen,body.camMode #phone{display:none!important}
 #camLive{position:absolute;top:10px;left:10px;font:700 11px sans-serif;letter-spacing:.1em;background:#e0314b;padding:4px 9px;border-radius:9px;display:none}
 #camUI[data-st=live] #camLive{display:block}
 #camCd{position:absolute;inset:0;display:grid;place-items:center;font:600 130px "Cormorant Garamond",serif;color:#fff;text-shadow:0 0 30px rgba(0,0,0,.6)}
+#camRtc{margin:0;font-size:11px;letter-spacing:.1em;color:#e2c07d;opacity:.8}
 #camOn{position:absolute;left:20%;right:20%;top:45%;width:auto}
 .camB{border:0;border-radius:99px;padding:16px 22px;font:900 17px "Noto Serif TC",serif;letter-spacing:.12em;background:linear-gradient(135deg,#f3dc9f,#d9b46a);color:#2a1d0c;width:100%;max-width:420px;box-shadow:0 8px 24px rgba(226,192,125,.25)}
 .camB.ghost{background:transparent;color:#fff6e6;border:1px solid rgba(255,246,230,.35);padding:12px 10px;font-size:14px;box-shadow:none}
@@ -405,7 +406,7 @@ body.camMode #screen,body.camMode #phone{display:none!important}
 #gRay{position:absolute;left:10%;right:10%;bottom:60%;height:200%;transform-origin:bottom;opacity:0;background:linear-gradient(to top,rgba(255,245,210,.95),rgba(255,230,170,.4) 40%,transparent);filter:blur(6px)}
 #gBar{width:min(40vmin,400px);height:6px;border-radius:9px;background:rgba(58,42,24,.15);overflow:hidden}#gBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e2c07d,#ff8fb8);transition:width .2s}
 .gScrap{position:fixed;width:46px;height:38px;z-index:35;pointer-events:none;clip-path:polygon(10% 0,90% 15%,100% 70%,60% 100%,0 80%)}
-.gScrap.g1{background:#1b1a4a;box-shadow:inset 0 0 0 2px #d9b46a}.gScrap.g2{background:#fbf1e2;box-shadow:inset 0 0 0 2px #ff8fb8}
+.gScrap.g1{background:#1b1a4a;box-shadow:inset 0 0 0 2px #d9b46a}.gScrap.g2{background:#dcc08f;box-shadow:inset 0 0 0 2px #3a2a18}#giftW.g2 #gBox{aspect-ratio:4/5;width:min(40vmin,400px)}
 #gPola{position:fixed;left:76%;top:56%;z-index:33;width:min(30vmin,300px);padding:14px 14px 0;background:#fff;box-shadow:0 20px 40px rgba(80,40,10,.35);opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
 #gPola img{display:block;width:100%;aspect-ratio:4/4.4;object-fit:cover}
 #gPola p{margin:0;padding:10px 0 14px;text-align:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(13px,1.3vw,20px);color:#3a2a18}
@@ -1069,7 +1070,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <button id="skip" aria-label="跳過，進到下一幕">跳過 ⏭</button>
 <button id="hostBtn" aria-label="控制台">☰</button>
 <div id="host" hidden>
-  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1221-0810</small>
+  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1221-2140</small>
   <h4>場景</h4><div class="row" id="sceneBtns"></div>
   <h4>模擬手機（測試用）</h4>
   <div class="row" style="align-items:center"><button data-sim="knock" style="background:#e2c07d;color:#1a1430">✦ 房間好了・請他敲門</button><span id="waitSt" style="font-size:12px;opacity:.8">門外等候頁：尚未連線</span><button data-sim="litclr" style="font-size:11px;opacity:.7">清除門外點燈</button></div>
@@ -1178,10 +1179,10 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 .fwpad b{font-family:"Cormorant Garamond",serif;font-size:90px;font-weight:400;line-height:1}
 #finalImg{width:min(70vw,300px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 </style>
-<div id="camUI" hidden><div id="camTop"><span>ROOM 826 · 攝影師</span><span id="camConn"></span><button id="camClose" hidden>✕ 返回</button></div><h2 id="camH">等待中</h2><p id="camSt"></p><div id="camVF"><video id="camV" playsinline muted autoplay></video><img id="camRev" alt="" hidden><span id="camLive">● LIVE 大螢幕</span><div id="camCd" hidden></div><button id="camOn" class="camB">開啟相機</button></div><button id="camBtn" class="camB" hidden>他拆好了，打開！</button><div id="camRow"><button id="camFlip" class="camB ghost">切換鏡頭</button><button id="camShut" aria-label="快門" hidden></button><button id="camSkip" class="camB ghost" hidden>不拍了</button></div><div id="camRevW" hidden><button id="camRetake" class="camB ghost">再拍一次</button><button id="camKeep" class="camB">就這張 ✓</button></div></div>
+<div id="camUI" hidden><div id="camTop"><span>ROOM 826 · 攝影師</span><span id="camConn"></span><button id="camClose" hidden>✕ 返回</button></div><h2 id="camH">等待中</h2><p id="camSt"></p><p id="camRtc"></p><div id="camVF"><video id="camV" playsinline muted autoplay></video><img id="camRev" alt="" hidden><span id="camLive">● LIVE 大螢幕</span><div id="camCd" hidden></div><button id="camOn" class="camB">開啟相機</button></div><button id="camBtn" class="camB" hidden>他拆好了，打開！</button><div id="camRow"><button id="camFlip" class="camB ghost">切換鏡頭</button><button id="camShut" aria-label="快門" hidden></button><button id="camSkip" class="camB ghost" hidden>不拍了</button></div><div id="camRevW" hidden><button id="camRetake" class="camB ghost">再拍一次</button><button id="camKeep" class="camB">就這張 ✓</button></div></div>
 <div id="phone" hidden>
   <div class="pv" id="p-key">
-    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1221-0810</small></div>
+    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1221-2140</small></div>
     <p id="keyTip">房卡已讀取。請輸入房號，打開房門。</p>
     <p class="dots" id="pDots">_ _ _</p>
     <div class="pad" id="pad"></div>
@@ -1690,6 +1691,7 @@ if(!PHONE){$('#screen').hidden=false;
  let giftRes=null;function giftWait(n){return new Promise(r=>{giftRes=r;const t0=Date.now();const iv=setInterval(()=>{if(!giftRes||cur!=='end'||Date.now()-t0>180000){clearInterval(iv);const f=giftRes;giftRes=null;f&&f()}},300)})}
  let GW=null;const gwait=(names,ms)=>new Promise(res=>{let done=false,t=0;const f=v=>{if(done)return;done=true;if(GW&&GW.f===f)GW=null;clearTimeout(t);res(v)};GW={names,f};t=setTimeout(()=>f('timeout'),ms)});
  function gpoke(name,d){if(GW&&GW.names.includes(name))GW.f({name,...(d||{})})}
+ let LASTCAM=null;const sendCam=o=>{LASTCAM=o;send('sp',o)};
  const RTCCFG={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};let spc=null,sid=null,sq=[];
  function scrClose(){if(spc){try{spc.close()}catch(e){}}spc=null;const v=$('#mirVid');v.srcObject=null;$('#mirIn').classList.remove('rtc')}
  $('#mirVid').addEventListener('playing',()=>{const v=$('#mirVid');if(!v.videoWidth||!sid)return;$('#mirIn').classList.add('rtc');$('#mirWait').hidden=true;send('rtc',{k:'ok',id:sid})});
@@ -1710,18 +1712,35 @@ if(!PHONE){$('#screen').hidden=false;
  const GCAP={1:['這是給你的禮物','拆開它，慢慢來。'],2:['還有一份','一樣，拆開它。']};
  const todayS=()=>{const t=new Date();return `${t.getFullYear()}.${String(t.getMonth()+1).padStart(2,'0')}.${String(t.getDate()).padStart(2,'0')}`};
  function gFlash(){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+ function paperC(g,bw,bh){const K='#4a3418';const gr=g.createRadialGradient(bw/2,bh/2,bw*.1,bw/2,bh/2,bh*.75);gr.addColorStop(0,'#ead2a4');gr.addColorStop(1,'#c9a26b');g.fillStyle=gr;g.fillRect(0,0,bw,bh);
+ for(let i=0;i<1000;i++){g.fillStyle=`rgba(100,60,20,${Math.random()*.07})`;g.fillRect(Math.random()*bw,Math.random()*bh,2,2)}
+ const m=bw*.06;g.strokeStyle=K;g.lineWidth=3;g.strokeRect(m,m,bw-m*2,bh-m*2);g.lineWidth=1.2;g.strokeRect(m*1.3,m*1.3,bw-m*2.6,bh-m*2.6);
+ const orn=(x,y,sx,sy)=>{g.save();g.translate(x,y);g.scale(sx,sy);g.strokeStyle=K;g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(bw*.08,0,bw*.08,bw*.05,bw*.04,bw*.05);g.bezierCurveTo(bw*.02,bw*.05,bw*.02,bw*.025,bw*.04,bw*.025);g.moveTo(0,0);g.bezierCurveTo(0,bw*.08,bw*.05,bw*.08,bw*.05,bw*.04);g.stroke();g.restore()};
+ orn(m*1.3,m*1.3,1,1);orn(bw-m*1.3,m*1.3,-1,1);orn(m*1.3,bh-m*1.3,1,-1);orn(bw-m*1.3,bh-m*1.3,-1,-1);
+ g.fillStyle=K;g.textAlign='center';g.font=`italic 600 ${bw*.075}px "Times New Roman",serif`;g.fillText('Once upon a time,',bw/2,bh*.17);
+ g.font=`600 ${bw*.034}px "Times New Roman",serif`;g.fillText('in a little hotel called Room 826 …',bw/2,bh*.23);
+ /* 中央：拱窗裡的夜空城堡 */const ax=bw/2,aw=bw*.56,at=bh*.29,ab=bh*.72;g.save();g.beginPath();g.moveTo(ax-aw/2,ab);g.lineTo(ax-aw/2,at+aw/2);g.arc(ax,at+aw/2,aw/2,Math.PI,0);g.lineTo(ax+aw/2,ab);g.closePath();g.fillStyle='#2a2448';g.fill();g.clip();
+ for(let k=0;k<40;k++){g.fillStyle='#fff6e6';g.globalAlpha=Math.random();g.fillRect(ax-aw/2+Math.random()*aw,at+Math.random()*(ab-at)*.6,2,2)}g.globalAlpha=1;
+ g.fillStyle='#f3dc9f';g.beginPath();g.arc(ax+aw*.28,at+aw*.25,aw*.07,0,7);g.fill();g.fillStyle='#2a2448';g.beginPath();g.arc(ax+aw*.31,at+aw*.23,aw*.06,0,7);g.fill();
+ const s=aw*.28,cb=ab;g.fillStyle='#14103a';g.strokeStyle='#e9c46a';g.lineWidth=2;g.beginPath();[[-1.2,0],[-1.2,-.5],[-.8,-.5],[-.8,-1.1],[-.95,-1.1],[-.6,-1.8],[-.25,-1.1],[-.4,-1.1],[-.4,-.7],[.4,-.7],[.4,-1.4],[.22,-1.4],[.55,-2.3],[.88,-1.4],[.7,-1.4],[.7,-.5],[1.2,-.5],[1.2,0]].forEach(([a,b],k)=>k?g.lineTo(ax+a*s,cb+b*s):g.moveTo(ax+a*s,cb+b*s));g.closePath();g.fill();g.stroke();
+ g.fillStyle='#ffe39a';[[-.6,-.85],[.55,-1.15],[0,-.45],[-.95,-.3],[.95,-.3],[-.2,-.45],[.2,-.45],[.55,-.8]].forEach(([a,b])=>g.fillRect(ax+a*s-s*.05,cb+b*s-s*.09,s*.1,s*.16));g.restore();
+ g.strokeStyle=K;g.lineWidth=3;g.beginPath();g.moveTo(ax-aw/2,ab);g.lineTo(ax-aw/2,at+aw/2);g.arc(ax,at+aw/2,aw/2,Math.PI,0);g.lineTo(ax+aw/2,ab);g.closePath();g.stroke();
+ /* 藤蔓花 */g.strokeStyle='#5a7a3a';g.lineWidth=2.5;for(const sd of [-1,1]){g.beginPath();g.moveTo(ax+sd*aw*.5,ab);for(let k=0;k<6;k++){g.quadraticCurveTo(ax+sd*(aw*.5+bw*.05),ab-k*(ab-at)*.14-bw*.03,ax+sd*aw*.5,ab-(k+1)*(ab-at)*.14)}g.stroke();for(let k=0;k<6;k++){g.fillStyle=k%2?'#c8443a':'#f2b8a8';g.beginPath();g.arc(ax+sd*(aw*.5+bw*.035),ab-k*(ab-at)*.14-bw*.04,bw*.013,0,7);g.fill()}}
+ g.fillStyle=K;g.font=`600 ${bw*.034}px "Times New Roman",serif`;g.fillText('two boys found the same door,',bw/2,bh*.79);g.fillText('and decided to keep it open.',bw/2,bh*.835);
+ g.font=`italic 700 ${bw*.05}px "Times New Roman",serif`;g.fillText('— to be continued ∞',bw/2,bh*.905)}
  async function giftMirror(n){const W=$('#giftW'),P=$('#gPaper'),g=P.getContext('2d'),BX=$('#gBox'),CAP=$('#gCap'),SUB=$('#gSub');W.className='on g'+n;
   const bw=BX.offsetWidth,bh=BX.offsetHeight;P.width=bw;P.height=bh;
   if(n===1){g.fillStyle='#1b1a4a';g.fillRect(0,0,bw,bh);g.fillStyle='rgba(226,192,125,.85)';for(let i=0;i<70;i++){const x=Math.random()*bw,y=Math.random()*bh,r=3+Math.random()*6;g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,rr=k%2?r*.4:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.fill()}}
-  else{g.fillStyle='#fbf1e2';g.fillRect(0,0,bw,bh);g.strokeStyle='rgba(58,42,24,.55)';g.lineWidth=3;for(let i=0;i<40;i++){const x=Math.random()*bw,y=Math.random()*bh;g.beginPath();if(i%3===0){g.arc(x,y,8+Math.random()*10,0,7)}else if(i%3===1){g.moveTo(x-14,y);g.quadraticCurveTo(x,y-18,x+14,y);g.quadraticCurveTo(x+28,y+18,x+42,y)}else{g.moveTo(x,y-10);g.lineTo(x+4,y-2);g.lineTo(x+12,y);g.lineTo(x+4,y+2);g.lineTo(x,y+10);g.lineTo(x-4,y+2);g.lineTo(x-12,y);g.lineTo(x-4,y-2);g.closePath()}g.stroke()}g.fillStyle='rgba(255,143,184,.5)';for(let i=0;i<14;i++){const x=Math.random()*bw,y=Math.random()*bh;g.beginPath();g.moveTo(x,y+6);g.bezierCurveTo(x-14,y-6,x-6,y-16,x,y-6);g.bezierCurveTo(x+6,y-16,x+14,y-6,x,y+6);g.fill()}}
-  g.fillStyle=n===1?'#d9b46a':'#ff8fb8';g.fillRect(bw*.46,0,bw*.08,bh);g.fillRect(0,bh*.46,bw,bh*.08);
+  else{/* 童話繪本頁（原創） */paperC(g,bw,bh)}
+
+  if(n===1){g.fillStyle='#d9b46a';g.fillRect(bw*.46,0,bw*.08,bh);g.fillRect(0,bh*.46,bw,bh*.08)}
   CAP.textContent=GCAP[n][0];SUB.textContent=GCAP[n][1];
   W.animate([{opacity:0},{opacity:1}],{duration:1000,fill:'forwards'});BX.animate([{transform:'translateY(-80vh) rotate(-12deg)'},{transform:'translateY(4vh) rotate(3deg)',offset:.7},{transform:'none'}],{duration:1600,easing:'cubic-bezier(.3,1.3,.5,1)'});await sleep(1700);
   const br=BX.animate([{transform:'scale(1)',filter:'drop-shadow(0 0 0 rgba(255,210,122,0))'},{transform:'scale(1.03)',filter:'drop-shadow(0 0 40px rgba(255,210,122,.75))'}],{duration:1800,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
   const sp=setInterval(()=>{const R=BX.getBoundingClientRect();FX.trail((R.left+Math.random()*R.width)/innerWidth,(R.top+Math.random()*R.height)/innerHeight,n===1?'gold':'pink')},1400);
-  send('sp',{kind:'gift',n});send('sp',{kind:'cam',st:'wait',n});
+  send('sp',{kind:'gift',n});sendCam({kind:'cam',st:'wait',n});
   await gwait(['gopen'],240000);clearInterval(sp);br.cancel();if(cur!=='end'){W.className='';return}
-  send('sp',{kind:'cam',st:'opening',n});send('sp',{kind:'gprog',p:1});
+  sendCam({kind:'cam',st:'opening',n});send('sp',{kind:'gprog',p:1});
   /* 他拆好了：投影上的包裝紙也一起炸開 */
   const R=BX.getBoundingClientRect();CAP.textContent='';SUB.textContent='';
   for(let i=0;i<22;i++){const x=Math.random()*bw,y=Math.random()*bh;const sc=document.createElement('i');sc.className='gScrap g'+n;sc.style.left=(R.left+x)+'px';sc.style.top=(R.top+y)+'px';document.body.append(sc);
@@ -1739,15 +1758,15 @@ if(!PHONE){$('#screen').hidden=false;
   $('#mirT').textContent=n===1?'Room 826 · 冬季限定':'Room 826 · 塗鴉特別版';$('#mirS').textContent=n===1?'穿上它，讓我看看。':'把它舉起來，靠近一點。';
   L.removeAttribute('src');L.classList.remove('frozen');$('#mirIn').classList.remove('frz');$('#mirWait').hidden=!$('#mirIn').classList.contains('rtc')?false:true;MIRIMG=L;send('camclr',{});
   M.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:1400,fill:'forwards',easing:'cubic-bezier(.16,1,.3,1)'});
-  send('sp',{kind:'cam',st:'live',n});send('sp',{kind:'mirror',n});let photo=null;
+  sendCam({kind:'cam',st:'live',n});send('sp',{kind:'mirror',n});let photo=null;
   while(cur==='end'){const r=await gwait(['gcd','gskip','snap'],300000);
    if(r==='timeout'||r.name==='gskip')break;
    if(r.name==='gcd'){mirCount();continue}
-   if(r.name==='snap'){photo=r.url;MIRIMG=null;L.src=photo;L.classList.add('frozen');$('#mirIn').classList.add('frz');$('#mirWait').hidden=true;gFlash();send('sp',{kind:'cam',st:'review',n});
+   if(r.name==='snap'){photo=r.url;MIRIMG=null;L.src=photo;L.classList.add('frozen');$('#mirIn').classList.add('frz');$('#mirWait').hidden=true;gFlash();sendCam({kind:'cam',st:'review',n});
     const k=await gwait(['gkeep','gretake','gskip'],45000);
     if(k==='timeout'||k.name!=='gretake')break;
-    photo=null;L.classList.remove('frozen');$('#mirIn').classList.remove('frz');MIRIMG=L;send('sp',{kind:'cam',st:'live',n})}}
-  MIRIMG=null;send('sp',{kind:'cam',st:'done',n});$('#mirIn').classList.remove('frz');
+    photo=null;L.classList.remove('frozen');$('#mirIn').classList.remove('frz');MIRIMG=L;sendCam({kind:'cam',st:'live',n})}}
+  MIRIMG=null;sendCam({kind:'cam',st:'done',n});$('#mirIn').classList.remove('frz');
   M.animate([{opacity:1},{opacity:0}],{duration:900,fill:'forwards'});await sleep(900);M.className='';M.getAnimations().forEach(a=>a.cancel());return photo}
  async function mirrorResult(n,photo){const R=$('#mirRes');
   if(n===1)R.innerHTML=photo?`<figure class="pola a"><img src="${EXTRA[3][0]}" alt=""><figcaption>那時候的你</figcaption></figure><figure class="pola b"><img src="${photo}" alt=""><figcaption>今天的你 · ${todayS()}</figcaption></figure>`:`<figure class="pola a"><img src="${EXTRA[3][0]}" alt=""><figcaption>${EXTRA[3][2]}</figcaption></figure>`;
@@ -1776,7 +1795,7 @@ if(!PHONE){$('#screen').hidden=false;
 <path d="M240 300 q30 -30 60 0 q-30 30 -60 0z"/><path d="M1460 300 q30 -30 60 0 q-30 30 -60 0z"/>
 <path d="M960 600 c20 -40 70 -40 80 0 c10 40 -40 60 -60 30"/></g>
 <text x="800" y="860" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="90" font-style="italic" fill="none" stroke="#b5562e" stroke-width="3">826 ∞</text></svg>`;
- function ticketReset(){tkState=0;giftRes=null;MIRIMG=null;if(GW)GW.f('timeout');['#mirW','#mirRes'].forEach(q=>{const e=$(q);e.className='';e.getAnimations().forEach(a=>a.cancel())});$('#mirRes').innerHTML='';{const P=$('#gPola');P.getAnimations().forEach(a=>a.cancel());P.classList.remove('on');$('#giftW').className=''}{const g=$('#doodle');if(g){g.innerHTML='';g.style.opacity=0;g.getAnimations().forEach(a=>a.cancel())}const m=$('#tkMerry');m&&m.classList.remove('night');$('#castle').style.filter=''}{const SP=$('#spot');if(SP)SP.classList.remove('on');$('#snow').style.zIndex='';const M=$('#tkMerry');M&&M.getAnimations().forEach(a=>a.cancel());const Q=$('#tkPost');Q.style.color='';Q.style.textShadow='';Q.style.zIndex=''}{const D=$('#tkDim');D.style.opacity='';D.style.transition='';const C=$('#castle');C.style.zIndex='';C.getAnimations().forEach(a=>a.cancel());$('#s-end').getAnimations().forEach(a=>a.cancel());const sb=$('#tkSub');if(sb){sb.getAnimations().forEach(a=>a.cancel());sb.textContent=''}if(typeof paintLit==='function')paintLit(false)}$('#tkWrap').classList.remove('on');$('#TK').classList.remove('open');$('#letter').getAnimations().forEach(a=>a.cancel());$('#TK').getAnimations().forEach(a=>a.cancel());$('#TKS').getAnimations().forEach(a=>a.cancel());$('#tkPre').getAnimations().forEach(a=>a.cancel());$('#tkPost').getAnimations().forEach(a=>a.cancel());$('#tkPost').innerHTML=''}
+ function ticketReset(){tkState=0;giftRes=null;LASTCAM=null;MIRIMG=null;if(GW)GW.f('timeout');['#mirW','#mirRes'].forEach(q=>{const e=$(q);e.className='';e.getAnimations().forEach(a=>a.cancel())});$('#mirRes').innerHTML='';{const P=$('#gPola');P.getAnimations().forEach(a=>a.cancel());P.classList.remove('on');$('#giftW').className=''}{const g=$('#doodle');if(g){g.innerHTML='';g.style.opacity=0;g.getAnimations().forEach(a=>a.cancel())}const m=$('#tkMerry');m&&m.classList.remove('night');$('#castle').style.filter=''}{const SP=$('#spot');if(SP)SP.classList.remove('on');$('#snow').style.zIndex='';const M=$('#tkMerry');M&&M.getAnimations().forEach(a=>a.cancel());const Q=$('#tkPost');Q.style.color='';Q.style.textShadow='';Q.style.zIndex=''}{const D=$('#tkDim');D.style.opacity='';D.style.transition='';const C=$('#castle');C.style.zIndex='';C.getAnimations().forEach(a=>a.cancel());$('#s-end').getAnimations().forEach(a=>a.cancel());const sb=$('#tkSub');if(sb){sb.getAnimations().forEach(a=>a.cancel());sb.textContent=''}if(typeof paintLit==='function')paintLit(false)}$('#tkWrap').classList.remove('on');$('#TK').classList.remove('open');$('#letter').getAnimations().forEach(a=>a.cancel());$('#TK').getAnimations().forEach(a=>a.cancel());$('#TKS').getAnimations().forEach(a=>a.cancel());$('#tkPre').getAnimations().forEach(a=>a.cancel());$('#tkPost').getAnimations().forEach(a=>a.cancel());$('#tkPost').innerHTML=''}
  async function sigDone(){if($('#stamp').classList.contains('on'))return;setTimeout(ticketShow,5200);$('#sigHint').textContent='簽好了。我們，一起走下去。';$('#stamp').classList.add('on');{const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}FX.barrage(10,160);setTimeout(()=>FX.rocket(.5,.3,'text:∞','pink','gold'),1800);setTimeout(()=>FX.curtain(11),3400);musicBox()}
 
  let hbT=null,bpm=0;function heartOn(on){const H=$('#heartBig');clearInterval(hbT);if(!H)return;if(!on){H.classList.remove('on');return}if(cur!=='door'&&cur!=='lobby')return;H.classList.add('on');bpm=72;
@@ -2054,6 +2073,7 @@ if(!PHONE){$('#screen').hidden=false;
   else if(d.t==='wait-hi'){const st=$('#waitSt');if(st)st.textContent='他已經在門外打開邀請函了'}
   else if(d.t==='wstage'){const st=$('#waitSt');const NM=['序章','第一章・點燈','第二章・掛星星','第三章・起霧的窗','第四章・敲敲窗','終章・最後一盞','✓ 全部完成，城堡亮了'];if(st)st.textContent=`門外進度：${NM[Math.min(6,d.k|0)]||''}`}
   else if(d.t==='wlit'){const n=Math.max(0,Math.min(40,d.n|0));if(n>litN){litN=n;try{localStorage.setItem('h826lit',n)}catch(e){}paintLit(true)}}
+  else if(d.t==='gstq'){if(LASTCAM)send('sp',{...LASTCAM,q:1})}
   else if(['gopen','gcd','gkeep','gretake','gskip'].includes(d.t))gpoke(d.t,d)
   else if(d.t==='pfw'&&cur==='end'){const x=+d.x||.5;FX.rocket(x,.14+Math.random()*.22,pick2(['heart','big','ring','peony','palm']),pick2(['gold','pink','white']),pick2(['gold','pink','blue']))}
   else if(d.t==='wand'){wandMove(Math.max(0,Math.min(1,+d.x||0)),Math.max(0,Math.min(1,+d.y||0)))}
@@ -2336,12 +2356,12 @@ function camInit(opt={}){if(window._camUp){window._camUp(opt);return}
  $('#camOn').onclick=start;$('#camFlip').onclick=async()=>{facing=facing==='environment'?'user':'environment';await start();if(pc&&stream){const tr=stream.getVideoTracks()[0];const se=pc.getSenders()[0];if(se&&tr)se.replaceTrack(tr).catch(()=>{});send('rtc',{k:'facing',id:rid,facing})}};
  function grab(w,q){const vw=V.videoWidth,vh=V.videoHeight;if(!vw)return null;const h=Math.round(w*4/3),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),r=Math.max(w/vw,h/vh),sw=w/r,sh=h/r;if(facing==='user'){x.translate(w,0);x.scale(-1,1)}x.drawImage(V,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,w,h);return c.toDataURL('image/jpeg',q)}
  const RCFG={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};let pc=null,rid=null,rtcOK=false,rtcT=0;const rq=[];
- function badge(){$('#camLive').textContent=rtcOK?'● LIVE 大螢幕 · 流暢':'● LIVE 大螢幕'}
+ function badge(){$('#camLive').textContent=rtcOK?'● LIVE 大螢幕 · 流暢':'● LIVE 大螢幕';const D=$('#camRtc');if(D)D.textContent=!window.RTCPeerConnection?'這支手機不支援直接連線，用照片模式':rtcOK?'畫面傳送：直接連線 ✓ 流暢':pc?'畫面傳送：直接連線中…（先用照片模式）':'畫面傳送：照片模式（會一格一格）'}
  function rtcStop(){if(pc){try{pc.close()}catch(e){}}if(rid)send('rtc',{k:'bye',id:rid});pc=null;rid=null;rtcOK=false;badge()}
  function rtcStart(){if(!window.RTCPeerConnection||!stream||MODE==='room')return;if(pc&&(rtcOK||Date.now()-rtcT<8000))return;rtcStop();const my=rid=ME+'-'+Date.now();rtcT=Date.now();
   try{const p=pc=new RTCPeerConnection(RCFG);stream.getVideoTracks().forEach(t=>p.addTrack(t,stream));
    p.onicecandidate=e=>{if(e.candidate&&rid===my)send('rtc',{k:'ice',id:my,from:'cam',c:e.candidate.toJSON()})};
-   p.onconnectionstatechange=()=>{const cs=p.connectionState;if(rid===my&&(cs==='failed'||cs==='disconnected')){rtcOK=false;badge()}};
+   p.onconnectionstatechange=()=>{const cs=p.connectionState;if(rid===my&&(cs==='failed'||cs==='disconnected')){rtcOK=false;badge()}};badge();
    p.createOffer().then(o=>p.setLocalDescription(o)).then(()=>{if(rid===my)send('rtc',{k:'offer',id:my,sdp:p.localDescription.sdp,facing})}).catch(()=>rtcStop());
    setTimeout(()=>{if(rid===my&&!rtcOK)rtcStop()},8000)}catch(e){pc=null;rid=null}}
  on('rtc',d=>{if(!pc||d.id!==rid)return;
@@ -2350,8 +2370,8 @@ function camInit(opt={}){if(window._camUp){window._camUp(opt);return}
   else if(d.k==='ok'){rtcOK=true;badge();buzz(20)}
   else if(d.k==='lost'){rtcStop()}});
  setInterval(()=>{if(st==='live'&&stream&&!pc&&!busy)rtcStart()},3000);
- setInterval(()=>{if(st!=='live'||busy||rtcOK)return;const u=grab(300,.55);if(u)send('cam',{url:u})},MODE==='room'?1100:400);
- const T=()=>({idle:['等待中','到了拆禮物的時候，這裡會亮起來。\n先按「開啟相機」測試一下。'],wait:[n===1?'第一份：外套':'第二份：平板殼','他拆好、把禮物拿出來的那一刻，\n按下面的按鈕。'],opening:['打開中…','等一下大螢幕會變成試衣鏡'],live:['大螢幕正在直播','對準他，按快門（會倒數 3 秒）'],review:['這張可以嗎？','大螢幕上也停在這張'],sent:['✓ 已送到大螢幕','']}[st]);
+ setInterval(()=>{if(st!=='live'||busy||rtcOK)return;const u=grab(240,.5);if(u)send('cam',{url:u})},MODE==='room'?1100:260);
+ const T=()=>({idle:['等待中','到了拆禮物的時候，這裡會亮起來。\n先按「開啟相機」測試一下。'],wait:[n===1?'第一份：外套':'第二份：平板殼','他拆好、把禮物拿出來的那一刻，\n按下面的按鈕。'],opening:['打開中…','等一下大螢幕會變成試衣鏡'],live:['大螢幕正在直播','對準他，按快門（會倒數 3 秒）'],review:['這張可以嗎？',RV.getAttribute('src')?'大螢幕上也停在這張':'照片停在大螢幕上，看一下再決定'],sent:['✓ 已送到大螢幕','']}[st]);
  function render(){U.dataset.st=st;if(st==='live')rtcStart();const t=T();H.textContent=t[0];ST.innerText=t[1];BTN.hidden=st!=='wait';SH.hidden=st!=='live';$('#camSkip').hidden=st!=='live';$('#camFlip').hidden=st==='review';$('#camRevW').hidden=st!=='review';RV.hidden=st!=='review';V.style.visibility=st==='review'?'hidden':'visible'}
  BTN.onclick=()=>{if(st!=='wait')return;buzz(40);send('ev',{t:'gopen'});st='opening';render()};
  SH.onclick=async()=>{if(st!=='live'||busy||!V.videoWidth)return;busy=true;buzz(20);send('ev',{t:'gcd'});for(const k of [3,2,1]){CD.textContent=k;CD.hidden=false;CD.animate([{opacity:0,transform:'scale(1.5)'},{opacity:1,transform:'scale(1)',offset:.25},{opacity:.2,transform:'scale(.85)'}],{duration:1000});await sleep(1000)}CD.hidden=true;
@@ -2359,11 +2379,11 @@ function camInit(opt={}){if(window._camUp){window._camUp(opt);return}
  $('#camKeep').onclick=()=>{send('ev',{t:'gkeep'});st='sent';render()};
  $('#camRetake').onclick=()=>{send('ev',{t:'gretake'});st='live';render()};
  $('#camSkip').onclick=()=>{send('ev',{t:'gskip'});st='sent';render()};
- window.camSp=d=>{if(d.kind!=='cam')return;n=d.n||n;if(d.st==='done')rtcStop();if(d.st==='review')return;st=d.st==='done'?(st==='sent'?'sent':'idle'):d.st;render();if(d.st==='done')setTimeout(()=>{if(st==='sent'){st='idle';render()}},6000)};
+ window.camSp=d=>{if(d.kind!=='cam')return;n=d.n||n;if(d.st==='done')rtcStop();if(d.st==='review'){if(st!=='review'&&!busy){st='review';RV.removeAttribute('src');render()}return}st=d.st==='done'?(st==='sent'?'sent':'idle'):d.st;render();if(d.st==='done')setTimeout(()=>{if(st==='sent'){st='idle';render()}},6000)};
  function fromG(){const g=window._gst;if(g&&g.kind==='cam'){n=g.n||n;st=g.st==='done'?'idle':g.st==='review'?'live':g.st}}
  $('#camClose').hidden=!opt.overlay;$('#camClose').onclick=()=>{rtcStop();stream&&stream.getTracks().forEach(t=>t.stop());stream=null;V.srcObject=null;$('#camOn').hidden=false;U.hidden=true;document.body.classList.remove('camMode');$('#phone').hidden=false;window.camActive=false};
  window._camUp=o=>{document.body.classList.add('camMode');U.hidden=false;$('#phone').hidden=true;window.camActive=true;$('#camClose').hidden=!o.overlay;if(o.overlay){facing='user';fromG();start()}render()};
- on('ready',()=>{$('#camConn').textContent=MODE==='firebase'?'已連線':MODE});if(opt.overlay){fromG();start()}render()}
+ on('ready',()=>{$('#camConn').textContent=MODE==='firebase'?'已連線':MODE;send('ev',{t:'gstq'})});setTimeout(()=>send('ev',{t:'gstq'}),2500);badge();if(opt.overlay){fromG();start()}render()}
  if(CAM){camInit()}else if(WAIT){document.body.classList.add('wait');pgo('wait');SNOW.set(true);waitInit();on('ready',()=>send('ev',{t:'wait-hi'}))}else{pgo('key');on('ready',()=>send('ev',{t:'hello'}))}
  const WM={el:null,g:null,an:null,base:.7};window.__WM=WM;
  function wDuck(v,ms=1200){if(!WM.g||!ac)return;const t=ac.currentTime;WM.g.gain.cancelScheduledValues(t);WM.g.gain.setValueAtTime(WM.g.gain.value,t);WM.g.gain.linearRampToValueAtTime(v,t+ms/1000)}
