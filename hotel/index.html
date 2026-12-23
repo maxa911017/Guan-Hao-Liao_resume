@@ -1085,7 +1085,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <button id="skip" aria-label="跳過，進到下一幕">跳過 ⏭</button>
 <button id="hostBtn" aria-label="控制台">☰</button>
 <div id="host" hidden>
-  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1222-1020</small>
+  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1223-1130</small>
   <h4>場景</h4><div class="row" id="sceneBtns"></div>
   <h4>模擬手機（測試用）</h4>
   <div class="row" style="align-items:center"><button data-sim="knock" style="background:#e2c07d;color:#1a1430">✦ 房間好了・請他敲門</button><span id="waitSt" style="font-size:12px;opacity:.8">門外等候頁：尚未連線</span><button data-sim="litclr" style="font-size:11px;opacity:.7">清除門外點燈</button></div>
@@ -1197,7 +1197,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <div id="camUI" hidden><div id="camTop"><span>ROOM 826 · 攝影師</span><span id="camConn"></span><button id="camClose" hidden>✕ 返回</button></div><h2 id="camH">等待中</h2><p id="camSt"></p><p id="camRtc"></p><div id="camVF"><video id="camV" playsinline muted autoplay></video><img id="camRev" alt="" hidden><span id="camLive">● LIVE 大螢幕</span><div id="camCd" hidden></div><button id="camOn" class="camB">開啟相機</button></div><button id="camBtn" class="camB" hidden>他拆好了，打開！</button><div id="camRow"><button id="camFlip" class="camB ghost">切換鏡頭</button><button id="camShut" aria-label="快門" hidden></button><button id="camSkip" class="camB ghost" hidden>不拍了</button></div><div id="camRevW" hidden><button id="camRetake" class="camB ghost">再拍一次</button><button id="camKeep" class="camB">就這張 ✓</button></div></div>
 <div id="phone" hidden>
   <div class="pv" id="p-key">
-    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1222-1020</small></div>
+    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1223-1130</small></div>
     <p id="keyTip">房卡已讀取。請輸入房號，打開房門。</p>
     <p class="dots" id="pDots">_ _ _</p>
     <div class="pad" id="pad"></div>
@@ -1216,7 +1216,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
     <p id="wCount"></p>
   </div>
   <div id="pTk"><h3>有一封信，寄給你</h3><div class="env" id="pTK"><div class="envBack"></div><div class="envFront"><p class="envTo">To ・ <b>Laurence</b></p><p class="envFrom">ROOM 826 ・ FRONT DESK</p></div><div class="envFlap"></div><div class="seal" id="pTKS"><b>826</b></div></div><p class="h" id="pTkH">把封蠟往右撕開 →</p><button id="pHid" aria-label="備用">✦</button><div id="pHidS" hidden><p>備用按鈕</p><button class="camB" id="pHidOpen">禮物拆好了，打開</button><button class="camB" id="pHidCam">開啟拍照</button><button class="camB ghost" id="pHidX">關閉</button></div></div>
-  <div id="wStart"><p class="wBrand" style="font-size:40px">Our <i>∞</i> Hotel</p><p class="tag">CHRISTMAS EVE ・ 平安夜</p><div class="ring"><b>826</b></div><p>請打開聲音<br><small>戴上耳機，會更好</small></p><button class="btn" id="wGo">輕觸，進入</button></div>
+  <div id="wStart"><p class="wBrand" style="font-size:40px">Our <i>∞</i> Hotel</p><p class="tag">CHRISTMAS EVE ・ 平安夜</p><div class="ring"><b>826</b></div><p>請打開聲音<br><small>請戴上耳機享受更好的體驗</small></p><button class="btn" id="wGo">輕觸進入城堡</button></div>
   <div id="wKnock"><p style="letter-spacing:.3em;color:var(--gold);font-size:12px">ROOM 826 IS READY</p><h2>房間準備好了</h2><p>請輕輕敲門三下。<br>你的房卡，馬上就到。</p><div class="k"><i></i><i></i><i></i></div></div>
   <div class="pv" id="p-welcome">
     <h2 class="serif">Room 826</h2>
@@ -1354,7 +1354,7 @@ const FLOORS=[
 const floorOf=sc=>({scratch:1,quiz:2,draw:3,booth:4,wish:5,fw:5,choice:5})[sc]||0;
 const SCENES=[['lobby','大廳'],['door','開門'],['scratch','1F 刮刮樂'],['quiz','2F 默契考驗'],['draw','3F 承諾卡'],['booth','4F 拍貼機'],['wish','5F 天燈'],['fw','5F 煙火'],['choice','5F 選未來'],['ending','結局'],['show','光影秀'],['parade','夜間遊行'],['end','退房']];
 /* 開場廣播：一句一行，會用語音唸出來，也會顯示字幕 */
-const ANNOUNCE=['各位貴賓晚安，歡迎光臨 Our 無限 Hotel。','本飯店今晚只接待一位貴賓——Laurence 先生。','請拿出您的房卡，輸入房號，再說出暗號，就能進入 Room 826。','今晚的節目包括：回憶刮刮樂、默契大考驗、情書卡、許願天燈、拍貼機、煙火秀，以及夜間遊行。','祝您有一個，永遠不想退房的夜晚。'];
+const ANNOUNCE=['各位貴賓晚安，歡迎光臨 Our 無限 Hotel。','本飯店今晚只接待一位貴賓——Laurence 先生。','請拿出您的房卡，輸入房號，再說出暗號，就能進入 Room 826。','今晚的體驗包括：回憶刮刮樂、默契大考驗、情書卡、許願天燈、拍貼機、煙火秀，以及夜間遊行。','祝您有一個，永遠不想退房的夜晚。'];
 const ROOM_CODE='826';
 /* 結局：第四扇門要默契值 6 題以上，或煙火放滿 30 顆才會出現 */
 const ENDINGS=[
@@ -1498,7 +1498,7 @@ addEventListener('pointermove',e=>{if(PHONE||Math.random()>.35)return;parts.push
 
 /* ---------- 即時連線：Firebase → Claude room → 同一台電腦的分頁 ---------- */
 const ME=Math.random().toString(36).slice(2,9);
-const HD={};const on=(t,f)=>(HD[t]=HD[t]||[]).push(f);
+const HD={};window._HD=HD;const on=(t,f)=>(HD[t]=HD[t]||[]).push(f);
 const fire=(t,d)=>(HD[t]||[]).forEach(f=>{try{f(d)}catch(e){console.error(e)}});
 let Q=[],MODE='none';let send=(t,d)=>Q.length<50&&Q.push([t,d]);const flush=()=>{const q=Q;Q=[];q.forEach(([t,d])=>send(t,d))};
 function status(txt){const c=$('#conn');if(c)c.textContent=txt}
@@ -2322,7 +2322,12 @@ else{$('#phone').hidden=false;
   setTimeout(()=>{if(!voiceOn&&$('#call').classList.contains('on'))callEnd&&callEnd()},4000)}
  let callEnd=null,voiceOn=false;
  $('#callBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();if(b.classList.contains('acc'))answer();else{$('#callSt').textContent='……他還是會再打來的';setTimeout(()=>{$('#callSt').textContent='行動電話'},1500)}};
- on('sp',async d=>{if(d.kind==='cam')window._gst=d;if(CAM){window.camSp&&camSp(d);return}if(window.camActive&&window.camSp)camSp(d);if(WAIT){if(d.kind==='knock')waitKnock();if(d.kind==='wclr'){try{localStorage.removeItem('h826wait')}catch(e){}location.reload()}return}
+ on('sp',async d=>{if(d.kind==='cam')window._gst=d;
+  if(d.replay&&!CAM&&!WAIT){if(pcur!=='end'){if((d.try||0)<8)setTimeout(()=>(HD.sp||[]).forEach(f=>{try{f({...d,try:(d.try||0)+1})}catch(e){}}),1000);return}
+   if(['eyes','open','gift','gprog','mirror','final'].includes(d.kind)){const P=$('#pTk');P.classList.add('on');P.classList.remove('fin');const e=P.querySelector('.env');if(e)e.style.display='none';const G=$('#pGph');if(G)G.remove();
+    if(d.kind!=='eyes'&&d.kind!=='final'){P.style.background='radial-gradient(circle,#fff6e0,#f3c28f)';$('#pTk h3').style.color='#3a2a18';$('#pTkH').style.color='#6b3f1a'}
+    if(d.kind==='gprog'){d={kind:'gift',n:(window._gst&&window._gst.n)||1};}
+    if(d.kind==='gift'||d.kind==='mirror')P.classList.add('gifting')}}if(CAM){window.camSp&&camSp(d);return}if(window.camActive&&window.camSp)camSp(d);if(WAIT){if(d.kind==='knock')waitKnock();if(d.kind==='wclr'){try{localStorage.removeItem('h826wait')}catch(e){}location.reload()}return}
   if(d.kind==='reset'){location.reload();return}audio();
   if(d.kind==='boom'){if(pcur==='fw'||pcur==='show'){buzz(d.big?[35,25,70]:18);if(pcur==='show'){$('#glow').animate([{filter:'brightness(2.6)'},{filter:'brightness(1)'}],{duration:700,easing:'ease-out'});return}const el=$('#fwpad');if(el&&/^hsl\([\d.]+,[\d.]+%,[\d.]+%\)$/.test(d.c))el.animate([{boxShadow:`0 0 120px 40px ${d.c}`,borderColor:d.c},{boxShadow:'0 0 0 0 transparent'}],{duration:700,easing:'ease-out'})}return}
   if(d.kind==='glow'){const g=$('#glow');if(g&&/^#[0-9a-f]{6}$/i.test(d.c))g.style.background=`radial-gradient(circle at 50% 40%,${d.c},#000 85%)`;buzz(15);return}
@@ -2333,7 +2338,7 @@ else{$('#phone').hidden=false;
   if(d.kind==='qres'){window._qres=d;if(d.quiet)return;if(pcur==='quiz'){$('#pqQ').textContent=`我們的默契值：${d.pct}%`;$('#pqNote').textContent=`7 題答對 ${d.n} 題`;buzz(d.pct>=70?[40,40,40,40,200]:[200])}return}
   if(d.kind==='amb'){if(/^rgba\([\d., ]+\)$/.test(d.c))$('#pamb').style.setProperty('--pa',d.c);return}
   if(d.kind==='trans'){const P=$('#ptrans');P.animate([{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:1100,easing:'ease-in-out'});return}
-  if(d.kind==='ticket'){const P=$('#pTk');P.classList.add('on');P.classList.remove('fin','gifting');{const c=$('#pFin');if(c)c.remove()}P.style.background='';{const e=P.querySelector('.env');if(e)e.style.display=''}$('#pTk h3').style.color='';$('#pTk h3').textContent='有一封信，寄給你';$('#pTKS').style.cssText='';$('#pTkH').textContent='把封蠟往右撕開 →';$('#pTK').classList.remove('open');buzz([40,60,40]);
+  if(d.kind==='ticket'){const P=$('#pTk');P.classList.add('on');P.classList.remove('fin','gifting');{const c=$('#pFin');if(c)c.remove()}P.style.background='';{const e=P.querySelector('.env');if(e)e.style.display=''}$('#pTk h3').style.color='';$('#pTk h3').textContent='有一封信，寄給你';$('#pTKS').style.cssText='';$('#pTkH').style.color='';$('#pTkH').textContent='把封蠟往右撕開 →';$('#pTK').classList.remove('open');buzz([40,60,40]);
    const S=$('#pTKS');let x0=null,done=false;const dn=e=>{audio();x0=e.clientX;try{S.setPointerCapture(e.pointerId)}catch(err){}};
    const mv=e=>{if(x0==null||done)return;const dx=Math.max(0,e.clientX-x0);S.style.transform=`translateX(${dx*.6}px) rotate(${dx*.05}deg)`;if(dx%20<4)buzz(8);if(dx>90){done=true;S.animate([{transform:S.style.transform},{transform:'translate(70vw,30vh) rotate(40deg)',opacity:0}],{duration:900,easing:'ease-in',fill:'forwards'});buzz([60,40,200]);send('ev',{t:'tear'});$('#pTkH').textContent='抬頭，信打開了 ✦';$('#pTK').classList.add('open')}};
    const up=()=>{if(!done){x0=null;S.style.transform=''}};S.onpointerdown=dn;S.onpointermove=mv;S.onpointerup=up;S.onpointercancel=up;return}
@@ -2341,7 +2346,7 @@ else{$('#phone').hidden=false;
   if(d.kind==='open'){if(pcur==='end'){const P=$('#pTk');P.style.background='radial-gradient(circle,#fff6e0,#f3c28f)';$('#pTk h3').textContent='睜開眼睛，轉過頭';$('#pTk h3').style.color='#3a2a18';$('#pTkH').textContent='';buzz([300,120,300])}return}
   if(d.kind==='gift'){if(pcur==='end'){const P=$('#pTk');P.classList.add('on');$('#pTk h3').textContent=d.n===1?'拆開你的禮物':'還有一份';$('#pTk h3').style.color='#3a2a18';$('#pTkH').textContent='慢慢拆，大螢幕在等你 ✦';P.classList.add('gifting');const B=$('#pGiftBtn');if(B)B.hidden=true;buzz([40,60,40])}return}
   if(d.kind==='gprog'){if(pcur==='end'&&d.p>=1){$('#pTkH').textContent='打開了 ✦ 抬頭看';buzz([60,40,200])}return}
-  if(d.kind==='mirror'){if(pcur==='end'){$('#pTk h3').textContent='看大螢幕';$('#pTkH').textContent=d.n===1?'穿上它，擺個姿勢 ✦':'把平板舉起來 ✦';buzz(40)}return}
+  if(d.kind==='mirror'){if(pcur==='end'){$('#pTk').classList.add('on','gifting');$('#pTk h3').style.color='#3a2a18';$('#pTk h3').textContent='看大螢幕';$('#pTkH').textContent=d.n===1?'穿上它，擺個姿勢 ✦':'一起拍張照吧 ✦';buzz(40)}return}
   if(d.kind==='gphoto'){if(/^data:image\/jpeg;base64,/.test(d.url||'')&&!window._gph.includes(d.url))window._gph.push(d.url);if(d.quiet)return;if(pcur==='end'&&/^data:image\/jpeg;base64,/.test(d.url||'')){let I=$('#pGph');if(!I){I=document.createElement('img');I.id='pGph';I.alt='';$('#pTk').append(I)}I.src=d.url;$('#pTkH').textContent='長按照片，可以存起來 ✦';buzz(30)}return}
   if(d.kind==='final'){if(pcur==='end')pFinal();return}
   if(d.kind==='tree'){if(pcur==='end'){$('#pTk h3').textContent='看看枕頭下面 ✦';buzz([40,60,40])}return}
@@ -2527,10 +2532,10 @@ function camInit(opt={}){if(window._camUp){window._camUp(opt);return}
   if(S>=6){CH.textContent='ROOM 826 IS AWAKE';L1.textContent='城堡亮了。';L2.textContent='它會一直亮著，等你進門。';ambient();on('ready',()=>send('ev',{t:'wlit',n}));return}
   on('ready',()=>{if(n)send('ev',{t:'wlit',n})});
   /* 序章 */
-  if(S<1){await sleep(700);chap('PROLOGUE');await say('平安夜，Room 826 正在為你甦醒。','',1400);await say('櫃檯正在做最後的準備。','請在門外，等我一下。',1800);await say('在那之前——','可以幫我，把這座城堡叫醒嗎？',1400);stage(1)}
+  if(S<1){await sleep(700);chap('PROLOGUE');await say('平安夜，Room 826 正在為你點亮城堡。','',1400);await say('櫃檯正在做最後的準備。','請在門外，稍等一下。',1800);await say('在那之前——','可以幫我，把這座城堡叫醒嗎？',1400);stage(1)}
   /* 第一章：點燈 */
   if(S<2){chap('I ・ 點燈');const LINES=['這一盞，是 2025.08.26。','這一盞，是第 100 天。','這一盞，是 520。','這一盞，是一週年。','這一盞，是今天。','這一盞，是明天。','這一盞，是很多很多個以後。','一樓，亮了。'];
-   await say('城堡的燈，要慢慢點。','用手指按住城堡，等光圈滿了再放開。',300);
+   await say('城堡的燈，要慢慢點。','用手指按住城堡，等光爬到最上面再放開。',300);
    const startG=Math.max(0,GROUPS.findIndex(g=>g[1]>n));for(let g=startG<0?8:startG;g<8;g++){H.textContent='按住城堡 ・ 慢慢來';const e=await holdOnce(1600);H.textContent='';await fly(e.clientX,e.clientY,W[GROUPS[g][0]]);lightTo(GROUPS[g][1]);buzz([30,40,60]);L2.textContent='';await type(L1,LINES[g],75);await sleep(1600)}
    stage(2)}
   /* 第二章：掛星星 */
