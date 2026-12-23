@@ -2175,7 +2175,7 @@ else{$('#phone').hidden=false;
    rec.onresult=ev=>{const t=[...ev.results].map(r=>r[0].transcript).join('');$('#keyTip').textContent='聽到：「'+t+'」';{const n=Date.now();if(!window._vtT||n-window._vtT>220||ev.results[0].isFinal){window._vtT=n;send('ev',{t:'voice-t',x:t.slice(0,20)})}}vLast=t;if(/回來|回家|我回|來了/.test(t)){heard=true;try{rec.stop()}catch(x){}setTimeout(openDoor,500)}};
    rec.onerror=ev=>{if(ev&&(ev.error==='not-allowed'||ev.error==='service-not-allowed')){$('#keyTip').textContent='這支手機不能聽，直接按開門吧';$('#tapOpen').hidden=false}};
    rec.onend=()=>{$('#voiceBtn').classList.remove('rec');clearTimeout(vTo);$('#voiceBtn').textContent='按一下，說出暗號';send('ev',{t:'voice',on:0});if(!heard&&$('#tapOpen').hidden){vMiss++;$('#keyTip').textContent=vLast?`聽到：「${vLast}」……這不是暗號喔，再說一次`:'沒聽清楚，按一下再說一次';vLast='';if(vMiss>=4){$('#keyTip').textContent='還是聽不清楚？直接按開門吧';$('#tapOpen').hidden=false}}};
-   rec.start();clearTimeout(vTo);vTo=setTimeout(()=>{try{rec.stop()}catch(x){}},9000);$('#voiceBtn').classList.add('rec');$('#voiceBtn').textContent='聽著呢……說吧';send('ev',{t:'voice',on:1});buzz(20)}catch(x){$('#tapOpen').hidden=false}});
+   rec.start();clearTimeout(vTo);vTo=setTimeout(()=>{try{rec.stop()}catch(x){}},9000);$('#voiceBtn').classList.add('rec');$('#voiceBtn').textContent='請說出暗號';send('ev',{t:'voice',on:1});buzz(20)}catch(x){$('#tapOpen').hidden=false}});
  /* 吹氣放天燈 */
  let mic=null,blowing=false;
  {let wT=0,wTo=null;$('#wishT').addEventListener('input',()=>{const x=$('#wishT').value.slice(0,40),n=Date.now();clearTimeout(wTo);if(n-wT>130){wT=n;send('ev',{t:'wish-t',x})}else wTo=setTimeout(()=>{wT=Date.now();send('ev',{t:'wish-t',x:$('#wishT').value.slice(0,40)})},140)})}
