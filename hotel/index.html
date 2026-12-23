@@ -180,7 +180,7 @@ window.ROOM_ID = "room826";
 #constel circle{animation:starTw 2.4s ease-in-out infinite}#constel circle:nth-child(odd){animation-delay:1.2s}
 #constel circle.next{animation:starNext 1s ease-in-out infinite;opacity:1}
 #constel circle.on{animation:none;opacity:1}
-html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#phone,#phone *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#phone input,#phone textarea{-webkit-user-select:text;user-select:text;font-size:max(16px,1em)}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#phone,#phone *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#phone img,#pGph,#finalImg,#boothImg{-webkit-touch-callout:default!important;-webkit-user-select:auto!important;user-select:auto!important;pointer-events:auto!important;touch-action:auto!important}.saveBtn{display:block;margin:10px auto 0;padding:10px 20px;border-radius:99px;border:1px solid rgba(226,192,125,.7);background:rgba(20,14,30,.55);color:#f3dc9f;font:900 14px 'Noto Serif TC',serif;letter-spacing:.12em}#phone input,#phone textarea{-webkit-user-select:text;user-select:text;font-size:max(16px,1em)}
 #fwpad,#showpad,#parpad,#pSig,#pFrost,#holdBtn,#starPad,#chOpts button{touch-action:none!important}
 #qRes{position:absolute;left:0;right:0;top:50%;transform:translateY(-55%);text-align:center;z-index:5;color:#fff}
 #qRes .l{display:block;font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;font-weight:700;font-size:clamp(22px,2.4vw,38px);letter-spacing:.3em;color:#f3e6c8}
@@ -379,7 +379,7 @@ body.camMode #screen,body.camMode #phone{display:none!important}
 #mirRes .pola img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 #mirRes .pola figcaption{padding:1.4vh 0 2vh;text-align:center;font:900 clamp(13px,1.4vw,22px) "Noto Serif TC",serif;color:#3a2a18;letter-spacing:.1em}
 #mirRes .pola.c{width:min(46vh,34vw);box-shadow:0 0 0 5px #ff8fb8,0 24px 50px rgba(80,40,10,.4)}
-#pGph{display:block;width:72%;margin:14px auto 4px;border:8px solid #fff;border-bottom-width:24px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:rotate(-2deg)}
+#pGph{display:block;width:auto;max-width:72%;max-height:44vh;margin:14px auto 4px;border:8px solid #fff;border-bottom-width:24px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:rotate(-2deg)}
 #pKeepBtn{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 6.5vh);transform:translateX(-50%);width:auto;z-index:3;padding:13px 26px;font-size:15px;white-space:nowrap}
 #pKeep{position:fixed;inset:0;z-index:99998;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 16px);background:rgba(6,6,18,.94);color:#fff6e6;font-family:"Noto Serif TC",serif}
 #pKeep.on{display:flex}#pKeep .kt{margin:0;font-weight:900;font-size:18px;letter-spacing:.3em;color:#f3dc9f}
@@ -1085,7 +1085,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <button id="skip" aria-label="跳過，進到下一幕">跳過 ⏭</button>
 <button id="hostBtn" aria-label="控制台">☰</button>
 <div id="host" hidden>
-  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1223-1215</small>
+  <b>控制台</b> <small id="conn">連線中…</small> <small style="opacity:.6">v1223-1235</small>
   <h4>場景</h4><div class="row" id="sceneBtns"></div>
   <h4>模擬手機（測試用）</h4>
   <div class="row" style="align-items:center"><button data-sim="knock" style="background:#e2c07d;color:#1a1430">✦ 房間好了・請他敲門</button><span id="waitSt" style="font-size:12px;opacity:.8">門外等候頁：尚未連線</span><button data-sim="litclr" style="font-size:11px;opacity:.7">清除門外點燈</button></div>
@@ -1197,7 +1197,7 @@ h1.big{font-size:clamp(56px,10vw,150px);line-height:1;margin:.1em 0 .15em;font-w
 <div id="camUI" hidden><div id="camTop"><span>ROOM 826 · 攝影師</span><span id="camConn"></span><button id="camClose" hidden>✕ 返回</button></div><h2 id="camH">等待中</h2><p id="camSt"></p><p id="camRtc"></p><div id="camVF"><video id="camV" playsinline muted autoplay></video><img id="camRev" alt="" hidden><span id="camLive">● LIVE 大螢幕</span><div id="camCd" hidden></div><button id="camOn" class="camB">開啟相機</button></div><button id="camBtn" class="camB" hidden>他拆好了，打開！</button><div id="camRow"><button id="camFlip" class="camB ghost">切換鏡頭</button><button id="camShut" aria-label="快門" hidden></button><button id="camSkip" class="camB ghost" hidden>不拍了</button></div><div id="camRevW" hidden><button id="camRetake" class="camB ghost">再拍一次</button><button id="camKeep" class="camB">就這張 ✓</button></div></div>
 <div id="phone" hidden>
   <div class="pv" id="p-key">
-    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1223-1215</small></div>
+    <div class="keycard"><b>Our ∞ Hotel</b><span>Guest：Laurence Hsieh<br>Room 826・Check-out：∞</span><small style="font-size:10px;opacity:.5">v1223-1235</small></div>
     <p id="keyTip">房卡已讀取。請輸入房號，打開房門。</p>
     <p class="dots" id="pDots">_ _ _</p>
     <div class="pad" id="pad"></div>
@@ -2175,7 +2175,7 @@ else{$('#phone').hidden=false;
    rec.onresult=ev=>{const t=[...ev.results].map(r=>r[0].transcript).join('');$('#keyTip').textContent='聽到：「'+t+'」';{const n=Date.now();if(!window._vtT||n-window._vtT>220||ev.results[0].isFinal){window._vtT=n;send('ev',{t:'voice-t',x:t.slice(0,20)})}}vLast=t;if(/回來|回家|我回|來了/.test(t)){heard=true;try{rec.stop()}catch(x){}setTimeout(openDoor,500)}};
    rec.onerror=ev=>{if(ev&&(ev.error==='not-allowed'||ev.error==='service-not-allowed')){$('#keyTip').textContent='這支手機不能聽，直接按開門吧';$('#tapOpen').hidden=false}};
    rec.onend=()=>{$('#voiceBtn').classList.remove('rec');clearTimeout(vTo);$('#voiceBtn').textContent='按一下，說出暗號';send('ev',{t:'voice',on:0});if(!heard&&$('#tapOpen').hidden){vMiss++;$('#keyTip').textContent=vLast?`聽到：「${vLast}」……這不是暗號喔，再說一次`:'沒聽清楚，按一下再說一次';vLast='';if(vMiss>=4){$('#keyTip').textContent='還是聽不清楚？直接按開門吧';$('#tapOpen').hidden=false}}};
-   rec.start();clearTimeout(vTo);vTo=setTimeout(()=>{try{rec.stop()}catch(x){}},9000);$('#voiceBtn').classList.add('rec');$('#voiceBtn').textContent='請說出暗號';send('ev',{t:'voice',on:1});buzz(20)}catch(x){$('#tapOpen').hidden=false}});
+   rec.start();clearTimeout(vTo);vTo=setTimeout(()=>{try{rec.stop()}catch(x){}},9000);$('#voiceBtn').classList.add('rec');$('#voiceBtn').textContent='聽著呢……說吧';send('ev',{t:'voice',on:1});buzz(20)}catch(x){$('#tapOpen').hidden=false}});
  /* 吹氣放天燈 */
  let mic=null,blowing=false;
  {let wT=0,wTo=null;$('#wishT').addEventListener('input',()=>{const x=$('#wishT').value.slice(0,40),n=Date.now();clearTimeout(wTo);if(n-wT>130){wT=n;send('ev',{t:'wish-t',x})}else wTo=setTimeout(()=>{wT=Date.now();send('ev',{t:'wish-t',x:$('#wishT').value.slice(0,40)})},140)})}
@@ -2298,7 +2298,7 @@ else{$('#phone').hidden=false;
   $('#boothMsg').textContent=n<4?`第 ${n} 張已傳到大螢幕`:'沖洗中…請看大螢幕';
   if(n===4){clearTimeout(window._fb);window._fb=setTimeout(localStrip,MODE==='local'||MODE==='none'?1500:25000)}};
  async function localStrip(){if(pcur==='end')return;const c=document.createElement('canvas');c.width=600;c.height=1800;const ims=await Promise.all(imgs.map(loadImg));await drawStrip(c,ims);showFinal(c.toDataURL('image/jpeg',.85))}
- function showFinal(url){clearTimeout(window._fb);if($('#finalImg').src===url)return;$('#finalImg').src=url;$('#finalImg').hidden=false;$('#endTip').textContent='長按拍貼就能存到相簿。謝謝你入住 Room 826。';$('#boothImg').src=url;$('#boothImg').hidden=false;$('#boothMsg').textContent='沖洗好了！長按可以存下來';setTimeout(()=>$('#toFw').hidden=false,3000);chime();buzz([80,60,80,60,200]);burst(innerWidth*devicePixelRatio/2,innerHeight*devicePixelRatio/3,150)}
+ function showFinal(url){clearTimeout(window._fb);if($('#finalImg').src===url)return;$('#finalImg').src=url;$('#finalImg').hidden=false;$('#endTip').textContent='長按拍貼就能存到相簿。謝謝你入住 Room 826。';$('#boothImg').src=url;$('#boothImg').hidden=false;try{addSave($('#boothImg'),'Room826-四格拍貼.jpg');addSave($('#finalImg'),'Room826-四格拍貼.jpg')}catch(e){}$('#boothMsg').textContent='沖洗好了！長按可以存下來';setTimeout(()=>$('#toFw').hidden=false,3000);chime();buzz([80,60,80,60,200]);burst(innerWidth*devicePixelRatio/2,innerHeight*devicePixelRatio/3,150)}
  on('strip',d=>{window._strip=d.url;showFinal(d.url)});
  window._t0=(()=>{try{let v=+localStorage.getItem('h826t0');if(!v||Date.now()-v>12*3600e3){v=Date.now();localStorage.setItem('h826t0',v)}return new Date(v)}catch(e){return new Date()}})();window._gph=[];window._fwN=0;
  {const sp=$('#showpad');let sx=0,sy=0,moved=0,lastW=0;
@@ -2323,7 +2323,7 @@ else{$('#phone').hidden=false;
  $('#callBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();if(b.classList.contains('acc'))answer();else{$('#callSt').textContent='……他還是會再打來的';setTimeout(()=>{$('#callSt').textContent='行動電話'},1500)}};
  on('sp',async d=>{if(d.kind==='cam')window._gst=d;
   if(d.replay&&!CAM&&!WAIT){if(pcur!=='end'){if((d.try||0)<8)setTimeout(()=>(HD.sp||[]).forEach(f=>{try{f({...d,try:(d.try||0)+1})}catch(e){}}),1000);return}
-   if(['eyes','open','gift','gprog','mirror','final'].includes(d.kind)){const P=$('#pTk');P.classList.add('on');P.classList.remove('fin');const e=P.querySelector('.env');if(e)e.style.display='none';const G=$('#pGph');if(G)G.remove();
+   if(['eyes','open','gift','gprog','mirror','final'].includes(d.kind)){const P=$('#pTk');P.classList.add('on');P.classList.remove('fin');const e=P.querySelector('.env');if(e)e.style.display='none';const G=$('#pGph');if(G)G.remove();$('#pTk').querySelectorAll('.saveBtn').forEach(x=>x.remove());
     if(d.kind!=='eyes'&&d.kind!=='final'){P.style.background='radial-gradient(circle,#fff6e0,#f3c28f)';$('#pTk h3').style.color='#3a2a18';$('#pTkH').style.color='#6b3f1a'}
     if(d.kind==='gprog'){d={kind:'gift',n:(window._gst&&window._gst.n)||1};}
     if(d.kind==='gift'||d.kind==='mirror')P.classList.add('gifting')}}if(CAM){window.camSp&&camSp(d);return}if(window.camActive&&window.camSp)camSp(d);if(WAIT){if(d.kind==='knock')waitKnock();if(d.kind==='wclr'){try{localStorage.removeItem('h826wait')}catch(e){}location.reload()}return}
@@ -2342,11 +2342,11 @@ else{$('#phone').hidden=false;
    const mv=e=>{if(x0==null||done)return;const dx=Math.max(0,e.clientX-x0);S.style.transform=`translateX(${dx*.6}px) rotate(${dx*.05}deg)`;if(dx%20<4)buzz(8);if(dx>90){done=true;S.animate([{transform:S.style.transform},{transform:'translate(70vw,30vh) rotate(40deg)',opacity:0}],{duration:900,easing:'ease-in',fill:'forwards'});buzz([60,40,200]);send('ev',{t:'tear'});$('#pTkH').textContent='抬頭，信打開了 ✦';$('#pTK').classList.add('open')}};
    const up=()=>{if(!done){x0=null;S.style.transform=''}};S.onpointerdown=dn;S.onpointermove=mv;S.onpointerup=up;S.onpointercancel=up;return}
   if(d.kind==='eyes'){if(pcur==='end'){const P=$('#pTk');P.classList.add('on');P.style.background='#000';P.querySelector('.env')&&(P.querySelector('.env').style.display='none');$('#pTk h3').textContent='閉上眼睛';$('#pTkH').textContent='慢慢數到十';let k=0;const iv=setInterval(()=>{buzz(15);if(++k>=10)clearInterval(iv)},1000)}return}
-  if(d.kind==='open'){if(pcur==='end'){const P=$('#pTk');P.style.background='radial-gradient(circle,#fff6e0,#f3c28f)';$('#pTk h3').textContent='睜開眼睛，轉過頭';$('#pTk h3').style.color='#3a2a18';$('#pTkH').textContent='';buzz([300,120,300])}return}
+  if(d.kind==='open'){if(pcur==='end'){const P=$('#pTk');P.style.background='radial-gradient(circle,#fff6e0,#f3c28f)';$('#pTk h3').textContent='睜開眼睛，轉過頭';$('#pTk h3').style.color='#3a2a18';$('#pTkH').style.color='#6b3f1a';$('#pTkH').textContent='';buzz([300,120,300])}return}
   if(d.kind==='gift'){if(pcur==='end'){const P=$('#pTk');P.classList.add('on');$('#pTk h3').textContent=d.n===1?'拆開你的禮物':'還有一份';$('#pTk h3').style.color='#3a2a18';$('#pTkH').textContent='慢慢拆，大螢幕在等你 ✦';P.classList.add('gifting');const B=$('#pGiftBtn');if(B)B.hidden=true;buzz([40,60,40])}return}
   if(d.kind==='gprog'){if(pcur==='end'&&d.p>=1){$('#pTkH').textContent='打開了 ✦ 抬頭看';buzz([60,40,200])}return}
   if(d.kind==='mirror'){if(pcur==='end'){$('#pTk').classList.add('on','gifting');$('#pTk h3').style.color='#3a2a18';$('#pTk h3').textContent='看大螢幕';$('#pTkH').textContent=d.n===1?'穿上它，擺個姿勢 ✦':'一起拍張照吧 ✦';buzz(40)}return}
-  if(d.kind==='gphoto'){if(/^data:image\/jpeg;base64,/.test(d.url||'')&&!window._gph.includes(d.url))window._gph.push(d.url);if(d.quiet)return;if(pcur==='end'&&/^data:image\/jpeg;base64,/.test(d.url||'')){let I=$('#pGph');if(!I){I=document.createElement('img');I.id='pGph';I.alt='';$('#pTk').append(I)}I.src=d.url;$('#pTkH').textContent='長按照片，可以存起來 ✦';buzz(30)}return}
+  if(d.kind==='gphoto'){if(/^data:image\/jpeg;base64,/.test(d.url||'')&&!window._gph.includes(d.url))window._gph.push(d.url);if(d.quiet)return;if(pcur==='end'&&/^data:image\/jpeg;base64,/.test(d.url||'')){let I=$('#pGph');if(!I){I=document.createElement('img');I.id='pGph';I.alt='';$('#pTk').append(I)}I.src=d.url;try{addSave(I,'Room826-'+(d.n===2?'我們':'你')+'.jpg')}catch(e){}$('#pTkH').textContent='長按照片，或按下面的按鈕存起來 ✦';buzz(30)}return}
   if(d.kind==='final'){if(pcur==='end')pFinal();return}
   if(d.kind==='tree'){if(pcur==='end'){$('#pTk h3').textContent='看看枕頭下面 ✦';buzz([40,60,40])}return}
   if(d.kind==='turn'){if(pcur==='end'){$('#pTk').classList.add('on');$('#pTk h3').textContent='轉過頭看看';$('#pTkH').textContent='';buzz([60,80,60,80,300])}return}
@@ -2365,6 +2365,8 @@ else{$('#phone').hidden=false;
  $('#spOk').onclick=()=>{send('ev',{t:'service-ok'});hideOverlay();chime()};
  $('#spx').addEventListener('click',e=>{if(e.target.id!=='spOk'&&$('#spOk').hidden)hideOverlay()});
 if(PICK){const O=document.createElement('div');O.id='pPick';O.innerHTML='<p class="kt">Our ∞ Hotel</p><h2>這支手機是？</h2><button class="camB" data-h="#room">我是房客（Room 826）</button><button class="camB ghost" data-h="#cam">攝影師（試衣鏡拍照）</button><button class="camB ghost" data-h="#screen">這台是大螢幕</button>';document.body.append(O);O.querySelectorAll('button').forEach(b=>b.onclick=()=>{const h=b.dataset.h;try{localStorage.setItem('h826role',h)}catch(e){}location.replace(location.pathname+location.search+(h==='#screen'?'':h));if(h==='#screen')location.reload()})}
+async function saveImg(url,name){buzz&&buzz(20);try{const b=await (await fetch(url)).blob();const f=new File([b],name,{type:b.type||'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Room 826'});return}}catch(e){if(e&&e.name==='AbortError')return}const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove()}
+function addSave(img,name){if(!img)return;let b=img.nextElementSibling;if(!b||!b.classList||!b.classList.contains('saveBtn')){b=document.createElement('button');b.className='saveBtn';b.textContent='存到相簿 ↓';img.after(b)}b.hidden=false;b.onclick=()=>saveImg(img.src,name)}
 function keepLoad(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 async function keepMake(){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#07081a');bg.addColorStop(.6,'#161246');bg.addColorStop(1,'#2a1d4e');g.fillStyle=bg;g.fillRect(0,0,W,H);
@@ -2402,7 +2404,7 @@ async function keepOpen(){let O=$('#pKeep');if(!O){O=document.createElement('div
  try{await document.fonts.ready}catch(e){}const c=await keepMake();const url=c.toDataURL('image/jpeg',.9);I.src=url;O.querySelector('.kw').hidden=true;
  $('#pKeepSave').onclick=async()=>{buzz(20);const name=`Room826-${new Date().toISOString().slice(0,10)}.jpg`;try{const b=await (await fetch(url)).blob();const f=new File([b],name,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Room 826'});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove()}}
-function pFinal(){const P=$('#pTk');P.classList.add('on','fin');P.classList.remove('gifting');P.style.background='';$('#pHidS').hidden=true;const B=$('#pGiftBtn');if(B)B.hidden=true;const G=$('#pGph');if(G)G.remove();
+function pFinal(){const P=$('#pTk');P.classList.add('on','fin');P.classList.remove('gifting');P.style.background='';$('#pHidS').hidden=true;const B=$('#pGiftBtn');if(B)B.hidden=true;const G=$('#pGph');if(G)G.remove();$('#pTk').querySelectorAll('.saveBtn').forEach(x=>x.remove());
  const h=$('#pTk h3');h.style.color='';h.innerHTML='<span class="mc">Merry Christmas</span>Laurence';$('#pTkH').textContent='點一下城堡，送一朵煙火到大螢幕';
  let F=$('#pFin');if(F)F.remove();F=document.createElement('div');F.id='pFin';
  F.innerHTML=`<div class="st">${Array.from({length:46},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*62).toFixed(1)}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join('')}</div><svg id="pCastle" viewBox="0 0 1100 600" preserveAspectRatio="xMidYMax meet">${$('#castle').innerHTML}</svg><p class="sig">${todayP()} · Room 826 · 退房時間 ∞</p>`;
